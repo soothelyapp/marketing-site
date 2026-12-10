@@ -1,0 +1,189 @@
+/* Sooth, the corner mascot (bottom-right, like a help widget). */
+.roam{--rw:96px;--rh:68px;position:fixed;right:44px;bottom:24px;width:var(--rw);height:var(--rh);z-index:55;pointer-events:none;transition:opacity .5s ease,translate .65s cubic-bezier(.2,1.5,.4,1)}
+.roam.is-drag{transition:opacity .5s ease}
+.roam.is-hidden{opacity:0}
+.roam.is-hidden .roam-me{transform:scale(.4) translateY(20px)}
+.roam.is-off{display:none}
+.roam-glow{position:absolute;inset:-26px -20px -14px;border-radius:50%;background:radial-gradient(closest-side,rgba(198,118,234,.38),rgba(198,118,234,0));filter:blur(8px);pointer-events:none;transition:opacity .5s,transform .5s}
+.roam.is-sleep .roam-glow{opacity:.45;transform:scale(.9)}
+.roam.is-open .roam-glow,.roam-me:hover~.roam-glow{opacity:1;transform:scale(1.08)}
+html[data-dark] .roam-glow{background:radial-gradient(closest-side,rgba(168,139,255,.42),rgba(168,139,255,0))}
+
+.roam-me{all:unset;position:absolute;inset:0;pointer-events:auto;cursor:grab;touch-action:none;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,1.4,.4,1);-webkit-tap-highlight-color:transparent}
+.roam-me:hover{transform:scale(1.06)}
+.roam.is-drag .roam-me{cursor:grabbing;transform:scale(1.1) rotate(-4deg)}
+.roam-me:focus-visible{outline:3px solid var(--accent,#7A5AD6);outline-offset:8px;border-radius:24px}
+.roam-flip{width:100%;height:100%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.roam.face-l .roam-flip{transform:scaleX(-1)}
+.roam-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 14px rgba(40,20,70,.18))}
+.roam-shadow{position:absolute;left:14%;right:14%;bottom:-6px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,20,60,.22),transparent)}
+html[data-dark] .roam-svg{filter:drop-shadow(0 0 14px rgba(200,180,255,.35)) drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+
+/* flat turtle rig (fallback when 3D isn't loaded) */
+.roam-svg .r-tilt{transform-box:view-box;transform-origin:50% 80%}
+.roam-svg .r-body{transform-box:view-box;transform-origin:50% 94%;animation:r-breathe 4.4s ease-in-out infinite}
+.roam-svg .r-leg{transform-box:fill-box}
+.roam-svg .r-fl,.roam-svg .r-fl2{transform-origin:20% 30%}
+.roam-svg .r-bl,.roam-svg .r-bl2{transform-origin:80% 30%}
+.roam-svg .r-head{transform-box:view-box;transform-origin:76% 70%;transition:transform .8s cubic-bezier(.3,0,.2,1)}
+.roam-svg .r-eo{opacity:1}
+.roam-svg .r-ec{opacity:0}
+.roam.is-blink .r-eo,.roam.is-sleep .r-eo{opacity:0}
+.roam.is-blink .r-ec,.roam.is-sleep .r-ec{opacity:1}
+.roam.is-moving .r-fl,.roam.is-moving .r-bl2{animation:r-paddle .7s ease-in-out infinite}
+.roam.is-moving .r-fl2,.roam.is-moving .r-bl{animation:r-paddle .7s ease-in-out infinite reverse}
+.roam.is-sleep .r-head{transform:translateY(5px) rotate(8deg)}
+.roam.is-sleep .r-body{animation-duration:6.6s}
+.roam.is-wave .r-fl{animation:r-wave 1.1s ease-in-out 3}
+
+/* zZ */
+.roam-z{position:absolute;left:-8px;top:-26px;display:flex;gap:2px;font:800 15px/1 system-ui,sans-serif;color:var(--accent,#7A5AD6);opacity:0;pointer-events:none;transition:opacity .5s}
+.roam.is-sleep .roam-z{opacity:1}
+.roam-z i{font-style:normal;animation:r-z 2.8s ease-in-out infinite}
+.roam-z i:nth-child(2){animation-delay:.9s;font-size:19px}
+.roam-z i:nth-child(3){animation-delay:1.8s;font-size:23px}
+
+.roam.is-hop .roam-me{animation:r-hop .7s cubic-bezier(.3,0,.3,1)}
+
+/* speech bubble, above the turtle */
+.roam-bubble{position:absolute;right:6px;bottom:calc(100% + 16px);width:max-content;max-width:min(230px,70vw);padding:10px 14px;border-radius:18px 18px 6px 18px;background:var(--card,#fff);color:var(--ink,#221A33);font:600 14px/1.35 var(--f-body,system-ui),sans-serif;box-shadow:0 0 0 1px var(--line,rgba(0,0,0,.08)),0 18px 40px -18px rgba(30,20,60,.45);opacity:0;transform:translateY(8px) scale(.92);transform-origin:90% 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.roam.is-saying .roam-bubble{opacity:1;transform:none}
+
+/* the card */
+.roam-card{position:absolute;right:0;bottom:calc(100% + 22px);width:272px;max-width:calc(100vw - 32px);padding:18px 18px 16px;border-radius:22px;background:var(--card,#fff);color:var(--ink,#221A33);font:500 14px/1.45 var(--f-body,system-ui),sans-serif;box-shadow:0 0 0 1px var(--line,rgba(0,0,0,.08)),0 30px 60px -24px rgba(30,20,60,.45);pointer-events:auto;transform-origin:85% 100%;animation:rc-in .45s cubic-bezier(.2,1.3,.4,1)}
+.roam-card[hidden]{display:none}
+.roam-card::after{content:"";position:absolute;right:36px;bottom:-7px;width:14px;height:14px;background:inherit;transform:rotate(45deg);box-shadow:3px 3px 0 -2px var(--line,rgba(0,0,0,.08))}
+.rc-hi{margin:0 28px 4px 0;font:800 17px/1.25 var(--f-display,var(--f-body,system-ui)),sans-serif}
+.rc-sub{margin:0 0 14px;color:var(--muted,#5E5573);opacity:.9}
+.rc-btns{display:grid;gap:8px}
+.rc-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--accent,#7A5AD6);color:var(--accent-ink,#fff);font:800 14px/1 var(--f-body,system-ui),sans-serif;cursor:pointer;text-align:center;transition:transform .25s,filter .25s}
+.rc-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.rc-btn.alt{background:transparent;color:var(--ink,#221A33);box-shadow:inset 0 0 0 1.5px var(--line,rgba(0,0,0,.14))}
+.rc-btn:focus-visible,.roam-x:focus-visible,.rc-help a:focus-visible{outline:3px solid var(--accent,#7A5AD6);outline-offset:2px}
+.rc-help{margin:12px 0 0;font-size:12.5px;color:var(--muted,#5E5573)}
+.rc-help a{color:#C4314B;font-weight:800;text-decoration:none}
+html[data-dark] .rc-help a{color:#FF8A9B}
+.roam-x{all:unset;position:absolute;top:10px;right:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:var(--muted,#5E5573)}
+.roam-x:hover{background:var(--line,rgba(0,0,0,.06))}
+
+/* hearts */
+.roam-heart{position:absolute;left:50%;bottom:80%;width:18px;height:18px;margin-left:-9px;color:#E06C9F;pointer-events:none;animation:r-heart 1.4s ease-out forwards}
+
+/* on/off pill in the demo switcher */
+.switcher .sw-sooth{all:unset;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 8px;border-radius:999px;cursor:pointer;opacity:.75;transition:background .3s,opacity .3s}
+.switcher .sw-sooth:hover,.switcher .sw-sooth[aria-pressed="true"]{background:rgba(255,255,255,.14);opacity:1}
+.switcher .sw-sooth:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.switcher .sw-sooth img{width:24px;height:auto}
+.switcher a{white-space:nowrap}
+@media (max-width:520px){.switcher .sw-sooth span{display:none}.switcher .sw-sooth{padding:0 8px}}
+
+/* phones: smaller, tucked in, and clear of the demo switcher */
+@media (max-width:700px){.roam{--rw:72px;--rh:51px;right:30px;bottom:78px}.roam-bubble{font-size:13px}.roam-card{width:260px}}
+
+/* 3D Sooth (roam3d.js) replaces the flat drawing once it loads */
+.roam.is-3d .roam-svg,.roam.is-3d .roam-shadow{display:none}
+.roam.is-3d .roam-flip{transform:none!important}
+.roam-3d{position:absolute;left:50%;bottom:-16%;width:185%;height:190%;translate:-50% 0;transform-origin:50% 75%;pointer-events:none;display:block}
+
+@keyframes r-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes r-paddle{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes r-wave{0%,100%{transform:rotate(0)}40%{transform:rotate(-80deg)}70%{transform:rotate(-55deg)}}
+@keyframes r-hop{0%{transform:translateY(0) scale(1)}15%{transform:translateY(0) scale(1.08,.9)}45%{transform:translateY(-22px) scale(.96,1.05)}75%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
+@keyframes r-z{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(-10px,-22px);opacity:0}}
+@keyframes r-heart{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1;transform:translate(var(--hx),-18px) scale(1)}100%{transform:translate(calc(var(--hx)*2),-70px) scale(.8);opacity:0}}
+@keyframes rc-in{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .roam,.roam-me,.roam-flip,.roam-glow{transition:none}
+  .roam-svg .r-body,.roam .r-leg,.roam-z i,.roam.is-hop .roam-me,.roam-card{animation:none!important}
+  .roam-heart{display:none}
+}
+
+/* v1.1: no glow around Sooth */
+.roam-glow,html[data-dark] .roam-glow{display:none!important}
+html[data-dark] .roam-svg{filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+
+/* swimming Sooth image */
+.roam-svg{object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+
+/* ===== v1.1 Sooth: front-facing when idle, the app's swimming side view while scrolling ===== */
+.roam{--rw:112px;--rh:86px}
+.roam-flip{position:relative}
+.roam-flip .roam-svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28));transition:opacity .3s ease,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.roam-side{opacity:0;transform:scale(.85)}
+.roam.is-moving .roam-side,.roam.is-drag .roam-side{opacity:1;transform:none}
+.roam.is-moving .roam-front,.roam.is-drag .roam-front{opacity:0;transform:scale(.85)}
+.roam-front g{transform-box:view-box}
+.roam-front .fr-all{transform-origin:100px 140px}
+.roam-front .fr-body{transform-origin:100px 140px;animation:fr-breathe 4.4s ease-in-out infinite}
+.roam-front .fr-head{transform-origin:100px 130px;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.roam-front .fr-pupils{transition:transform .35s ease}
+.roam-front .fr-arm-l{transform-origin:76px 124px;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.roam-front .fr-arm-r{transform-origin:124px 124px;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.roam-front .fr-ec,.roam-front .fr-talk,.roam-front .fr-smile,.roam-front .fr-blush{opacity:0;transition:opacity .2s}
+.roam-front .fr-eo,.roam-front .fr-mouth{transition:opacity .2s}
+/* blink and sleep: eyes closed */
+.roam.is-blink .fr-eo,.roam.is-sleep .fr-eo,.roam.is-happy .fr-eo,.roam.is-open .fr-eo{opacity:0}
+.roam.is-blink .fr-ec,.roam.is-sleep .fr-ec,.roam.is-happy .fr-ec,.roam.is-open .fr-ec{opacity:1}
+/* talking */
+.roam.is-saying .fr-mouth{opacity:0}
+.roam.is-saying .fr-talk{opacity:1;transform-origin:100px 108px;animation:fr-talk .32s ease-in-out infinite alternate}
+/* happy: big smile, blush lines, a little bounce */
+.roam.is-happy .fr-mouth,.roam.is-open .fr-mouth,.roam.is-happy .fr-talk,.roam.is-open .fr-talk{opacity:0;animation:none}
+.roam.is-happy .fr-smile,.roam.is-open .fr-smile,.roam.is-happy .fr-blush,.roam.is-open .fr-blush{opacity:1}
+.roam.is-happy .fr-all{animation:fr-bounce .9s cubic-bezier(.3,1.4,.5,1) 2}
+/* sleep: head droops into the shell */
+.roam.is-sleep .fr-head{transform:translateY(7px) rotate(7deg)}
+.roam.is-sleep .fr-body{animation-duration:6.6s}
+/* wave hello with the right flipper */
+.roam.is-wave .fr-arm-r{animation:fr-wave 1.1s ease-in-out 3}
+/* look around */
+.roam.is-look-l .fr-pupils{transform:translateX(-5px)}.roam.is-look-l .fr-head{transform:rotate(-7deg)}
+.roam.is-look-r .fr-pupils{transform:translateX(5px)}.roam.is-look-r .fr-head{transform:rotate(7deg)}
+/* nod */
+.roam.is-nod .fr-head{animation:fr-nod .6s ease-in-out 2}
+/* wiggle */
+.roam.is-wiggle .fr-all{animation:fr-wiggle .65s ease-in-out 2}
+/* peek: tuck into the shell, then pop out */
+.roam.is-peek .fr-head{animation:fr-peek 1.6s cubic-bezier(.4,0,.2,1)}
+.roam.is-peek .fr-arm-l,.roam.is-peek .fr-arm-r{animation:fr-tuck 1.6s cubic-bezier(.4,0,.2,1)}
+/* stretch both flippers */
+.roam.is-stretch .fr-arm-l{transform:rotate(30deg)}.roam.is-stretch .fr-arm-r{transform:rotate(-30deg)}
+.roam.is-stretch .fr-head{transform:translateY(-4px)}
+/* a little spin */
+.roam.is-spin .roam-flip{animation:fr-spin .95s cubic-bezier(.5,0,.3,1)}
+.roam.is-off,.roam.is-hidden{animation:none}
+@keyframes fr-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,1.045)}}
+@keyframes fr-talk{from{transform:scaleY(.45)}to{transform:scaleY(1.15)}}
+@keyframes fr-bounce{0%,100%{transform:none}40%{transform:translateY(-8px) scale(1.03)}}
+@keyframes fr-wave{0%,100%{transform:rotate(0)}35%{transform:rotate(-70deg)}65%{transform:rotate(-45deg)}}
+@keyframes fr-nod{0%,100%{transform:none}50%{transform:translateY(4px) rotate(2deg)}}
+@keyframes fr-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes fr-peek{0%,100%{transform:none}30%,62%{transform:translateY(26px) scale(.86)}78%{transform:translateY(-5px)}}
+@keyframes fr-tuck{0%,100%{transform:none}30%,62%{transform:translateY(-6px) scale(.8)}}
+@keyframes fr-spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.roam-front *,.roam-flip{animation:none!important;transition:none!important}}
+
+/* card and bubble text: readable on the night theme */
+.roam-card,.roam-bubble{font-family:var(--f-body,system-ui),sans-serif}
+.rc-btn{background:var(--ink,#161E33);color:var(--bg,#fff)}
+html[data-dark] .rc-btn,body[data-layout="journal"] .rc-btn{background:#FEA77A;color:#161E33}
+.rc-btn.alt,body[data-layout="journal"] .rc-btn.alt{background:transparent;color:var(--ink,#161E33)}
+.roam-bubble{color:var(--ink,#161E33)}
+.roam-z{color:#FEA77A}
+.switcher .sw-sooth img{width:26px}
+
+/* corner Sooth: side-facing swimmer only (front view retired) */
+.roam-front{display:none!important}
+.roam .roam-side,.roam.is-moving .roam-side{opacity:1;transform:none}
+.roam-side{transform-origin:50% 80%}
+.roam.is-wiggle .roam-side{animation:sd-wiggle .65s ease-in-out 2}
+.roam.is-nod .roam-side,.roam.is-saying .roam-side{animation:sd-bob 1.1s ease-in-out 2}
+.roam.is-happy .roam-side{animation:sd-bounce .9s cubic-bezier(.3,1.4,.5,1) 2}
+.roam.is-look-l .roam-side{transform:rotate(-6deg)}.roam.is-look-r .roam-side{transform:rotate(6deg)}
+.roam.is-stretch .roam-side{transform:scale(1.06,.96)}
+.roam.is-sleep .roam-side{transform:translateY(4px) rotate(4deg);filter:brightness(.85) drop-shadow(0 10px 14px rgba(0,0,0,.28))}
+@keyframes sd-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes sd-bob{0%,100%{transform:none}50%{transform:translateY(-5px) rotate(-2deg)}}
+@keyframes sd-bounce{0%,100%{transform:none}40%{transform:translateY(-10px) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.roam-side{animation:none!important}}

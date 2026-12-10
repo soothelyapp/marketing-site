@@ -1,29 +1,47 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata, Viewport } from 'next';
+import { Funnel_Display, Funnel_Sans } from 'next/font/google';
+import { getSiteContent } from '@/lib/site';
+import '@/styles/tokens.css';
+import '@/styles/soothe.css';
+import '@/styles/phones.css';
+import '@/styles/signup.css';
+import '@/styles/roam.css';
+import '@/styles/brand.css';
+import './globals.css';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+// Funnel Display (headlines, lowercase) and Funnel Sans (text), as in the app.
+const display = Funnel_Display({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const sans = Funnel_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Light or dark before the first paint: the visitor's saved choice, else their system setting.
+const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem('soothely-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()`;
 
-export const metadata: Metadata = {
-  title: "Soothely",
-  description: "A calmer day, one small reset at a time.",
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteContent();
+  return {
+    metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
+    title: site.seo.title,
+    description: site.seo.description,
+    icons: { icon: '/brand/sooth.svg' },
+    openGraph: { title: site.seo.title, description: site.seo.description, siteName: site.settings.siteName, type: 'website' },
+  };
+}
+
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F7F1E5' },
+    { media: '(prefers-color-scheme: dark)', color: '#161E33' },
+  ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body data-layout="classic" data-art="shell">{children}</body>
     </html>
   );
 }

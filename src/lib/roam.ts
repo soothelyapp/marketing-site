@@ -1,0 +1,237 @@
+/*
+  Sooth, the corner companion (bottom-right). Tap for a small card (breathe, join, help); drag it and
+  it springs home; it paddles while you scroll, naps when you're idle, says a line when a section with
+  data-roam-say comes into view, and now and then says a gentle punch line.
+  mountRoam() builds it and returns a cleanup that removes every listener, timer and observer, so React
+  can mount and unmount it safely (StrictMode mounts twice in development).
+*/
+type Lenisish = { scrollTo: (t: Element, o?: { offset?: number }) => void } | null;
+
+const QUIPS = [
+  'Slow is still moving forward.',
+  'Tiny steps count. Ask any turtle.',
+  'No rush. I literally can’t rush.',
+  'Unclench your jaw. I’ll wait.',
+  'Feelings are weather. They pass.',
+  'I carry my safe place everywhere. So can you.',
+  'Shell yeah, you’re doing fine.',
+  'You made it here. That already counts.',
+  'Drink some water? I’ll wait right here.',
+  'Breathe in… and out. Nice.',
+  'Being gentle with yourself still counts.',
+  'Rest is part of the work, not a reward.',
+];
+const MOVES: [string, number][] = [['is-look-l', 1800], ['is-look-r', 1800], ['is-wiggle', 1300], ['is-peek', 1700], ['is-stretch', 1500], ['is-spin', 1000], ['is-happy', 1800], ['is-nod', 1200], ['is-wave', 3400]];
+const HEART = '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+
+export function mountRoam(getLenis: () => Lenisish): () => void {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} },
+  };
+  const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => c.querySelector<T & Element>(s) as T | null;
+  const $$ = (s: string, c: ParentNode = document) => Array.from(c.querySelectorAll<HTMLElement>(s));
+  const phone = () => window.innerWidth < 560;
+
+  // everything we start, so cleanup can stop it
+  const offs: (() => void)[] = [];
+  const timers = new Set<number>();
+  let alive = true;
+  const later = (fn: () => void, ms: number) => { const id = window.setTimeout(() => { timers.delete(id); if (alive) fn(); }, ms); timers.add(id); return id; };
+  const stop = (id: number | undefined) => { if (id !== undefined) { clearTimeout(id); timers.delete(id); } };
+  const on = (t: EventTarget, type: string, fn: EventListener, opts?: AddEventListenerOptions) => { t.addEventListener(type, fn, opts); offs.push(() => t.removeEventListener(type, fn, opts)); };
+
+  const breatheEl = $('[data-roam="breathe"]') || $('#breathe');
+  const joinEl = $('#join form') || $('[data-roam="wave"]');
+  const go = (t: Element | null) => {
+    if (!t) return;
+    const L = getLenis();
+    if (L) L.scrollTo(t, { offset: -40 }); else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const el = document.createElement('div');
+  el.className = 'roam face-l is-hidden';
+  el.innerHTML =
+    '<div class="roam-card" id="roam-card" role="dialog" aria-labelledby="roam-hi" hidden>' +
+      '<button class="roam-x" type="button" aria-label="Close Sooth’s card"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+      '<p class="rc-hi" id="roam-hi">Hi, I’m Sooth.</p>' +
+      '<p class="rc-sub">Need a calm minute? I’m slow, so there’s no rush.</p>' +
+      '<div class="rc-btns">' +
+        (breatheEl ? '<button type="button" class="rc-btn" data-go="breathe">Breathe with me</button>' : '') +
+        (joinEl ? '<button type="button" class="rc-btn alt" data-go="join">Join the early list</button>' : '') +
+      '</div>' +
+      '<p class="rc-help">Struggling right now? Call Tele-MANAS <a href="tel:14416">14416</a> or emergency <a href="tel:112">112</a>.</p>' +
+    '</div>' +
+    '<div class="roam-bubble" aria-live="polite"></div>' +
+    '<button class="roam-me" type="button" aria-label="Sooth the turtle" aria-expanded="false" aria-controls="roam-card"><div class="roam-flip"><img class="roam-svg roam-side" src="/brand/sooth-swim.svg" alt="" width="1384" height="823"></div><span class="roam-shadow"></span></button>' +
+    '<div class="roam-z" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div>';
+  document.body.appendChild(el);
+  const me = $<HTMLButtonElement>('.roam-me', el)!;
+  const bubble = $('.roam-bubble', el)!;
+  const card = $('.roam-card', el)!;
+  document.documentElement.classList.add('roam-on');
+
+  /* ---------- small reactions ---------- */
+  let sayT: number | undefined;
+  function say(text: string, ms = 4000) {
+    if (!text || !card.hidden) return;
+    bubble.textContent = text;
+    el.classList.add('is-saying');
+    stop(sayT);
+    sayT = later(() => el.classList.remove('is-saying'), ms);
+  }
+  function restart(c: string, ms: number) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); later(() => el.classList.remove(c), ms); }
+  const hop = () => { if (!reduce) restart('is-hop', 750); };
+  const wave = () => restart('is-wave', 3400);
+  const mood = (c: string, ms = 1600) => { if (!reduce) restart(c, ms); };
+  function hearts(n: number) {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) later(() => {
+      const h = document.createElement('span');
+      h.className = 'roam-heart';
+      h.style.setProperty('--hx', `${(Math.random() * 30 - 15).toFixed(0)}px`);
+      h.innerHTML = HEART;
+      el.appendChild(h);
+      later(() => h.remove(), 1500);
+    }, i * 160);
+  }
+
+  /* ---------- the card ---------- */
+  function setCard(open: boolean, focus = false) {
+    card.hidden = !open;
+    me.setAttribute('aria-expanded', String(open));
+    el.classList.toggle('is-open', open);
+    if (!open) return;
+    mood('is-happy', 2600);
+    el.classList.remove('is-saying');
+    wake();
+    if (focus) ($('.rc-btn', card) || $('.roam-x', card))?.focus();
+  }
+  on($('.roam-x', card)!, 'click', () => { setCard(false); store.set('sooth-card', 'seen'); me.focus(); });
+  $$('[data-go]', card).forEach((b) => on(b, 'click', () => {
+    setCard(false);
+    store.set('sooth-card', 'seen');
+    go(b.dataset.go === 'breathe' ? breatheEl : joinEl);
+    if (b.dataset.go === 'breathe') later(() => say('In for four… out for six.', 5000), 900);
+  }));
+  on(document, 'keydown', ((e: KeyboardEvent) => { if (e.key === 'Escape' && !card.hidden) { setCard(false); me.focus(); } }) as EventListener);
+  on(document, 'pointerdown', ((e: PointerEvent) => { if (!card.hidden && !el.contains(e.target as Node)) setCard(false); }) as EventListener);
+
+  /* ---------- tap, and drag-and-spring-home ---------- */
+  let drag: { x: number; y: number; id: number; px?: number } | null = null;
+  let dragged = false;
+  on(me, 'pointerdown', ((e: PointerEvent) => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; dragged = false; }) as EventListener);
+  on(window, 'pointermove', ((e: PointerEvent) => {
+    wake();
+    if (!drag || e.pointerId !== drag.id) return;
+    let dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragged && Math.abs(dx) + Math.abs(dy) > 8) {
+      dragged = true;
+      try { me.setPointerCapture(drag.id); } catch {}
+      el.classList.add('is-drag', 'is-moving');
+      setCard(false);
+    }
+    if (dragged) {
+      dx = Math.max(-window.innerWidth + 120, Math.min(20, dx));
+      dy = Math.max(-window.innerHeight + 120, Math.min(20, dy));
+      el.style.translate = `${dx}px ${dy}px`;
+      if (drag.px !== undefined && Math.abs(dx - drag.px) > 2) el.classList.toggle('face-l', dx < drag.px);
+      drag.px = dx;
+    }
+  }) as EventListener, { passive: true });
+  const endDrag = () => {
+    if (!drag) return;
+    drag = null;
+    if (!dragged) return;
+    el.classList.remove('is-drag');
+    el.style.translate = '';
+    later(() => { el.classList.remove('is-moving'); el.classList.add('face-l'); hop(); say('Wheee! Home again.', 2600); }, reduce ? 0 : 650);
+  };
+  on(window, 'pointerup', endDrag);
+  on(window, 'pointercancel', endDrag);
+  on(me, 'click', () => { if (dragged) { dragged = false; return; } hop(); setCard(card.hidden, true); });
+
+  /* ---------- paddle while scrolling, nap when idle ---------- */
+  let idleT: number | undefined, scrollT: number | undefined, sleeping = false, lastY = window.scrollY;
+  function wake() {
+    stop(idleT);
+    if (sleeping) { sleeping = false; el.classList.remove('is-sleep'); hop(); }
+    idleT = later(() => { if (card.hidden && !drag) { sleeping = true; el.classList.add('is-sleep'); } }, 22000);
+  }
+  on(window, 'scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) > 2 && !reduce) {
+      el.classList.add('is-moving');
+      stop(scrollT);
+      scrollT = later(() => { if (!drag) el.classList.remove('is-moving'); }, 260);
+    }
+    lastY = y;
+    wake();
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 4 && !el.dataset.bye) {
+      el.dataset.bye = '1';
+      wave();
+      say('Thanks for stopping by. Be gentle with yourself.', 4500);
+    }
+  }, { passive: true });
+  on(window, 'keydown', wake, { passive: true });
+  on(window, 'touchstart', wake, { passive: true });
+
+  /* section lines: each zone's line, once, when it comes into view */
+  const seen = new Set<string>();
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const s = e.target.getAttribute('data-roam-say');
+    if (e.isIntersecting && s && !seen.has(s)) { seen.add(s); say(s); if (e.target.getAttribute('data-roam') === 'wave') wave(); }
+  }), { threshold: 0.45 });
+  $$('[data-roam-say]').forEach((z) => io.observe(z));
+  offs.push(() => io.disconnect());
+
+  /* page events */
+  on(document, 'click', ((e: MouseEvent) => { if ((e.target as Element).closest?.('.chip')) hop(); }) as EventListener);
+  on(window, 'soothely:joined', () => { wake(); hop(); hearts(6); wave(); say('Yay! You’re on the list. See you soon.', 4500); });
+
+  /* blink, fidgets and punch lines while Sooth is idle */
+  const blink = () => later(() => { el.classList.add('is-blink'); later(() => { el.classList.remove('is-blink'); blink(); }, 160); }, 2400 + Math.random() * 3000);
+  blink();
+  const fidget = () => later(() => {
+    if (card.hidden && !sleeping && !drag && !el.classList.contains('is-moving')) {
+      const [m, ms] = MOVES[Math.floor(Math.random() * MOVES.length)];
+      mood(m, ms);
+      if (m === 'is-happy') hearts(2);
+    }
+    fidget();
+  }, 5000 + Math.random() * 5000);
+  fidget();
+  let qi = Math.floor(Math.random() * QUIPS.length), lastQuip = 0;
+  function quip() {
+    if (!card.hidden || sleeping || el.classList.contains('is-saying')) return;
+    lastQuip = Date.now();
+    qi = (qi + 1) % QUIPS.length;
+    say(QUIPS[qi], 4200);
+    mood(Math.random() < 0.5 ? 'is-nod' : 'is-happy', 1600);
+  }
+  const quipLoop = () => later(() => { if (Date.now() - lastQuip > 15000) quip(); quipLoop(); }, 22000 + Math.random() * 12000);
+  quipLoop();
+  on(me, 'mouseenter', () => { if (Date.now() - lastQuip > 6000) quip(); });
+
+  /* arrive: pop in, wave hello; first visit on a big screen opens the card once */
+  later(() => {
+    el.classList.remove('is-hidden');
+    hop();
+    wave();
+    wake();
+    later(() => {
+      if (!phone() && !store.get('sooth-card')) { setCard(true); store.set('sooth-card', 'seen'); }
+      else say('Hi, I’m Sooth. Tap me.', 3800);
+    }, 1400);
+  }, 900);
+
+  return () => {
+    alive = false;
+    timers.forEach((id) => clearTimeout(id));
+    timers.clear();
+    offs.forEach((off) => off());
+    el.remove();
+    document.documentElement.classList.remove('roam-on');
+  };
+}

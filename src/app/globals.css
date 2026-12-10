@@ -1,26 +1,16 @@
-@import "tailwindcss";
+/* Page-level rules on top of the shared styles (src/styles). */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* without motion (reduced motion or no script) the promise words are simply there */
+html:not(.js) .promise .pw { opacity: 1; }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* footer: settings from the admin */
+.foot-info { display: grid; gap: 6px; justify-items: end; text-align: right; }
+.foot-info p { margin: 0; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: flex-end; }
+.foot-links a { color: var(--ink2); text-decoration: none; }
+.foot-links a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 760px) { .foot-info { justify-items: start; text-align: left; } .foot-links { justify-content: flex-start; } }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* the helpline is a real phone link */
+a.help-pill { text-decoration: none; }
+.promise-foot a { color: inherit; }

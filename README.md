@@ -1,19 +1,29 @@
 # marketing-site
 
-Soothely marketing website (Next.js App Router, TypeScript, Tailwind CSS).
+The Soothely marketing website: demo 01 Shell in the app's theme (light paper diary / dark night sea).
+Next.js 16 (App Router, cache components), GSAP + Lenis for motion.
 
-## Develop
+## Run
 
 ```sh
 npm install
-npm run dev
+cp .env.example .env.local   # optional: point SOOTHELY_API_URL at the backend
+npm run dev                  # http://localhost:3000 (or --port 3001 next to the admin)
+npm run build
 ```
 
-Open http://localhost:3000.
+## How it fits with the admin
 
-## Scripts
+- Site settings (name, tagline, contact, social links, SEO) come from the backend `GET /v1/site/content`,
+  the same content the admin edits at `/website/[section]`. They are cached for hours and tagged `site`.
+- After saving, the admin calls `POST /api/revalidate` with `Authorization: Bearer $REVALIDATE_SECRET`
+  and the site picks up the change on the next visit.
+- Page copy lives in `src/content/home.ts`, ready to move into the admin.
 
-- `npm run dev` – dev server
-- `npm run build` – production build
-- `npm run start` – serve the build
-- `npm run lint` – ESLint
+## Layout
+
+- `src/app` – layout (fonts, theme before first paint, metadata), page, `/api/revalidate`
+- `src/components` – one component per section; client components only where interactive
+- `src/components/Motion.tsx` – smooth scroll and all scroll animations (reverted on unmount)
+- `src/lib` – site content, the app's sea, Sooth in the corner
+- `src/styles` – theme tokens and section styles
