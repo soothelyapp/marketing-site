@@ -187,3 +187,12 @@ html[data-dark] .rc-btn,body[data-layout="journal"] .rc-btn{background:#FEA77A;c
 @keyframes sd-bob{0%,100%{transform:none}50%{transform:translateY(-5px) rotate(-2deg)}}
 @keyframes sd-bounce{0%,100%{transform:none}40%{transform:translateY(-10px) scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.roam-side{animation:none!important}}
+
+/* asleep: eyes closed (sleeping artwork), perfectly still until the cursor moves */
+.roam-flip{position:relative}
+.roam-sleep{position:absolute;inset:0;opacity:0;transform:translateY(4px) rotate(4deg)}
+.roam.is-sleep .roam-side{opacity:0}
+.roam.is-sleep .roam-sleep{opacity:1}
+.roam.is-sleep,.roam.is-sleep *{animation:none!important}
+.roam.is-sleep .roam-z{display:none}
+.roam.is-sleep .roam-me:hover{transform:none}

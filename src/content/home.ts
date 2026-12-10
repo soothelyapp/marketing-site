@@ -3,14 +3,14 @@
 
 export type FeelingKey = 'anxious' | 'overwhelmed' | 'sad' | 'lonely' | 'angry';
 
-export type Feeling = { label: string; say: string; try: string; time: string };
+export type Feeling = { label: string; say: string; try: string; time: string; sea: string };
 
 export const FEELINGS: Record<FeelingKey, Feeling> = {
-  anxious: { label: 'Anxious', say: 'Let’s slow your thoughts together. In for four, out for six. A longer out-breath tells your body it is safe.', try: 'Comfort Me: Anxious', time: '10-minute voice journey · 5 steps' },
-  overwhelmed: { label: 'Overwhelmed', say: 'When everything feels like too much, let’s slow down, clear your mind and bring back a sense of control.', try: 'Comfort Me: Overwhelmed', time: '10-minute voice journey · 5 steps' },
-  sad: { label: 'Sad', say: 'It’s okay to feel sad. Let’s be gentle with you and bring back a little comfort and light.', try: 'Comfort Me: Sad', time: '10-minute voice journey · 5 steps' },
-  lonely: { label: 'Lonely', say: 'Feeling alone is heavy. Let’s be gentle with you first. Someone you trust is one text away.', try: 'Comfort Me: Lonely', time: '10-minute voice journey · 5 steps' },
-  angry: { label: 'Angry', say: 'That’s a lot of heat to hold. Let’s give it somewhere to go before you decide anything.', try: 'Comfort Me: Angry', time: '10-minute voice journey · 5 steps' },
+  anxious: { label: 'Anxious', say: 'Let’s slow your thoughts together. In for four, out for six. A longer out-breath tells your body it is safe.', try: 'Comfort Me: Anxious', time: '10-minute voice journey · 5 steps', sea: '#E39B74' },
+  overwhelmed: { label: 'Overwhelmed', say: 'When everything feels like too much, let’s slow down, clear your mind and bring back a sense of control.', try: 'Comfort Me: Overwhelmed', time: '10-minute voice journey · 5 steps', sea: '#46526A' },
+  sad: { label: 'Sad', say: 'It’s okay to feel sad. Let’s be gentle with you and bring back a little comfort and light.', try: 'Comfort Me: Sad', time: '10-minute voice journey · 5 steps', sea: '#6F86A6' },
+  lonely: { label: 'Lonely', say: 'Feeling alone is heavy. Let’s be gentle with you first. Someone you trust is one text away.', try: 'Comfort Me: Lonely', time: '10-minute voice journey · 5 steps', sea: '#8E7FB0' },
+  angry: { label: 'Angry', say: 'That’s a lot of heat to hold. Let’s give it somewhere to go before you decide anything.', try: 'Comfort Me: Angry', time: '10-minute voice journey · 5 steps', sea: '#B4675F' },
 };
 
 export const MARQUEE = ['Anxious', 'Overwhelmed', 'Sad', 'Lonely', 'Angry', 'On edge', 'Burnt out', 'You’re welcome here'];
@@ -33,11 +33,12 @@ export const MOMENTS = [
   { time: '02:40', label: 'Night', title: 'Get Support', text: 'Still awake and it feels heavy? Real help is two taps away, any time of night.' },
 ];
 
-export const PROMISES = [
-  'No sign-up needed. The whole app works as a guest.',
-  'Sooth is a guide, not a therapist.',
-  'Crisis help is never more than two taps away.',
-  'Your data is yours. Export or delete it anytime.',
+export type PromiseIcon = 'guest' | 'guide' | 'help' | 'data';
+export const PROMISES: { icon: PromiseIcon; title: string; text: string }[] = [
+  { icon: 'guest', title: 'No sign-up needed', text: 'The whole app works as a guest. Make an account only if you want your progress on another phone.' },
+  { icon: 'guide', title: 'A guide, not a therapist', text: 'Sooth offers calm and small next steps. It never diagnoses, and it points you to real people when you need them.' },
+  { icon: 'help', title: 'Help in two taps', text: 'Get Support is on every screen. Tele-MANAS and emergency numbers are always one tap from there.' },
+  { icon: 'data', title: 'Your data stays yours', text: 'We never sell it. Export everything or delete your account any time, from settings.' },
 ];
 
 export const FAQ: [string, string][] = [

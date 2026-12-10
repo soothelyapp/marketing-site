@@ -116,3 +116,6 @@ html.js body[data-layout="garden"] .g-mo.on:nth-child(n+4) p{color:#C6D3E1}
 html[data-theme="dark"].js body[data-layout="garden"] .g-mo.on:nth-child(n+4){background:#26243F}
 /* tide: stacked cards must be opaque, or the card underneath shows through */
 body[data-layout="tide"] .t-deep .t-card:nth-child(3n) .t-card-in{background:#2B2C47}
+
+/* hero sea fades into the page instead of ending in a box */
+.hero-art .art-sea{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(180deg,#000 50%,transparent 98%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(180deg,#000 50%,transparent 98%);mask-composite:intersect}

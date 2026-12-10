@@ -10,17 +10,20 @@ function Item({ q, a, i }: { q: string; a: string; i: number }) {
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
 
-  function toggle() {
-    const next = !open;
+  // Opens on hover where there is a mouse; tap or click everywhere.
+  const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function toggle() { setTo(!open); }
+  function setTo(next: boolean) {
+    if (next === open) return;
     setOpen(next);
     const el = panel.current;
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.height = next ? 'auto' : '0'; return; }
-    gsap.to(el, { height: next ? 'auto' : 0, duration: 0.7, ease: 'expo.out', onComplete: () => ScrollTrigger.refresh() });
+    gsap.to(el, { height: next ? 'auto' : 0, duration: next ? 0.6 : 0.45, ease: next ? 'expo.out' : 'power2.inOut', overwrite: true, onComplete: () => ScrollTrigger.refresh() });
   }
 
   return (
-    <div className="qa" data-open={open ? '' : undefined}>
+    <div className="qa" data-open={open ? '' : undefined} onPointerEnter={() => { if (canHover()) setTo(true); }} onPointerLeave={() => { if (canHover()) setTo(false); }}>
       <button type="button" aria-expanded={open} aria-controls={`qa-${i}`} onClick={toggle}>{q}<i aria-hidden="true" /></button>
       <div className="a" id={`qa-${i}`} ref={panel} role="region" aria-label={q}><p>{a}</p></div>
     </div>

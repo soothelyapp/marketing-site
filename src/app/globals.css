@@ -1,7 +1,6 @@
 /* Page-level rules on top of the shared styles (src/styles). */
 
 /* without motion (reduced motion or no script) the promise words are simply there */
-html:not(.js) .promise .pw { opacity: 1; }
 
 /* footer: settings from the admin */
 .foot-info { display: grid; gap: 6px; justify-items: end; text-align: right; }

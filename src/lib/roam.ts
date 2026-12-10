@@ -64,7 +64,7 @@ export function mountRoam(getLenis: () => Lenisish): () => void {
       '<p class="rc-help">Struggling right now? Call Tele-MANAS <a href="tel:14416">14416</a> or emergency <a href="tel:112">112</a>.</p>' +
     '</div>' +
     '<div class="roam-bubble" aria-live="polite"></div>' +
-    '<button class="roam-me" type="button" aria-label="Sooth the turtle" aria-expanded="false" aria-controls="roam-card"><div class="roam-flip"><img class="roam-svg roam-side" src="/brand/sooth-swim.svg" alt="" width="1384" height="823"></div><span class="roam-shadow"></span></button>' +
+    '<button class="roam-me" type="button" aria-label="Sooth the turtle" aria-expanded="false" aria-controls="roam-card"><div class="roam-flip"><img class="roam-svg roam-side" src="/brand/sooth-swim.svg" alt="" width="1384" height="823"><img class="roam-svg roam-sleep" src="/brand/sooth-sleep.svg" alt="" width="1384" height="823"></div><span class="roam-shadow"></span></button>' +
     '<div class="roam-z" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div>';
   document.body.appendChild(el);
   const me = $<HTMLButtonElement>('.roam-me', el)!;
@@ -154,10 +154,43 @@ export function mountRoam(getLenis: () => Lenisish): () => void {
 
   /* ---------- paddle while scrolling, nap when idle ---------- */
   let idleT: number | undefined, scrollT: number | undefined, sleeping = false, lastY = window.scrollY;
+  // Naps under the nav's "Join the early list" button; swims back to the corner on waking.
+  function napSpot(): string | null {
+    const btn = document.querySelector<HTMLElement>('.nav .btn');
+    if (!btn || reduce) return null;
+    // bring the nav back if it tucked away, and measure where it will rest (top of the screen)
+    const nav = btn.closest<HTMLElement>('.nav');
+    nav?.classList.remove('away');
+    const b = btn.getBoundingClientRect();
+    if (!b.width) return null;
+    const shift = nav ? nav.getBoundingClientRect().top : 0;
+    el.style.translate = '';
+    const h = el.getBoundingClientRect();
+    const x = b.left + b.width / 2 - h.width / 2 - h.left;
+    const y = b.bottom - shift + 10 - h.top;
+    return `${Math.round(x)}px ${Math.round(y)}px`;
+  }
   function wake() {
     stop(idleT);
-    if (sleeping) { sleeping = false; el.classList.remove('is-sleep'); hop(); }
-    idleT = later(() => { if (card.hidden && !drag) { sleeping = true; el.classList.add('is-sleep'); } }, 22000);
+    if (sleeping) {
+      sleeping = false;
+      el.classList.remove('is-sleep');
+      if (el.style.translate) {
+        el.classList.add('is-moving', 'face-l');
+        el.style.translate = '';
+        later(() => { el.classList.remove('is-moving'); hop(); }, 700);
+      } else hop();
+    }
+    idleT = later(() => {
+      if (!card.hidden || drag) return;
+      sleeping = true;
+      const spot = napSpot();
+      if (!spot) { el.classList.add('is-sleep'); return; }
+      el.classList.add('is-moving');
+      el.classList.remove('face-l');
+      el.style.translate = spot;
+      later(() => { if (sleeping) { el.classList.remove('is-moving'); el.classList.add('is-sleep'); } }, 750);
+    }, 22000);
   }
   on(window, 'scroll', () => {
     const y = window.scrollY;
@@ -214,15 +247,14 @@ export function mountRoam(getLenis: () => Lenisish): () => void {
   quipLoop();
   on(me, 'mouseenter', () => { if (Date.now() - lastQuip > 6000) quip(); });
 
-  /* arrive: pop in, wave hello; first visit on a big screen opens the card once */
+  /* arrive: pop in, wave hello; the card opens only when Sooth is tapped */
   later(() => {
     el.classList.remove('is-hidden');
     hop();
     wave();
     wake();
     later(() => {
-      if (!phone() && !store.get('sooth-card')) { setCard(true); store.set('sooth-card', 'seen'); }
-      else say('Hi, I’m Sooth. Tap me.', 3800);
+      say('Hi, I’m Sooth. Tap me.', 3800);
     }, 1400);
   }, 900);
 
