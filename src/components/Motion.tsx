@@ -121,8 +121,7 @@ export function Motion() {
       gsap.timeline({ delay: 0.15 })
         .from('.hero h1 .w > span', { yPercent: 110, duration: 1.3, stagger: 0.05, ease: 'power4.out' })
         .from('.hero .eyebrow, .hero .lede, .hero-cta', { y: 22, opacity: 0, duration: 1.1, stagger: 0.08, ease: 'power3.out' }, 0.3)
-        .from('.hero-art', { opacity: 0, scale: 0.95, duration: 1.6, ease: 'power3.out' }, 0.1)
-        .from('.nav', { yPercent: -100, duration: 1.1, ease: 'power3.out' }, 0.2);
+        .from('.hero-art', { opacity: 0, scale: 0.95, duration: 1.6, ease: 'power3.out' }, 0.1);
       gsap.utils.toArray<HTMLElement>('.hero [data-depth]').forEach((el) => {
         gsap.to(el, { y: () => -parseFloat(el.dataset.depth || '0') * 260, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       });
