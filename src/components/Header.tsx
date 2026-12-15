@@ -1,24 +1,36 @@
+import { Suspense } from 'react';
+import Link from 'next/link';
+import { NavLinks } from './NavLinks';
+import { NAV_ITEMS } from '@/content/nav';
 import { ThemeToggle } from './ThemeToggle';
+
+function NavLinksFallback() {
+  return (
+    <nav className="nav-links" aria-label="Sections">
+      {NAV_ITEMS.map((item) => (
+        <Link key={item.href} href={item.href}>
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
 
 export function Header({ siteName }: { siteName: string }) {
   return (
     <header className="nav">
       <div className="wrap">
-        <a className="brand" href="#top">
+        <Link className="brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element -- brand mark SVG */}
           <img src="/brand/sooth.svg" alt="" width={1336} height={775} />
           {siteName}
-        </a>
-        <nav className="nav-links" aria-label="Sections">
-          <a href="#breathe">Breathe</a>
-          <a href="#features">Inside the app</a>
-          <a href="#day">Your day</a>
-          <a href="#safety">Safety</a>
-          <a href="#faq">FAQ</a>
-        </nav>
+        </Link>
+        <Suspense fallback={<NavLinksFallback />}>
+          <NavLinks />
+        </Suspense>
         <div className="nav-end">
           <ThemeToggle />
-          <a className="btn" href="#join" data-magnet>Join the early list</a>
+          <Link className="btn" href="/#join" scroll={false} data-magnet>Join the early list</Link>
         </div>
       </div>
     </header>

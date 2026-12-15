@@ -20,7 +20,7 @@ export const FEATURES = [
   { tag: 'For the hard moment', title: 'Comfort Me', text: 'Pick how you feel. A 10-minute voice journey walks you through five gentle steps, in a female or male voice.', shot: '/app/04-feeling.webp' },
   { tag: 'Mornings', title: 'Morning Glow', text: 'Five short affirmations to start the day softly, one at a time, before your phone gets loud.', shot: '/app/09-glow.webp' },
   { tag: 'Nights', title: 'Evening Unwind', text: 'Five gentle prompts to close the day. Your answers are saved, just for you.', shot: '/app/06-checkin.webp' },
-  { tag: '1 to 3 minutes', title: 'Tiny Resets', text: 'Six quick activities for the in-between moments: shake it out, cold water, a body scan and more.', shot: '/app/08-breathe.webp' },
+  { tag: '1 to 3 minutes', title: 'Tiny Resets', text: 'Six quick activities for the in-between moments: shake it out, cold water, a body scan and more.', shot: '/app/12-ground.webp' },
   { tag: 'Get moving', title: 'Mindful Walk', text: 'Pick a 5 to 20 minute goal. Soothely counts your steps and distance, and cheers you on every 250 steps.', shot: '/app/07-home.webp' },
   { tag: 'Always free', title: 'Get Support', text: 'Call Tele-MANAS 14416 or 112 in one tap, text someone you trust, or ground yourself with 5-4-3-2-1.', shot: '/app/11-support.webp' },
 ];

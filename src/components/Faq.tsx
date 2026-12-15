@@ -30,11 +30,11 @@ function Item({ q, a, i }: { q: string; a: string; i: number }) {
   );
 }
 
-export function Faq() {
+export function Faq({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
   return (
     <section className="sec faq" id="faq" aria-labelledby="faq-h" data-roam="sit" data-roam-anchor=".sec-head" data-roam-at="0.2,1,0,56" data-roam-say="Questions? I’ve got answers.">
       <div className="wrap faq-grid">
-        <div className="sec-head"><div className="eyebrow">FAQ</div><Display id="faq-h" className="display h2" parts={['Questions, ', ['gently'], ' answered.']} /></div>
+        <div className="sec-head"><div className="eyebrow">FAQ</div><Display as={headingAs} id="faq-h" className="display h2" parts={['Questions, ', ['gently'], ' answered.']} /></div>
         <div className="faq-list" data-stagger>{FAQ.map(([q, a], i) => <Item key={q} q={q} a={a} i={i} />)}</div>
       </div>
     </section>

@@ -196,3 +196,7 @@ html[data-dark] .rc-btn,body[data-layout="journal"] .rc-btn{background:#FEA77A;c
 .roam.is-sleep,.roam.is-sleep *{animation:none!important}
 .roam.is-sleep .roam-z{display:none}
 .roam.is-sleep .roam-me:hover{transform:none}
+
+/* on the footer screen, place Sooth's bubble to the left so it stays clear of footer links and copy */
+.roam.is-footer .roam-bubble{right:calc(100% + 14px);bottom:8px;max-width:min(240px,calc(100vw - 190px));border-radius:18px 18px 6px 18px;transform-origin:100% 85%}
+@media (max-width:700px){.roam.is-footer .roam-bubble{right:calc(100% + 12px);bottom:0;max-width:min(230px,calc(100vw - 134px))}}

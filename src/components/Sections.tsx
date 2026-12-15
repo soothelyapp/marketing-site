@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Display } from './Display';
 import { FEATURES, MARQUEE, PROMISES, HELPLINE, type PromiseIcon } from '@/content/home';
 
@@ -10,19 +11,34 @@ export function Marquee() {
   );
 }
 
-// Pinned and scrubbed by the motion layer: in for four, hold for two, out for six.
-export function Breathe() {
+export function AppStrip({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
   return (
-    <section className="breathe" id="breathe" aria-label="Breathe with us" data-roam="breathe" data-roam-anchor=".breathe-inner" data-roam-at="0.88,0.94" data-roam-face="-1" data-roam-say="Breathe with me. Nice and slow.">
-      <div className="breathe-inner">
-        <div className="b-glow" /><div className="b-ring" /><div className="b-orb" />
-        <div className="b-text" aria-live="polite">
-          <div className="b-phase"><span className="b-word">Breathe in</span><span className="b-count">for four</span></div>
-          <div className="b-phase"><span className="b-word">Hold</span><span className="b-count">for two</span></div>
-          <div className="b-phase"><span className="b-word">Breathe out</span><span className="b-count">for six</span></div>
+    <section className="sec app-strip" aria-labelledby="app-strip-h">
+      <div className="wrap app-strip-grid">
+        <div className="app-strip-copy">
+          <div className="sec-head">
+            <div className="eyebrow">Inside the app</div>
+            <Display as={headingAs} id="app-strip-h" className="display h2" parts={['Small tools for ', ['hard'], ' moments.']} />
+          </div>
+          <Link className="strip-link" href="/features">See inside the app</Link>
+        </div>
+        <div className="app-strip-phone">
+          <div className="phone">
+            <div className="screen">
+              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP export of the app screen */}
+              <img
+                className="app-shot on"
+                src="/app/07-home.webp"
+                alt="Home screen in the Soothely app"
+                width={600}
+                height={1300}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
         </div>
       </div>
-      <div className="b-side"><div className="eyebrow">Try it now</div><p>Scroll slowly and breathe with the circle. A longer out-breath tells your body it is safe.</p></div>
     </section>
   );
 }
@@ -32,11 +48,11 @@ export function Breathe() {
 const SHOWN = FEATURES.slice(0, 4);
 const MORE = FEATURES.slice(4);
 
-export function Features() {
+export function Features({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
   return (
     <section className="feats" id="features" aria-labelledby="feat-h" data-roam="walk" data-roam-anchor=".feats-phone" data-roam-at="0.92,0.96" data-roam-say="Walk with me. These are my favourite tools.">
       <div className="wrap">
-        <div className="sec-head"><div className="eyebrow">Inside the app</div><Display id="feat-h" className="display h2" parts={['Small tools for ', ['hard'], ' moments.']} /></div>
+        <div className="sec-head"><div className="eyebrow">Inside the app</div><Display as={headingAs} id="feat-h" className="display h2" parts={['Small tools for ', ['hard'], ' moments.']} /></div>
         <div className="feats-grid">
           <div className="feats-stage">
             <div className="feats-phone">
@@ -47,7 +63,6 @@ export function Features() {
                   <img key={f.title} className={`app-shot${i === 0 ? ' on' : ''}`} src={f.shot} alt={`${f.title} screen in the Soothely app`} width={600} height={1300} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
                 ))}
               </div></div>
-              <div className="feats-count" aria-hidden="true"><b>01</b> / {String(SHOWN.length).padStart(2, '0')}</div>
             </div>
           </div>
           <ol className="feats-list">
@@ -82,11 +97,11 @@ const ICONS: Record<PromiseIcon, React.ReactNode> = {
   data: <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>,
 };
 
-export function Promises() {
+export function Promises({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
   return (
     <section className="sec promises" id="safety" aria-labelledby="safe-h" data-roam="sit" data-roam-anchor=".help-pill" data-roam-at="0.5,0,0,4" data-roam-say="Help is always two taps away. You’re not alone.">
       <div className="wrap">
-        <div className="sec-head"><div className="eyebrow">Our promises</div><Display id="safe-h" className="display h2" parts={['What we’ll ', ['always'], ' do.']} /></div>
+        <div className="sec-head"><div className="eyebrow">Our promises</div><Display as={headingAs} id="safe-h" className="display h2" parts={['What we’ll ', ['always'], ' do.']} /></div>
         <ul className="promise-grid" data-stagger>
           {PROMISES.map((p) => (
             <li className="promise" key={p.title}>

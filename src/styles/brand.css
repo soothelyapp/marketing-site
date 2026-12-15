@@ -59,7 +59,7 @@ body[data-layout="journal"] .nb-ripple{border-color:var(--sea-crest)}
 @keyframes nb-life{0%,100%{transform:scale(1) rotate(-1.5deg)}50%{transform:scale(1.035) rotate(1deg)}}
 @keyframes nb-ripple{0%{opacity:0;transform:scale(.7,.7)}10%{opacity:.6}68%,100%{opacity:0;transform:scale(1.5,1.8)}}
 @media (prefers-reduced-motion:reduce){.nb-ride img,.nb-ripple{animation:none}}
-.nb-sea.cta-scene{height:clamp(240px,26vw,380px);margin-top:48px}
+.nb-sea.cta-scene{overflow:visible;overflow-x:clip;height:clamp(240px,26vw,380px);margin-top:48px}
 /* in a hero illustration the sea fills the lower part of the art box (beats the old .hero-art img/svg rules) */
 .hero-art .art-sea{position:absolute;left:-8%;right:-8%;bottom:-2%;top:auto;width:auto;height:52%;z-index:1;pointer-events:none}
 .hero-art .art-sea .nb-sea{height:100%}

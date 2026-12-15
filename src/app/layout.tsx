@@ -1,6 +1,10 @@
+import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Funnel_Display, Funnel_Sans } from 'next/font/google';
 import { getSiteContent } from '@/lib/site';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { Motion } from '@/components/Motion';
 import '@/styles/tokens.css';
 import '@/styles/soothe.css';
 import '@/styles/phones.css';
@@ -35,13 +39,21 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default async function RootLayout({ children }: LayoutProps<'/'>) {
+  const site = await getSiteContent();
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body data-layout="classic" data-art="shell">{children}</body>
+      <body data-layout="classic" data-art="shell">
+        <Header siteName={site.settings.siteName} />
+        <Suspense fallback={null}>
+          <Motion />
+        </Suspense>
+        {children}
+        <Footer site={site} />
+      </body>
     </html>
   );
 }

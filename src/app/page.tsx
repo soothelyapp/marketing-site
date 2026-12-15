@@ -1,31 +1,29 @@
+import type { Metadata } from 'next';
 import { getSiteContent } from '@/lib/site';
-import { Header } from '@/components/Header';
+import { PageTransition } from '@/components/PageTransition';
 import { Hero } from '@/components/Hero';
-import { Marquee, Breathe, Features, Day, Promises } from '@/components/Sections';
+import { Marquee, AppStrip, Day } from '@/components/Sections';
 import { Feelings } from '@/components/Feelings';
-import { Faq } from '@/components/Faq';
 import { Join } from '@/components/Join';
-import { Footer } from '@/components/Footer';
-import { Motion } from '@/components/Motion';
 
-export default async function Home() {
+export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteContent();
+  return {
+    title: site.seo.title,
+    description: site.seo.description,
+  };
+}
+
+export default function Home() {
   return (
-    <>
-      <Header siteName={site.settings.siteName} />
-      <main id="top">
-        <Hero />
-        <Marquee />
-        <Breathe />
-        <Feelings />
-        <Features />
-        <Day />
-        <Promises />
-        <Faq />
-        <Join />
-      </main>
-      <Footer site={site} />
-      <Motion />
-    </>
+    <PageTransition>
+      {/* Ordered page sections: add new sections here (Hero owns h1; sections below use h2). */}
+      <Hero />
+      <Marquee />
+      <Feelings headingAs="h2" />
+      <AppStrip headingAs="h2" />
+      <Day headingAs="h2" />
+      <Join headingAs="h2" />
+    </PageTransition>
   );
 }

@@ -1,11 +1,12 @@
 /*
-  Sooth, the corner companion (bottom-right). Tap for a small card (breathe, join, help); drag it and
+  Sooth, the corner companion (bottom-right). Tap for a small card (join, help); drag it and
   it springs home; it paddles while you scroll, naps when you're idle, says a line when a section with
   data-roam-say comes into view, and now and then says a gentle punch line.
   mountRoam() builds it and returns a cleanup that removes every listener, timer and observer, so React
   can mount and unmount it safely (StrictMode mounts twice in development).
 */
 type Lenisish = { scrollTo: (t: Element, o?: { offset?: number }) => void } | null;
+export type RoamHandle = { destroy: () => void; refresh: () => void };
 
 const QUIPS = [
   'Slow is still moving forward.',
@@ -24,7 +25,7 @@ const QUIPS = [
 const MOVES: [string, number][] = [['is-look-l', 1800], ['is-look-r', 1800], ['is-wiggle', 1300], ['is-peek', 1700], ['is-stretch', 1500], ['is-spin', 1000], ['is-happy', 1800], ['is-nod', 1200], ['is-wave', 3400]];
 const HEART = '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 
-export function mountRoam(getLenis: () => Lenisish): () => void {
+export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => void): RoamHandle {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const store = {
     get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -42,8 +43,6 @@ export function mountRoam(getLenis: () => Lenisish): () => void {
   const stop = (id: number | undefined) => { if (id !== undefined) { clearTimeout(id); timers.delete(id); } };
   const on = (t: EventTarget, type: string, fn: EventListener, opts?: AddEventListenerOptions) => { t.addEventListener(type, fn, opts); offs.push(() => t.removeEventListener(type, fn, opts)); };
 
-  const breatheEl = $('[data-roam="breathe"]') || $('#breathe');
-  const joinEl = $('#join form') || $('[data-roam="wave"]');
   const go = (t: Element | null) => {
     if (!t) return;
     const L = getLenis();
@@ -58,8 +57,7 @@ export function mountRoam(getLenis: () => Lenisish): () => void {
       '<p class="rc-hi" id="roam-hi">Hi, I’m Sooth.</p>' +
       '<p class="rc-sub">Need a calm minute? I’m slow, so there’s no rush.</p>' +
       '<div class="rc-btns">' +
-        (breatheEl ? '<button type="button" class="rc-btn" data-go="breathe">Breathe with me</button>' : '') +
-        (joinEl ? '<button type="button" class="rc-btn alt" data-go="join">Join the early list</button>' : '') +
+        '<button type="button" class="rc-btn alt" data-go="/#join">Join the early list</button>' +
       '</div>' +
       '<p class="rc-help">Struggling right now? Call Tele-MANAS <a href="tel:14416">14416</a> or emergency <a href="tel:112">112</a>.</p>' +
     '</div>' +
@@ -110,10 +108,18 @@ export function mountRoam(getLenis: () => Lenisish): () => void {
   }
   on($('.roam-x', card)!, 'click', () => { setCard(false); store.set('sooth-card', 'seen'); me.focus(); });
   $$('[data-go]', card).forEach((b) => on(b, 'click', () => {
+    const target = b.getAttribute('data-go');
     setCard(false);
     store.set('sooth-card', 'seen');
-    go(b.dataset.go === 'breathe' ? breatheEl : joinEl);
-    if (b.dataset.go === 'breathe') later(() => say('In for four… out for six.', 5000), 900);
+    if (!target) return;
+    if (target === '/#join') {
+      const local = $('#join form') || $('#join');
+      if (local && window.location.pathname === '/') { go(local); return; }
+    } else if (target === '/safety') {
+      const local = $('#safety');
+      if (local && window.location.pathname === '/safety') { go(local); return; }
+    }
+    navigate(target);
   }));
   on(document, 'keydown', ((e: KeyboardEvent) => { if (e.key === 'Escape' && !card.hidden) { setCard(false); me.focus(); } }) as EventListener);
   on(document, 'pointerdown', ((e: PointerEvent) => { if (!card.hidden && !el.contains(e.target as Node)) setCard(false); }) as EventListener);
@@ -154,42 +160,17 @@ export function mountRoam(getLenis: () => Lenisish): () => void {
 
   /* ---------- paddle while scrolling, nap when idle ---------- */
   let idleT: number | undefined, scrollT: number | undefined, sleeping = false, lastY = window.scrollY;
-  // Naps under the nav's "Join the early list" button; swims back to the corner on waking.
-  function napSpot(): string | null {
-    const btn = document.querySelector<HTMLElement>('.nav .btn');
-    if (!btn || reduce) return null;
-    // bring the nav back if it tucked away, and measure where it will rest (top of the screen)
-    const nav = btn.closest<HTMLElement>('.nav');
-    nav?.classList.remove('away');
-    const b = btn.getBoundingClientRect();
-    if (!b.width) return null;
-    const shift = nav ? nav.getBoundingClientRect().top : 0;
-    el.style.translate = '';
-    const h = el.getBoundingClientRect();
-    const x = b.left + b.width / 2 - h.width / 2 - h.left;
-    const y = b.bottom - shift + 10 - h.top;
-    return `${Math.round(x)}px ${Math.round(y)}px`;
-  }
   function wake() {
     stop(idleT);
     if (sleeping) {
       sleeping = false;
       el.classList.remove('is-sleep');
-      if (el.style.translate) {
-        el.classList.add('is-moving', 'face-l');
-        el.style.translate = '';
-        later(() => { el.classList.remove('is-moving'); hop(); }, 700);
-      } else hop();
+      hop();
     }
     idleT = later(() => {
       if (!card.hidden || drag) return;
       sleeping = true;
-      const spot = napSpot();
-      if (!spot) { el.classList.add('is-sleep'); return; }
-      el.classList.add('is-moving');
-      el.classList.remove('face-l');
-      el.style.translate = spot;
-      later(() => { if (sleeping) { el.classList.remove('is-moving'); el.classList.add('is-sleep'); } }, 750);
+      el.classList.add('is-sleep');
     }, 22000);
   }
   on(window, 'scroll', () => {
@@ -216,8 +197,20 @@ export function mountRoam(getLenis: () => Lenisish): () => void {
     const s = e.target.getAttribute('data-roam-say');
     if (e.isIntersecting && s && !seen.has(s)) { seen.add(s); say(s); if (e.target.getAttribute('data-roam') === 'wave') wave(); }
   }), { threshold: 0.45 });
-  $$('[data-roam-say]').forEach((z) => io.observe(z));
+  const footerIo = new IntersectionObserver((es) => {
+    const e = es[0];
+    if (e) el.classList.toggle('is-footer', e.isIntersecting);
+  }, { threshold: 0.12 });
+  const observeZones = () => {
+    io.disconnect();
+    $$('[data-roam-say]').forEach((z) => io.observe(z));
+    footerIo.disconnect();
+    const foot = $('footer');
+    if (foot) footerIo.observe(foot);
+  };
+  observeZones();
   offs.push(() => io.disconnect());
+  offs.push(() => footerIo.disconnect());
 
   /* page events */
   on(document, 'click', ((e: MouseEvent) => { if ((e.target as Element).closest?.('.chip')) hop(); }) as EventListener);
@@ -258,12 +251,19 @@ export function mountRoam(getLenis: () => Lenisish): () => void {
     }, 1400);
   }, 900);
 
-  return () => {
-    alive = false;
-    timers.forEach((id) => clearTimeout(id));
-    timers.clear();
-    offs.forEach((off) => off());
-    el.remove();
-    document.documentElement.classList.remove('roam-on');
+  return {
+    refresh() {
+      if (!alive) return;
+      delete el.dataset.bye;
+      observeZones();
+    },
+    destroy() {
+      alive = false;
+      timers.forEach((id) => clearTimeout(id));
+      timers.clear();
+      offs.forEach((off) => off());
+      el.remove();
+      document.documentElement.classList.remove('roam-on');
+    },
   };
 }

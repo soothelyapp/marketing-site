@@ -2,13 +2,166 @@
 
 /* without motion (reduced motion or no script) the promise words are simply there */
 
-/* footer: settings from the admin */
-.foot-info { display: grid; gap: 6px; justify-items: end; text-align: right; }
-.foot-info p { margin: 0; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: flex-end; }
-.foot-links a { color: var(--ink2); text-decoration: none; }
-.foot-links a:hover { color: var(--ink); text-decoration: underline; }
-@media (max-width: 760px) { .foot-info { justify-items: start; text-align: left; } .foot-links { justify-content: flex-start; } }
+/* footer: 3-column layout (brand, pages, help & contact) + thin bottom row */
+.foot {
+  background: var(--card2);
+  color: var(--ink);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  padding-block: 56px 48px;
+  overflow-x: clip;
+}
+.foot-wrap {
+  font-size: 15px;
+  padding-right: max(20px, calc(188px - max(0px, (100vw - 1200px) / 2)), env(safe-area-inset-right, 0px));
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+.foot-brand,
+.foot-nav,
+.foot-help {
+  min-width: 0;
+}
+.foot-brand {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.foot-logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  color: var(--ink);
+}
+.foot-logo img {
+  width: 38px;
+  height: auto;
+}
+.foot-tagline {
+  margin: 0;
+  color: var(--ink2);
+  line-height: 1.5;
+  max-width: 32ch;
+}
+.foot-disclaimer {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink3);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+.foot-title {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.foot-list {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.foot-list a,
+.foot-email,
+.foot-social a {
+  color: var(--ink2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.foot-list a:hover,
+.foot-list a:focus-visible,
+.foot-email:hover,
+.foot-email:focus-visible,
+.foot-social a:hover,
+.foot-social a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.foot-helplines {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.foot-phone {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 2px;
+  color: var(--ink2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.foot-num {
+  color: var(--warm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.foot-phone:hover,
+.foot-phone:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.foot-contact {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  font-size: 14.5px;
+}
+.foot-email {
+  overflow-wrap: anywhere;
+}
+.foot-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.foot-bottom {
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.foot-copy {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink3);
+  text-align: left;
+}
+@media (max-width: 860px) {
+  .foot {
+    padding-block: 44px 172px;
+  }
+  .foot-wrap {
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .foot-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .foot-help {
+    order: 1;
+  }
+  .foot-nav {
+    order: 2;
+  }
+  .foot-brand {
+    order: 3;
+  }
+  .foot-bottom {
+    margin-top: 36px;
+    padding-top: 20px;
+  }
+}
 
 /* the helpline is a real phone link */
 a.help-pill { text-decoration: none; }

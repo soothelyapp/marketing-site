@@ -10,7 +10,7 @@ type State = { step: 'form' } | { step: 'joining'; email: string } | { step: 'do
   Early-list sign-up. The backend has no early-list endpoint yet, so nothing is sent: the card
   says so. When the endpoint exists, call it in `submit` and keep the same three states.
 */
-export function Join() {
+export function Join({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
   const [state, setState] = useState<State>({ step: 'form' });
   const card = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -40,7 +40,7 @@ export function Join() {
     <section className="cta" id="join" aria-labelledby="join-h" data-roam="wave" data-roam-anchor=".cta-scene" data-roam-at="0.5,0.74" data-roam-say="Take a breath. I’ll be here.">
       <div className="wrap">
         <div className="eyebrow">Coming soon to iOS and Android</div>
-        <Display id="join-h" parts={['Take a breath. We’ll be ', ['here'], '.']} />
+        <Display as={headingAs} id="join-h" parts={['Take a breath. We’ll be ', ['here'], '.']} />
         <p className="lede" style={{ textAlign: 'center' }}>Join the early list and we’ll let you know the moment Soothely is ready.</p>
         {state.step !== 'done' ? (
           <form onSubmit={submit} className={state.step === 'joining' ? 'su-loading' : undefined}>

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Display } from './Display';
 import { Sea } from './Sea';
 
@@ -19,7 +20,7 @@ export function Hero() {
           <div className="eyebrow">Your instant guide to calm</div>
           <Display as="h1" parts={['A soft place to ', ['land'], ', whenever you need one.']} />
           <p className="lede">Soothely helps you pause, find calm and take your next small step. One-minute resets, a gentle turtle guide called Sooth, and help that’s always two taps away.</p>
-          <div className="hero-cta"><a className="btn" href="#join" data-magnet>Join the early list</a></div>
+          <div className="hero-cta"><Link className="btn" href="/#join" scroll={false} data-magnet>Join the early list</Link></div>
         </div>
         <div className="hero-art">
           <div className="blob" data-depth=".06" style={{ inset: '2% 2% 16% 2%', background: 'radial-gradient(circle at 50% 50%,var(--accent-soft) 0%,transparent 66%)' }} />
