@@ -6,7 +6,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Lenis from 'lenis';
-import Snap from 'lenis/snap';
 import { SEA_H, SEA_W, seaY } from '@/lib/sea';
 import { mountRoam, type RoamHandle } from '@/lib/roam';
 
@@ -14,8 +13,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /*
   The page's motion, in one place. Sections are server-rendered; this layer adds:
-  smooth scroll (Lenis), the hero entrance, scroll reveals, the pinned breathing circle,
-  the feature phone, the seas and Sooth in the corner.
+  smooth scroll (Lenis), the hero entrance, scroll reveals, the feature phone crossfade,
+  the seas and Sooth in the corner.
   One shared feel: short rises, calm power/expo eases, reveals play once.
   Everything is created inside useGSAP, so it is reverted on unmount/route change; reduced
   motion gets a still page with the same content.
@@ -134,6 +133,70 @@ export function Motion() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [pathname]);
 
+  // features phone: swap screenshot to match the row nearest the middle of the viewport
+  useEffect(() => {
+    const sec = document.querySelector<HTMLElement>('.feats');
+    if (!sec) return;
+    const shots = Array.from(sec.querySelectorAll<HTMLElement>('.app-shot'));
+    const items = Array.from(sec.querySelectorAll<HTMLElement>('.feat'));
+    const glow = sec.querySelector<HTMLElement>('.feats-glow');
+    if (!shots.length || !items.length) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const GLOW = ['#E39B74', '#FEA77A', '#8E7FB0', '#6F86A6'];
+    let cur = 0;
+
+    items.forEach((x, j) => x.classList.toggle('on', j === 0));
+    shots.forEach((s, j) => s.classList.toggle('on', j === 0));
+    if (!reduce) {
+      gsap.set(shots, { autoAlpha: 0 });
+      gsap.set(shots[0], { autoAlpha: 1 });
+    }
+
+    const go = (i: number) => {
+      if (i === cur || i < 0 || i >= shots.length) return;
+      const from = shots[cur];
+      const to = shots[i];
+      cur = i;
+      items.forEach((x, j) => x.classList.toggle('on', j === i));
+      shots.forEach((s, j) => s.classList.toggle('on', j === i));
+      if (reduce) {
+        if (glow) glow.style.backgroundColor = GLOW[i % GLOW.length];
+        return;
+      }
+      gsap.killTweensOf([from, to]);
+      gsap.to(from, { autoAlpha: 0, duration: 0.45, ease: 'power2.inOut' });
+      gsap.fromTo(to, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: 'power2.out' });
+      if (glow) gsap.to(glow, { backgroundColor: GLOW[i % GLOW.length], duration: 1, ease: 'power2.inOut' });
+    };
+
+    const pickNearest = () => {
+      const mid = window.innerHeight / 2;
+      let best = cur;
+      let bestDist = Infinity;
+      items.forEach((it, idx) => {
+        const r = it.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const dist = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = idx;
+        }
+      });
+      go(best);
+    };
+
+    const io = new IntersectionObserver(pickNearest, {
+      rootMargin: '-25% 0px -25% 0px',
+      threshold: Array.from({ length: 11 }, (_, k) => k / 10),
+    });
+    items.forEach((it) => io.observe(it));
+    return () => {
+      io.disconnect();
+      gsap.killTweensOf(shots);
+    };
+  }, [pathname]);
+
   useGSAP(() => {
     const root = document.documentElement;
     const mm = gsap.matchMedia();
@@ -151,65 +214,7 @@ export function Motion() {
       lenis.scrollTo(0, { immediate: true, force: true });
       lenis.on('scroll', ScrollTrigger.update);
 
-      /* snap cleanly to the top of every top-level section without fighting pinned/long interiors or footer */
       const getSections = () => Array.from(document.querySelectorAll<HTMLElement>('main > section'));
-      const snap = new Snap(lenis, {
-        type: 'proximity',
-        distanceThreshold: '50%',
-        debounce: 320,
-        duration: 0.85,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      });
-
-      type Range = [number, number];
-      let pausedRanges: Range[] = [];
-      let footerFloor = Infinity;
-      let clearSnaps: (() => void)[] = [];
-      const syncSnapState = () => {
-        const y = lenis.scroll;
-        const inside = y > footerFloor || pausedRanges.some(([a, b]) => y > a && y < b);
-        if (inside) snap.stop();
-        else snap.start();
-      };
-      const rebuildSnap = () => {
-        clearSnaps.forEach((remove) => remove());
-        clearSnaps = [];
-
-        const sections = getSections();
-        const vh = window.innerHeight || 1;
-        const pinned = ScrollTrigger.getAll().filter((st) => st.pin);
-        const next: Range[] = [];
-        footerFloor = Infinity;
-
-        for (const sec of sections) {
-          const pinSt = pinned.find((st) => st.trigger === sec || (st.trigger instanceof Node && sec.contains(st.trigger)));
-          if (pinSt) {
-            // Pinned sections only snap at their start; snap stays paused while scrubbing the pin.
-            clearSnaps.push(snap.add(pinSt.start));
-            next.push([pinSt.start + 16, pinSt.end + 16]);
-            continue;
-          }
-          clearSnaps.push(snap.addElement(sec, { align: 'start' }));
-          const top = sec.getBoundingClientRect().top + window.scrollY;
-          const h = sec.offsetHeight;
-          if (h > vh + 40) next.push([top + 16, top + h - vh * 0.55]);
-        }
-
-        const lastSec = sections[sections.length - 1];
-        const footer = document.querySelector<HTMLElement>('footer');
-        if (lastSec && footer) {
-          const lastPin = pinned.find((st) => st.trigger === lastSec || (st.trigger instanceof Node && lastSec.contains(st.trigger)));
-          const lastTop = lastPin ? lastPin.start : lastSec.getBoundingClientRect().top + window.scrollY;
-          const footerTop = footer.getBoundingClientRect().top + window.scrollY;
-          footerFloor = Math.max(lastTop + 24, footerTop - vh + 24);
-        }
-
-        pausedRanges = next;
-        syncSnapState();
-      };
-      lenis.on('scroll', syncSnapState);
-      ScrollTrigger.addEventListener('refresh', rebuildSnap);
-      window.addEventListener('resize', rebuildSnap);
 
       const tick = (t: number) => lenis.raf(t * 1000);
       gsap.ticker.add(tick);
@@ -224,12 +229,6 @@ export function Motion() {
       ScrollTrigger.config({ ignoreMobileResize: true });
       cleanups.push(() => {
         window.removeEventListener('soothely:scrollto', onScrollTo);
-        ScrollTrigger.removeEventListener('refresh', rebuildSnap);
-        window.removeEventListener('resize', rebuildSnap);
-        lenis.off('scroll', syncSnapState);
-        clearSnaps.forEach((remove) => remove());
-        clearSnaps = [];
-        snap.destroy();
         gsap.ticker.remove(tick);
         lenis.destroy();
         lenisRef.current = null;
@@ -244,39 +243,16 @@ export function Motion() {
             .from(sec.querySelectorAll('h1 .w > span'), { yPercent: 110, duration: 1.3, stagger: 0.05, ease: 'power4.out' })
             .from(sec.querySelectorAll('.eyebrow, .lede, .hero-cta'), { y: 22, opacity: 0, duration: 1.1, stagger: 0.08, ease: 'power3.out' }, 0.3)
             .from(sec.querySelectorAll('.hero-art'), { opacity: 0, scale: 0.95, duration: 1.6, ease: 'power3.out' }, 0.1);
-          sec.querySelectorAll<HTMLElement>('[data-depth]').forEach((el) => {
-            gsap.to(el, { y: () => -parseFloat(el.dataset.depth || '0') * 260, ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom top', scrub: true } });
-          });
           sec.querySelectorAll<HTMLElement>('.cloud').forEach((c, i) => {
             gsap.to(c, { x: i % 2 ? -40 : 46, duration: 9 + i * 2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
           });
         }
 
         if (sec.classList.contains('feats')) {
-          const shots = gsap.utils.toArray<HTMLElement>('.app-shot', sec);
-          const items = gsap.utils.toArray<HTMLElement>('.feat', sec);
-          const glow = sec.querySelector<HTMLElement>('.feats-glow');
           const phone = sec.querySelector<HTMLElement>('.feats-phone');
           const grid = sec.querySelector<HTMLElement>('.feats-grid');
-          if (shots.length) {
-            const GLOW = ['#E39B74', '#FEA77A', '#8E7FB0', '#6F86A6'];
-            let cur = 0;
-            gsap.set(shots, { autoAlpha: 0 });
-            gsap.set(shots[0], { autoAlpha: 1 });
-            const go = (i: number) => {
-              if (i === cur) return;
-              const dir = i > cur ? 1 : -1, from = shots[cur], to = shots[i];
-              cur = i;
-              items.forEach((x, j) => x.classList.toggle('on', j === i));
-              gsap.killTweensOf([from, to]);
-              gsap.to(from, { autoAlpha: 0, yPercent: -8 * dir, scale: 0.97, duration: 0.5, ease: 'power2.in' });
-              gsap.fromTo(to, { autoAlpha: 0, yPercent: 10 * dir, scale: 1.02 }, { autoAlpha: 1, yPercent: 0, scale: 1, duration: 0.8, ease: 'expo.out', delay: 0.12 });
-              if (glow) gsap.to(glow, { backgroundColor: GLOW[i % GLOW.length], duration: 1.2, ease: 'power2.inOut' });
-            };
-            items.forEach((it, i) => ScrollTrigger.create({ trigger: it, start: 'top 60%', end: 'bottom 60%', onEnter: () => go(i), onEnterBack: () => go(i) }));
-            if (phone && grid) {
-              gsap.from(phone, { y: 80, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: grid, start: 'top 85%', once: true } });
-            }
+          if (phone && grid) {
+            gsap.from(phone, { y: 80, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: grid, start: 'top 85%', once: true } });
           }
         }
 
@@ -307,7 +283,6 @@ export function Motion() {
       }
 
       ScrollTrigger.sort();
-      rebuildSnap();
       let cancelled = false;
       let hashRaf = 0;
       const initRaf = requestAnimationFrame(() => {

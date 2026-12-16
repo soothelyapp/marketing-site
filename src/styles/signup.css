@@ -118,6 +118,10 @@
 .su-calm-p{margin:0;color:var(--ink2);font-size:17px}
 .su-calm .su-demo{margin:0;font-size:13px;color:var(--ink3)}
 .su-calm .su-again{all:unset;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:4px}
+.su-err{margin:0;font-size:14px;font-weight:600;color:var(--danger)}
+html[data-theme="dark"] .su-err{color:#F6B1AA}
+html[data-theme="light"] .su-err{color:#A3302A}
+.su-note{margin:0;font-size:13.5px;color:var(--ink3)}
 @keyframes su-calm-in{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 /* the tide that carries you back to the top */
 .tide{--tide-1:#34477A;--tide-2:#26365F;--tide-3:#16203A;position:fixed;left:0;right:0;top:0;height:100lvh;z-index:90;pointer-events:none;transform:translateY(100%);will-change:transform}

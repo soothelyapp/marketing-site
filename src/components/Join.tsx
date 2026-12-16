@@ -4,27 +4,52 @@ import { useEffect, useRef, useState } from 'react';
 import { Display } from './Display';
 import { Sea } from './Sea';
 
-type State = { step: 'form' } | { step: 'joining'; email: string } | { step: 'done'; email: string };
+type State = { step: 'form'; error?: string } | { step: 'joining'; email: string } | { step: 'done'; email: string };
 
 /*
-  Early-list sign-up. The backend has no early-list endpoint yet, so nothing is sent: the card
-  says so. When the endpoint exists, call it in `submit` and keep the same three states.
+  Early-list sign-up. Submits to POST /api/waitlist with a honeypot field and keeps
+  the form, joining, error, and done states, dispatching `soothely:joined` and
+  running the tide transition on success.
 */
 export function Join({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
   const [state, setState] = useState<State>({ step: 'form' });
   const card = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const email = new FormData(e.currentTarget).get('email')?.toString().trim() ?? '';
-    if (!email) return;
+    if (state.step === 'joining') return;
+    const fd = new FormData(e.currentTarget);
+    const email = fd.get('email')?.toString().trim() ?? '';
+    const website = fd.get('website')?.toString().trim() ?? '';
+    if (!email) {
+      setState({ step: 'form', error: 'That email doesn’t look right.' });
+      return;
+    }
     setState({ step: 'joining', email });
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(() => {
-      setState({ step: 'done', email });
-      window.dispatchEvent(new CustomEvent('soothely:joined', { detail: { email } }));
-    }, still ? 150 : 900);
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email, website }),
+      });
+      if (res.ok) {
+        setState({ step: 'done', email });
+        window.dispatchEvent(new CustomEvent('soothely:joined', { detail: { email } }));
+        return;
+      }
+      setState({
+        step: 'form',
+        error: res.status === 400
+          ? 'That email doesn’t look right.'
+          : 'We couldn’t add you just now. Please try again in a moment.',
+      });
+    } catch {
+      setState({
+        step: 'form',
+        error: 'We couldn’t add you just now. Please try again in a moment.',
+      });
+    }
   }
 
   useEffect(() => {
@@ -43,18 +68,38 @@ export function Join({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
         <Display as={headingAs} id="join-h" parts={['Take a breath. We’ll be ', ['here'], '.']} />
         <p className="lede" style={{ textAlign: 'center' }}>Join the early list and we’ll let you know the moment Soothely is ready.</p>
         {state.step !== 'done' ? (
-          <form onSubmit={submit} className={state.step === 'joining' ? 'su-loading' : undefined}>
-            <label htmlFor="email" className="sr">Email address</label>
-            <input ref={input} id="email" name="email" type="email" required placeholder="you@example.com" autoComplete="email" readOnly={state.step === 'joining'} />
-            <button className="btn" type="submit" data-magnet aria-busy={state.step === 'joining'}>
-              {state.step === 'joining' ? <><span>Joining</span><span className="su-dots"><i /><i /><i /></span></> : 'Join the early list'}
-            </button>
-          </form>
+          <>
+            <form onSubmit={submit} className={state.step === 'joining' ? 'su-loading' : undefined}>
+              <label htmlFor="email" className="sr">Email address</label>
+              <input
+                ref={input}
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                autoComplete="email"
+                readOnly={state.step === 'joining'}
+                onChange={() => {
+                  if (state.step === 'form' && state.error) setState({ step: 'form' });
+                }}
+              />
+              <div className="hp" aria-hidden="true">
+                <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              </div>
+              <button className="btn" type="submit" data-magnet aria-busy={state.step === 'joining'}>
+                {state.step === 'joining' ? <><span>Joining</span><span className="su-dots"><i /><i /><i /></span></> : 'Join the early list'}
+              </button>
+            </form>
+            {state.step === 'form' && state.error && (
+              <p className="su-err" role="alert">{state.error}</p>
+            )}
+            <p className="su-note">One email when Soothely launches. No spam, and we never share it.</p>
+          </>
         ) : (
           <div className="su-calm" role="status" tabIndex={-1} ref={card}>
             <p className="su-calm-h">Your sage, Sooth, is here to bring you the <b>peace</b> you’ve wanted.</p>
             <p className="su-calm-p">We’ll write to <b>{state.email}</b> the moment Soothely is ready.</p>
-            <p className="su-demo">Preview build: the early list isn’t connected yet, so no email was sent.</p>
             <button type="button" className="su-again" onClick={() => { setState({ step: 'form' }); window.setTimeout(() => input.current?.focus(), 0); }}>Use a different email</button>
           </div>
         )}

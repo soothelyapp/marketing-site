@@ -1,21 +1,22 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Display } from './Display';
 import { MOMENTS } from '@/content/home';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
+
+const STEP_MS = 4000;
 
 // The app's scenes: dawn, day, late afternoon, evening, night.
 const SKY = [
-  { s1: '#FEA77A', s2: '#F7E3D3', orb: '#FFD7B8', sunX: 14, sunY: 62, h1: '#E8A58A', h2: '#C98A78', ink: '#161E33', stars: 0 },
-  { s1: '#B9CBE0', s2: '#EEF1F4', orb: '#FFF1DE', sunX: 44, sunY: 16, h1: '#AFC2D6', h2: '#93A9C0', ink: '#161E33', stars: 0 },
-  { s1: '#FEA77A', s2: '#B9A7D0', orb: '#FFC59E', sunX: 72, sunY: 38, h1: '#D98C7A', h2: '#8E7FB0', ink: '#161E33', stars: 0 },
-  { s1: '#26243F', s2: '#3A3560', orb: '#FFE3CC', sunX: 90, sunY: 76, h1: '#33304F', h2: '#26243F', ink: '#F7F1E5', stars: 0.55 },
-  { s1: '#0E1424', s2: '#1B2440', orb: '#FFE3CC', sunX: 96, sunY: 88, h1: '#1B2440', h2: '#121A2E', ink: '#F7F1E5', stars: 1 },
+  { s1: '#FEA77A', s2: '#F7E3D3', orb: '#FFD7B8', sunX: 14, sunY: 62, sunAlpha: 1, sunScale: 0.95, moonX: 72, moonY: 44, moonAlpha: 0, moonScale: 0.85, h1: '#E8A58A', h2: '#C98A78', ink: '#161E33', stars: 0 },
+  { s1: '#B9CBE0', s2: '#EEF1F4', orb: '#FFF1DE', sunX: 44, sunY: 16, sunAlpha: 1, sunScale: 1, moonX: 72, moonY: 44, moonAlpha: 0, moonScale: 0.85, h1: '#AFC2D6', h2: '#93A9C0', ink: '#161E33', stars: 0 },
+  { s1: '#FEA77A', s2: '#B9A7D0', orb: '#FFC59E', sunX: 72, sunY: 38, sunAlpha: 1, sunScale: 1, moonX: 72, moonY: 44, moonAlpha: 0, moonScale: 0.85, h1: '#D98C7A', h2: '#8E7FB0', ink: '#161E33', stars: 0 },
+  { s1: '#26243F', s2: '#3A3560', orb: '#FFE3CC', sunX: 90, sunY: 76, sunAlpha: 0, sunScale: 0.85, moonX: 66, moonY: 26, moonAlpha: 0.65, moonScale: 0.94, h1: '#33304F', h2: '#26243F', ink: '#F7F1E5', stars: 0.55 },
+  { s1: '#0E1424', s2: '#1B2440', orb: '#FFE3CC', sunX: 96, sunY: 88, sunAlpha: 0, sunScale: 0.85, moonX: 52, moonY: 14, moonAlpha: 1, moonScale: 1, h1: '#1B2440', h2: '#121A2E', ink: '#F7F1E5', stars: 1 },
 ];
 
 // Fixed star field (same on server and client).
@@ -25,12 +26,17 @@ const HILLS_H1 = 'M0 120 C180 50 360 60 560 118 C740 170 920 80 1200 70 V220 H0Z
 const HILLS_H2 = 'M0 170 C220 120 460 140 640 168 C820 196 1000 150 1200 144 V220 H0Z';
 
 /*
-  A day with Soothely. With motion on, the section pins for the full screen and scrolling drives a
-  single continuous timeline: five moments travel sideways across the sky while the sky colours,
-  hills, sun, moon and stars shift smoothly from morning to night. Reduced motion renders a simple
-  vertical list with each moment's own sky colours.
+  A day with Soothely. One full-viewport frame that auto-plays through the day's moments every
+  4 s while at least 40% in view, tweening sky colours, hills, sun, moon and stars while the
+  moment copy crossfades in place. A Pause/Play button lets anyone stop or resume; with reduced
+  motion it starts on morning with no auto-play and Play steps one moment per click.
 */
 export function Day({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
   const root = useRef<HTMLElement>(null);
   const skyRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -39,109 +45,145 @@ export function Day({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
   const moonRef = useRef<HTMLDivElement>(null);
   const hillRef = useRef<SVGSVGElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const prevIndex = useRef(0);
+  const mounted = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= 0.4),
+      { threshold: [0, 0.4, 0.6] },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reduced || paused || !inView) return;
+    const id = window.setTimeout(() => {
+      setIndex((cur) => (cur + 1) % MOMENTS.length);
+    }, STEP_MS);
+    return () => window.clearTimeout(id);
+  }, [index, paused, inView, reduced]);
 
   useGSAP(() => {
-    const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const el = root.current;
-      const sky = skyRef.current;
-      const track = trackRef.current;
-      if (!el || !sky || !track) return;
+    const sky = skyRef.current;
+    const track = trackRef.current;
+    if (!sky || !track) return;
 
-      const panels = gsap.utils.toArray<HTMLElement>('.day-panel', track);
-      const n = panels.length;
-      if (n < 2) return;
+    const panels = gsap.utils.toArray<HTMLElement>('.day-panel', track);
+    const n = panels.length;
+    if (!n) return;
 
+    const S = SKY[index];
+    const prev = prevIndex.current;
+
+    if (!mounted.current || reduced || prev === index) {
+      mounted.current = true;
+      prevIndex.current = index;
+      gsap.killTweensOf([sky, starsRef.current, sunRef.current, moonRef.current, hillRef.current, progressRef.current]);
       gsap.set(sky, {
-        '--s1': SKY[0].s1,
-        '--s2': SKY[0].s2,
-        '--h1': SKY[0].h1,
-        '--h2': SKY[0].h2,
-        '--orb': SKY[0].orb,
-        '--sky-ink': SKY[0].ink,
+        '--s1': S.s1,
+        '--s2': S.s2,
+        '--h1': S.h1,
+        '--h2': S.h2,
+        '--orb': S.orb,
+        '--sky-ink': S.ink,
       });
-      if (starsRef.current) gsap.set(starsRef.current, { autoAlpha: 0 });
-      if (sunRef.current) gsap.set(sunRef.current, { left: `${SKY[0].sunX}%`, top: `${SKY[0].sunY}%`, autoAlpha: 1, scale: 0.95 });
-      if (moonRef.current) gsap.set(moonRef.current, { left: '72%', top: '44%', autoAlpha: 0, scale: 0.85 });
-      if (progressRef.current) gsap.set(progressRef.current, { scaleX: 0 });
+      if (starsRef.current) gsap.set(starsRef.current, { autoAlpha: S.stars });
+      if (sunRef.current) gsap.set(sunRef.current, { left: `${S.sunX}%`, top: `${S.sunY}%`, autoAlpha: S.sunAlpha, scale: S.sunScale });
+      if (moonRef.current) gsap.set(moonRef.current, { left: `${S.moonX}%`, top: `${S.moonY}%`, autoAlpha: S.moonAlpha, scale: S.moonScale });
+      if (hillRef.current) gsap.set(hillRef.current, { xPercent: -(index * 3) });
+      if (progressRef.current) gsap.set(progressRef.current, { scaleX: (index + 1) / n });
 
       panels.forEach((panel, k) => {
         const lines = gsap.utils.toArray<HTMLElement>('.sky-time, .sky-label, h3, p', panel);
-        gsap.set(lines, k === 0 ? { autoAlpha: 1, y: 0 } : { autoAlpha: 0, y: 26 });
+        gsap.killTweensOf(lines);
+        gsap.set(panel, { autoAlpha: k === index ? 1 : 0 });
+        gsap.set(lines, k === index ? { autoAlpha: 1, y: 0 } : { autoAlpha: 0, y: 16 });
       });
+      return;
+    }
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: el,
-          start: 'top top',
-          end: () => `+=${Math.round(Math.max(window.innerHeight * 2.6, Math.min(window.innerWidth * (n - 1), window.innerHeight * 4)))}`,
-          pin: '.day-pin',
-          pinSpacing: true,
-          scrub: 0.8,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          refreshPriority: 1,
-        },
-      });
+    prevIndex.current = index;
 
-      tl.to(track, { xPercent: -((n - 1) / n) * 100, ease: 'none', duration: n - 1 }, 0);
-      if (progressRef.current) tl.to(progressRef.current, { scaleX: 1, ease: 'none', duration: n - 1 }, 0);
-      if (hillRef.current) tl.to(hillRef.current, { xPercent: -12, ease: 'none', duration: n - 1 }, 0);
-
-      for (let i = 1; i < n; i++) {
-        tl.to(sky, {
-          '--s1': SKY[i].s1,
-          '--s2': SKY[i].s2,
-          '--h1': SKY[i].h1,
-          '--h2': SKY[i].h2,
-          '--orb': SKY[i].orb,
-          '--sky-ink': SKY[i].ink,
-          ease: 'none',
-          duration: 1,
-        }, i - 1);
-      }
-
-      if (sunRef.current) {
-        const sun = sunRef.current;
-        tl.to(sun, { left: `${SKY[1].sunX}%`, scale: 1, ease: 'none', duration: 1 }, 0)
-          .to(sun, { top: `${SKY[1].sunY}%`, ease: 'sine.out', duration: 1 }, 0)
-          .to(sun, { left: `${SKY[2].sunX}%`, ease: 'none', duration: 1 }, 1)
-          .to(sun, { top: `${SKY[2].sunY}%`, ease: 'sine.in', duration: 1 }, 1)
-          .to(sun, { left: `${SKY[3].sunX}%`, scale: 0.85, ease: 'none', duration: 1 }, 2)
-          .to(sun, { top: `${SKY[3].sunY}%`, ease: 'sine.in', duration: 1 }, 2)
-          .to(sun, { autoAlpha: 0, ease: 'power1.in', duration: 0.65 }, 2.25);
-      }
-
-      if (starsRef.current) {
-        tl.to(starsRef.current, { autoAlpha: SKY[3].stars, ease: 'sine.inOut', duration: 0.8 }, 2.2)
-          .to(starsRef.current, { autoAlpha: SKY[4].stars, ease: 'none', duration: 1 }, 3);
-      }
-
-      if (moonRef.current) {
-        tl.to(moonRef.current, { left: '66%', top: '26%', autoAlpha: 0.65, scale: 0.94, ease: 'sine.out', duration: 0.8 }, 2.2)
-          .to(moonRef.current, { left: '52%', top: '14%', autoAlpha: 1, scale: 1, ease: 'sine.out', duration: 1 }, 3);
-      }
-
-      panels.forEach((panel, k) => {
-        const lines = gsap.utils.toArray<HTMLElement>('.sky-time, .sky-label, h3, p', panel);
-        if (k > 0) {
-          tl.to(lines, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.045, ease: 'power2.out' }, k - 0.7);
-        }
-        if (k < n - 1) {
-          tl.to(lines, { autoAlpha: 0, y: -16, duration: 0.45, stagger: 0.03, ease: 'power2.in' }, k + 0.2);
-        }
-      });
-
-      const raf = requestAnimationFrame(() => {
-        ScrollTrigger.sort();
-        ScrollTrigger.refresh();
-      });
-
-      return () => {
-        cancelAnimationFrame(raf);
-      };
+    gsap.to(sky, {
+      '--s1': S.s1,
+      '--s2': S.s2,
+      '--h1': S.h1,
+      '--h2': S.h2,
+      '--orb': S.orb,
+      '--sky-ink': S.ink,
+      duration: 1.2,
+      ease: 'power2.inOut',
+      overwrite: 'auto',
     });
-  }, { scope: root });
+    if (starsRef.current) {
+      gsap.to(starsRef.current, { autoAlpha: S.stars, duration: 1.2, ease: 'power2.inOut', overwrite: 'auto' });
+    }
+    if (sunRef.current) {
+      gsap.to(sunRef.current, {
+        left: `${S.sunX}%`,
+        top: `${S.sunY}%`,
+        autoAlpha: S.sunAlpha,
+        scale: S.sunScale,
+        duration: 1.2,
+        ease: 'power2.inOut',
+        overwrite: 'auto',
+      });
+    }
+    if (moonRef.current) {
+      gsap.to(moonRef.current, {
+        left: `${S.moonX}%`,
+        top: `${S.moonY}%`,
+        autoAlpha: S.moonAlpha,
+        scale: S.moonScale,
+        duration: 1.2,
+        ease: 'power2.inOut',
+        overwrite: 'auto',
+      });
+    }
+    if (hillRef.current) {
+      gsap.to(hillRef.current, { xPercent: -(index * 3), duration: 1.2, ease: 'power2.inOut', overwrite: 'auto' });
+    }
+    if (progressRef.current) {
+      gsap.to(progressRef.current, { scaleX: (index + 1) / n, duration: 1.2, ease: 'power2.inOut', overwrite: 'auto' });
+    }
+
+    panels.forEach((panel, k) => {
+      const lines = gsap.utils.toArray<HTMLElement>('.sky-time, .sky-label, h3, p', panel);
+      gsap.killTweensOf([panel, ...lines]);
+      if (k === prev) {
+        gsap.to(lines, {
+          autoAlpha: 0,
+          y: -14,
+          duration: 0.4,
+          stagger: 0.025,
+          ease: 'power2.in',
+          onComplete: () => { gsap.set(panel, { autoAlpha: 0 }); },
+        });
+      } else if (k === index) {
+        gsap.set(panel, { autoAlpha: 1 });
+        gsap.fromTo(
+          lines,
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.65, delay: 0.2, stagger: 0.04, ease: 'power2.out' },
+        );
+      } else {
+        gsap.set(panel, { autoAlpha: 0 });
+        gsap.set(lines, { autoAlpha: 0, y: 16 });
+      }
+    });
+  }, { scope: root, dependencies: [index, reduced] });
 
   return (
     <section ref={root} className="sec day" id="day" aria-labelledby="day-h" data-roam="day" data-roam-anchor=".sky" data-roam-at="0.94,1,0,6">
@@ -170,32 +212,33 @@ export function Day({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
             <path className="h2" d={HILLS_H2} />
           </svg>
           <div ref={trackRef} className="day-track">
-            {MOMENTS.map((m, k) => {
-              const S = SKY[k];
-              const panelVars = {
-                '--p-s1': S.s1,
-                '--p-s2': S.s2,
-                '--p-h1': S.h1,
-                '--p-h2': S.h2,
-                color: S.ink,
-              } as React.CSSProperties;
-              return (
-                <article key={m.time} className="day-panel" style={panelVars}>
-                  <div className="day-panel-bg" aria-hidden="true">
-                    <svg className="sky-hill" viewBox="0 0 1200 220" preserveAspectRatio="none">
-                      <path className="h1" d={HILLS_H1} />
-                      <path className="h2" d={HILLS_H2} />
-                    </svg>
-                  </div>
-                  <div className="sky-copy">
-                    <div className="sky-time">{m.time}</div>
-                    <div className="sky-label">{m.label}</div>
-                    <h3>{m.title}</h3>
-                    <p>{m.text}</p>
-                  </div>
-                </article>
-              );
-            })}
+            {MOMENTS.map((m, k) => (
+              <article key={m.time} className={`day-panel${k === index ? ' on' : ''}`} aria-hidden={k !== index}>
+                <div className="sky-copy">
+                  <div className="sky-time">{m.time}</div>
+                  <div className="sky-label">{m.label}</div>
+                  <h3>{m.title}</h3>
+                  <p>{m.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="day-controls">
+            <span className="day-status">{MOMENTS[index].label} · {index + 1} of {MOMENTS.length}</span>
+            <button
+              type="button"
+              className="day-toggle"
+              aria-pressed={reduced ? false : paused}
+              onClick={() => {
+                if (reduced) {
+                  setIndex((cur) => (cur + 1) % MOMENTS.length);
+                } else {
+                  setPaused((p) => !p);
+                }
+              }}
+            >
+              {reduced || paused ? 'Play' : 'Pause'}
+            </button>
           </div>
           <div className="day-progress" aria-hidden="true">
             <div ref={progressRef} className="day-progress-bar" />

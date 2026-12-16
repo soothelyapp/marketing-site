@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { getSiteContent } from '@/lib/site';
 import { PageTransition } from '@/components/PageTransition';
 import { Hero } from '@/components/Hero';
-import { Marquee, AppStrip, Day } from '@/components/Sections';
+import { Marquee, Day } from '@/components/Sections';
 import { Feelings } from '@/components/Feelings';
+import { WhyJoin } from '@/components/WhyJoin';
 import { Join } from '@/components/Join';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,8 +22,8 @@ export default function Home() {
       <Hero />
       <Marquee />
       <Feelings headingAs="h2" />
-      <AppStrip headingAs="h2" />
       <Day headingAs="h2" />
+      <WhyJoin headingAs="h2" />
       <Join headingAs="h2" />
     </PageTransition>
   );

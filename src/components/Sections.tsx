@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { AppShot } from './AppShot';
 import { Display } from './Display';
 import { FEATURES, MARQUEE, PROMISES, HELPLINE, type PromiseIcon } from '@/content/home';
@@ -12,35 +11,8 @@ export function Marquee() {
   );
 }
 
-export function AppStrip({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
-  return (
-    <section className="sec app-strip" aria-labelledby="app-strip-h">
-      <div className="wrap app-strip-grid">
-        <div className="app-strip-copy">
-          <div className="sec-head">
-            <div className="eyebrow">Inside the app</div>
-            <Display as={headingAs} id="app-strip-h" className="display h2" parts={['Small tools for ', ['hard'], ' moments.']} />
-          </div>
-          <Link className="strip-link" href="/features">See inside the app</Link>
-        </div>
-        <div className="app-strip-phone">
-          <div className="phone">
-            <div className="screen">
-              <AppShot
-                base="/app/home"
-                alt="Home screen in the Soothely app"
-                className="on"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// One phone stays in view while the copy scrolls beside it; the screen changes with the copy,
-// the way the app moves between its own screens.
+// One phone stays sticky beside the feature list while the copy scrolls; the screen
+// crossfades to match whichever row is nearest the middle of the viewport.
 const SHOWN = FEATURES.slice(0, 4);
 const MORE = FEATURES.slice(4);
 
