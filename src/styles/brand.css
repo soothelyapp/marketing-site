@@ -78,8 +78,11 @@ html[data-theme="dark"] .sea--dawn{--sea-1:#3A3656;--sea-2:#232845;--sea-front:#
 .g-cta-sea.nb-sea{height:clamp(220px,24vw,340px)}
 img.g-mini{width:64px;height:auto}
 /* real app screens inside every phone frame */
-.screen img.app-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:inherit;display:block}
-.screen:has(img.app-shot){position:relative;padding:0;overflow:hidden}
+.screen .app-shot{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;display:block;overflow:hidden}
+.screen:has(.app-shot){position:relative;padding:0;overflow:hidden}
+.app-shot > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+html[data-theme="dark"] .app-shot .shot-l{display:none}
+html[data-theme="light"] .app-shot .shot-d{display:none}
 /* demo switcher: a night pill with moonlight labels in both themes */
 .switcher{background:rgba(14,20,36,.86)}
 .switcher a,.switcher .sw-sooth{color:#F7F1E5}

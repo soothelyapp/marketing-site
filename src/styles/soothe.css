@@ -95,8 +95,8 @@ html[data-theme="light"] .feel{--feel-mix:18%;--feel-base:var(--card)}
 .feel-phone .phone{transform:none;height:min(460px,calc(100svh - 190px));width:auto;aspect-ratio:262/540;border-radius:36px;padding:8px}
 .feel-phone .screen{border-radius:28px;padding:0}
 .feel-phone .screen::before{width:64px;height:18px;top:10px}
-.feel-phone .screen img.app-shot:not(.on){visibility:hidden;opacity:0}
-html.js .feel-phone .screen img.app-shot:not(.on){visibility:visible}
+.feel-phone .screen .app-shot:not(.on){visibility:hidden;opacity:0}
+html.js .feel-phone .screen .app-shot:not(.on){visibility:visible}
 .feel-cards{display:grid;min-width:0}
 .feel-card{grid-area:1/1}
 .feel-card:not(.on){visibility:hidden;opacity:0}
@@ -169,8 +169,8 @@ html.js .feel-card:not(.on){visibility:visible}
 .feats-glow{position:absolute;left:50%;top:46%;width:min(440px,90%);aspect-ratio:1;border-radius:50%;background:#E39B74;opacity:.28;filter:blur(60px);transform:translate(-50%,-50%);z-index:0}
 .feats-phone .phone{position:relative;z-index:1;transform:none;height:min(560px,calc(100svh - 170px));width:auto;aspect-ratio:262/540}
 .feats .screen{position:relative;padding:0}
-.feats .screen img.app-shot{position:absolute;inset:0;transform-origin:50% 60%}
-.feats .screen img.app-shot:not(.on){opacity:0}
+.feats .screen .app-shot{position:absolute;inset:0;transform-origin:50% 60%}
+.feats .screen .app-shot:not(.on){opacity:0}
 .feats-list{list-style:none;margin:0;padding:22svh 0 30svh;display:grid;gap:34svh}
 .feat{display:grid;gap:10px;max-width:440px}
 .feat h3{font-family:var(--f-display);font-weight:var(--d-weight);letter-spacing:var(--d-track);font-size:clamp(30px,3.4vw,44px);line-height:1.08;margin:0}

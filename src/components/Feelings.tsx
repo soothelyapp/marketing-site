@@ -5,6 +5,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { AppShot } from './AppShot';
 import { Display } from './Display';
 import { FEELINGS, type FeelingKey } from '@/content/home';
 
@@ -134,17 +135,13 @@ export function Feelings({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {})
               <div className="phone">
                 <div className="screen">
                   {KEYS.map((k, i) => (
-                    // eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP export of the app screen
-                    <img
+                    <AppShot
                       key={k}
-                      className={`app-shot${k === key ? ' on' : ''}`}
-                      src={`/app/feel-${k}.webp`}
-                      alt={`${FEELINGS[k].label} selected on the feeling screen in the Soothely app`}
-                      width={600}
-                      height={1300}
-                      loading={i === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      aria-hidden={k !== key}
+                      base={`/app/feel-${k}`}
+                      alt={`The 10-minute reset for feeling ${FEELINGS[k].label} in the Soothely app`}
+                      className={k === key ? 'on' : undefined}
+                      eager={i === 0}
+                      hidden={k !== key}
                     />
                   ))}
                 </div>

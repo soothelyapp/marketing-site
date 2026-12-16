@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AppShot } from './AppShot';
 import { Display } from './Display';
 import { FEATURES, MARQUEE, PROMISES, HELPLINE, type PromiseIcon } from '@/content/home';
 
@@ -25,15 +26,10 @@ export function AppStrip({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {})
         <div className="app-strip-phone">
           <div className="phone">
             <div className="screen">
-              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP export of the app screen */}
-              <img
-                className="app-shot on"
-                src="/app/07-home.webp"
+              <AppShot
+                base="/app/home"
                 alt="Home screen in the Soothely app"
-                width={600}
-                height={1300}
-                loading="lazy"
-                decoding="async"
+                className="on"
               />
             </div>
           </div>
@@ -59,8 +55,13 @@ export function Features({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {})
               <div className="feats-glow" aria-hidden="true" />
               <div className="phone"><div className="screen">
                 {SHOWN.map((f, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP export of the app screen
-                  <img key={f.title} className={`app-shot${i === 0 ? ' on' : ''}`} src={f.shot} alt={`${f.title} screen in the Soothely app`} width={600} height={1300} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                  <AppShot
+                    key={f.title}
+                    base={f.shot}
+                    alt={`${f.title} screen in the Soothely app`}
+                    className={i === 0 ? 'on' : undefined}
+                    eager={i === 0}
+                  />
                 ))}
               </div></div>
             </div>
