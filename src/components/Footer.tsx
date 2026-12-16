@@ -1,6 +1,7 @@
 import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { HELPLINE } from '@/content/home';
+import { NAV_ITEMS } from '@/content/nav';
 import type { SiteContent } from '@/lib/site';
 
 const SOCIAL: [keyof SiteContent['social'], string][] = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['x', 'X'], ['youtube', 'YouTube']];
@@ -33,10 +34,9 @@ export async function Footer({ site }: { site: SiteContent }) {
           <div className="foot-nav">
             <p className="foot-title" id="foot-pages">Pages</p>
             <nav className="foot-list" aria-labelledby="foot-pages">
-              <Link href="/features">Inside the app</Link>
-              <Link href="/your-day">Your day</Link>
-              <Link href="/safety">Safety</Link>
-              <Link href="/faq">FAQ</Link>
+              {NAV_ITEMS.map((item) => (
+                <Link key={item.href} href={item.href}>{item.label}</Link>
+              ))}
               <Link href="/#join" scroll={false}>Join the early list</Link>
             </nav>
           </div>

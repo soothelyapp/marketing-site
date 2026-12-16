@@ -1,21 +1,23 @@
 import type { ComponentType } from 'react';
 import type { Metadata } from 'next';
 import { PageTransition } from '@/components/PageTransition';
-import { Features } from '@/components/Sections';
+import { Faq } from '@/components/Faq';
+import { HelpContact } from '@/components/HelpContact';
 
 export const metadata: Metadata = {
-  title: 'Inside the app — Soothely',
-  description: 'Small tools for hard moments: Comfort Me, Morning Glow, Evening Unwind, Tiny Resets, Mindful Walk and Get Support.',
+  title: 'Help — Soothely',
+  description: 'Questions, gently answered — plus 24/7 crisis helplines and how to reach Soothely.',
 };
 
 type SectionComponent = ComponentType<{ headingAs?: 'h1' | 'h2' }>;
 
-// Ordered sections for /features. Add the next section component below; the first renders h1, the rest h2.
+// Ordered sections for /help. Add the next section component below; the first renders h1, the rest h2.
 const SECTIONS: SectionComponent[] = [
-  Features,
+  Faq,
+  HelpContact,
 ];
 
-export default function FeaturesPage() {
+export default function HelpPage() {
   return (
     <PageTransition>
       {SECTIONS.map((Section, i) => (

@@ -166,3 +166,181 @@
 /* the helpline is a real phone link */
 a.help-pill { text-decoration: none; }
 .promise-foot a { color: inherit; }
+
+/* About page */
+.about {
+  background: var(--bg);
+  padding-block: calc(76px + env(safe-area-inset-top, 0px) + clamp(32px, 6vw, 80px)) clamp(72px, 10vw, 128px);
+}
+.about-wrap {
+  display: grid;
+  gap: clamp(44px, 6vw, 80px);
+}
+.about-intro {
+  display: grid;
+  gap: 18px;
+}
+.about-intro .sec-head {
+  margin-bottom: 0;
+}
+.about-block {
+  display: grid;
+  gap: 12px;
+  max-width: 62ch;
+  padding-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+.about-sub {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: var(--d-weight);
+  letter-spacing: var(--d-track);
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.12;
+  color: var(--ink);
+}
+.about-p {
+  margin: 0;
+  color: var(--ink2);
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 56ch;
+}
+.about-hold {
+  padding-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+.why-copy h4 {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.3;
+  margin: 0;
+  color: var(--ink);
+}
+.about-foot {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  padding-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+.about-sooth {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 28px);
+}
+.about-sooth img {
+  width: clamp(72px, 9vw, 96px);
+  height: auto;
+  flex: none;
+}
+.about-sooth-copy {
+  display: grid;
+  gap: 6px;
+}
+.about-foot .why-link {
+  margin-top: 4px;
+}
+@media (max-width: 560px) {
+  .about-sooth {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Help contact section */
+.help-contact {
+  background: var(--bg);
+}
+.help-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  align-items: stretch;
+}
+.help-cols.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 620px;
+}
+.help-col {
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: clamp(24px, 3.2vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.help-col-h {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: var(--d-weight);
+  letter-spacing: var(--d-track);
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.12;
+  color: var(--ink);
+}
+.help-lines {
+  display: grid;
+  gap: 18px;
+}
+.help-line {
+  display: grid;
+  gap: 4px;
+  text-decoration: none;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.help-num {
+  font-family: var(--f-display);
+  font-weight: 400;
+  letter-spacing: var(--d-track);
+  font-size: clamp(38px, 4.6vw, 56px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--warm);
+}
+.help-line:hover .help-num,
+.help-line:focus-visible .help-num {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.help-meta {
+  font-size: 15px;
+  color: var(--ink2);
+  line-height: 1.45;
+}
+.help-copy {
+  margin: 0;
+  color: var(--ink2);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.help-email {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--f-display);
+  font-weight: var(--d-weight);
+  letter-spacing: -0.02em;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
+}
+.help-email:hover,
+.help-email:focus-visible {
+  color: var(--ink2);
+}
+@media (max-width: 860px) {
+  .help-cols {
+    grid-template-columns: 1fr;
+  }
+}
