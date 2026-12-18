@@ -41,6 +41,15 @@ export async function Footer({ site }: { site: SiteContent }) {
             </nav>
           </div>
 
+          <div className="foot-legal">
+            <p className="foot-title" id="foot-legal">Legal</p>
+            <nav className="foot-list" aria-labelledby="foot-legal">
+              <Link href="/privacy">Privacy policy</Link>
+              <Link href="/terms">Terms</Link>
+              <Link href="/delete-account">Delete account</Link>
+            </nav>
+          </div>
+
           <div className="foot-help">
             <p className="foot-title" id="foot-help">Need help now?</p>
             <div className="foot-helplines" aria-labelledby="foot-help">

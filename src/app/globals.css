@@ -2,7 +2,7 @@
 
 /* without motion (reduced motion or no script) the promise words are simply there */
 
-/* footer: 3-column layout (brand, pages, help & contact) + thin bottom row */
+/* footer: 4-column layout (brand, pages, legal, help & contact) + thin bottom row */
 .foot {
   background: var(--card2);
   color: var(--ink);
@@ -16,12 +16,13 @@
 }
 .foot-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.78fr) minmax(0, 0.78fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 3.2vw, 48px);
   align-items: start;
 }
 .foot-brand,
 .foot-nav,
+.foot-legal,
 .foot-help {
   min-width: 0;
 }
@@ -137,6 +138,12 @@
   color: var(--ink3);
   text-align: left;
 }
+@media (max-width: 1020px) {
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 32px;
+  }
+}
 @media (max-width: 860px) {
   .foot {
     padding-block: 44px 172px;
@@ -154,8 +161,11 @@
   .foot-nav {
     order: 2;
   }
-  .foot-brand {
+  .foot-legal {
     order: 3;
+  }
+  .foot-brand {
+    order: 4;
   }
   .foot-bottom {
     margin-top: 36px;
@@ -343,4 +353,347 @@ a.help-pill { text-decoration: none; }
   .help-cols {
     grid-template-columns: 1fr;
   }
+}
+
+/* Legal reading pages (/privacy, /terms) and account deletion (/delete-account) */
+.legal,
+.del {
+  background: var(--bg);
+  padding-block: calc(76px + env(safe-area-inset-top, 0px) + clamp(32px, 6vw, 76px)) clamp(72px, 10vw, 128px);
+}
+.legal-wrap,
+.del-wrap {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+}
+.legal-head {
+  display: grid;
+  gap: 14px;
+  max-width: 72ch;
+}
+.legal-title {
+  margin: 0;
+}
+.legal-summary {
+  max-width: 60ch;
+}
+.legal-meta {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  color: var(--ink3);
+}
+.legal-notice {
+  margin-top: 8px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--warm);
+  border-radius: 14px;
+  padding: 16px 20px;
+  max-width: 68ch;
+}
+.legal-notice p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.legal-grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 68ch);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.legal-toc {
+  position: sticky;
+  top: calc(76px + env(safe-area-inset-top, 0px) + 28px);
+  padding-top: 4px;
+}
+.legal-toc-title {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.legal-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.legal-toc-list a {
+  color: var(--ink2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.legal-toc-list a:hover,
+.legal-toc-list a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.legal-body {
+  display: grid;
+  gap: clamp(28px, 4vw, 40px);
+  max-width: 68ch;
+  min-width: 0;
+}
+.legal-sec {
+  padding-top: clamp(24px, 3vw, 32px);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 14px;
+}
+.legal-sec:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.legal-h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: var(--d-weight);
+  letter-spacing: -0.025em;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.18;
+  color: var(--ink);
+  scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px) + 28px);
+}
+.legal-h3 {
+  margin: 8px 0 0;
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.legal-p {
+  margin: 0;
+  color: var(--ink2);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+.legal-p strong {
+  color: var(--ink);
+}
+.legal-list {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+  color: var(--ink2);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.legal-list li::marker {
+  color: var(--ink3);
+}
+.legal-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.legal-link:hover,
+.legal-link:focus-visible {
+  color: var(--warm);
+}
+.legal-placeholder {
+  background: var(--warm-soft);
+  color: var(--warm);
+  border: 1px solid color-mix(in srgb, var(--warm) 35%, transparent);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .legal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .legal-toc {
+    position: static;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .legal-sec:first-child {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Delete account page */
+.del-body {
+  display: grid;
+  gap: clamp(28px, 4vw, 40px);
+  max-width: 68ch;
+  min-width: 0;
+}
+.del-info,
+.del-guests {
+  display: grid;
+  gap: 12px;
+}
+.del-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(24px, 3.5vw, 36px);
+  display: grid;
+  gap: 16px;
+}
+.del-done {
+  border-color: var(--line-strong);
+  outline: none;
+}
+.del-card-h {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: var(--d-weight);
+  letter-spacing: -0.025em;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.del-sub,
+.del-p {
+  margin: 0;
+  color: var(--ink2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.del-sub strong {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.del-status {
+  background: var(--warm-soft);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--warm) 35%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.del-status:empty {
+  display: none;
+}
+.del-form {
+  display: grid;
+  gap: 18px;
+}
+.del-field {
+  display: grid;
+  gap: 8px;
+}
+.del-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.del-input {
+  width: 100%;
+  max-width: 420px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  padding: 0 16px;
+}
+.del-input-code {
+  max-width: 220px;
+  letter-spacing: 0.25em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.del-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  cursor: pointer;
+}
+.del-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: var(--danger);
+  cursor: pointer;
+}
+.del-error-slot:empty {
+  display: none;
+}
+.del-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+}
+.del-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.del-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--danger);
+  color: #F7F1E5;
+  font-weight: 700;
+  font-size: 16px;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+.del-btn-danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+.del-btn-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.del-link-btn {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+.del-link-btn:hover:not(:disabled),
+.del-link-btn:focus-visible {
+  color: var(--warm);
+}
+.del-link-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.del-helpline {
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink2);
 }
