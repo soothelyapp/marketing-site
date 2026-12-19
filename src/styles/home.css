@@ -1908,3 +1908,37 @@ html[data-theme="dark"] .sm-morning-tile {
     max-width: 60ch;
   }
 }
+
+/* Soothe in the Meet Soothe tile: same art and soft shadow as the corner turtle, a slow breathing bob */
+.sm-sea-tile { position: relative; }
+.sm-tile-soothe {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  width: clamp(150px, 34%, 240px);
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+.sm-tile-soothe img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(22, 30, 51, 0.18));
+  animation: sm-tile-bob 4.4s ease-in-out infinite;
+}
+.sm-tile-shadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -10px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(22, 30, 51, 0.22), transparent);
+  animation: sm-tile-shadow 4.4s ease-in-out infinite;
+}
+@keyframes sm-tile-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
+@keyframes sm-tile-shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.86); opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) {
+  .sm-tile-soothe img, .sm-tile-shadow { animation: none; }
+}
