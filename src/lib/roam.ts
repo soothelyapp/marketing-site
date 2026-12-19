@@ -59,7 +59,15 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
       '<div class="rc-btns">' +
         '<button type="button" class="rc-btn alt" data-go="/#join">Join the early list</button>' +
       '</div>' +
-      '<p class="rc-help">Struggling right now? Call Tele-MANAS <a href="tel:14416">14416</a> or emergency <a href="tel:112">112</a>.</p>' +
+      '<div class="rc-help">' +
+        '<button type="button" class="rc-help-btn" aria-label="Get help now" aria-expanded="false" aria-controls="rc-help-links">' +
+          '<span class="rc-help-dot" aria-hidden="true">!</span>' +
+        '</button>' +
+        '<div class="rc-help-links" id="rc-help-links" hidden>' +
+          '<a href="tel:14416">Tele-MANAS <strong>14416</strong></a>' +
+          '<a href="tel:112">Emergency <strong>112</strong></a>' +
+        '</div>' +
+      '</div>' +
     '</div>' +
     '<div class="roam-bubble" aria-live="polite"></div>' +
     '<button class="roam-me" type="button" aria-label="Soothe the turtle" aria-expanded="false" aria-controls="roam-card"><div class="roam-flip"><img class="roam-svg roam-side" src="/brand/sooth-swim.svg" alt="" width="1384" height="823"><img class="roam-svg roam-sleep" src="/brand/sooth-sleep.svg" alt="" width="1384" height="823"></div><span class="roam-shadow"></span></button>' +
@@ -68,6 +76,8 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   const me = $<HTMLButtonElement>('.roam-me', el)!;
   const bubble = $('.roam-bubble', el)!;
   const card = $('.roam-card', el)!;
+  const helpBtn = $<HTMLButtonElement>('.rc-help-btn', card)!;
+  const helpLinks = $('.rc-help-links', card)!;
   document.documentElement.classList.add('roam-on');
 
   /* ---------- small reactions ---------- */
@@ -108,11 +118,18 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   }
 
   /* ---------- the card ---------- */
+  function setHelpOpen(open: boolean) {
+    helpLinks.hidden = !open;
+    helpBtn.setAttribute('aria-expanded', String(open));
+  }
   function setCard(open: boolean, focus = false) {
     card.hidden = !open;
     me.setAttribute('aria-expanded', String(open));
     el.classList.toggle('is-open', open);
-    if (!open) return;
+    if (!open) {
+      setHelpOpen(false);
+      return;
+    }
     mood('is-happy', 2600);
     stop(sayT);
     el.classList.remove('is-saying');
@@ -120,6 +137,7 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
     wake();
     if (focus) ($('.rc-btn', card) || $('.roam-x', card))?.focus();
   }
+  on(helpBtn, 'click', () => setHelpOpen(helpLinks.hidden));
   on($('.roam-x', card)!, 'click', () => { setCard(false); store.set('sooth-card', 'seen'); me.focus(); });
   $$('[data-go]', card).forEach((b) => on(b, 'click', () => {
     const target = b.getAttribute('data-go');

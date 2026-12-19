@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { AppShot } from '@/components/AppShot';
 import { Display } from '@/components/Display';
 import { Sea } from '@/components/Sea';
+import { InteractivePhone } from './InteractivePhone';
 
 const CLOUD = 'M22 50h76a19 19 0 0 0 1-38 27 27 0 0 0-50-6 21 21 0 0 0-27 44z';
 
@@ -22,7 +22,7 @@ export function HeroSection() {
         <Cloud style={{ right: '6%', top: '22%', width: 'clamp(88px, 10vw, 150px)' }} depth={0.55} />
       </div>
       <div className="sm-hero-sea" aria-hidden="true">
-        <Sea config={{ base: 140, amp: 18, f: 2, speed: 0.8 }} ride />
+        <Sea config={{ base: 140, amp: 18, f: 2, speed: 0.8 }} />
       </div>
       <div className="sm-hero-scrim" aria-hidden="true" />
 
@@ -36,11 +36,7 @@ export function HeroSection() {
         </div>
 
         <div className="sm-hero-phone hero-art">
-          <div className="phone sm-phone">
-            <div className="screen">
-              <AppShot base="/app/home" alt="Soothely app home screen" eager />
-            </div>
-          </div>
+          <InteractivePhone initialScreen="home" eager />
         </div>
 
         <div className="sm-hero-right">

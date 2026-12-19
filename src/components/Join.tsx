@@ -148,7 +148,7 @@ export function Join({
           </div>
         </div>
       </div>
-      <Sea config={{ base: 160, amp: 20, f: 2, speed: 0.8 }} ride className="cta-scene" />
+      <Sea config={{ base: 160, amp: 20, f: 2, speed: 0.8 }} className="cta-scene" />
     </section>
   );
 }

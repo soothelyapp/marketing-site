@@ -1,6 +1,6 @@
-import { AppShot } from '@/components/AppShot';
 import { Display } from '@/components/Display';
 import { SectionMeta } from './SectionMeta';
+import { InteractivePhone } from './InteractivePhone';
 
 const FEELINGS = [
   'Anxiety',
@@ -56,29 +56,7 @@ export function SootheMe() {
 
           <div className="sm-helps-visual">
             <div className="sm-phone-panel">
-              <div className="phone sm-phone">
-                <div className="screen">
-                  <AppShot
-                    base="/app/comfort"
-                    alt="Soothe Me screen in the Soothely app showing emotions to choose from"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="sm-moment-card">
-              <div className="sm-moment-top">
-                <p className="sm-small-label">Soothe Me</p>
-                <span className="sm-moment-meta">10–15 min</span>
-              </div>
-              <p className="sm-moment-title">A guided audio experience</p>
-              <div className="sm-segments" aria-hidden="true">
-                <span className="is-on" />
-                <span className="is-on" />
-                <span />
-                <span />
-                <span />
-              </div>
+              <InteractivePhone initialScreen="comfort" />
             </div>
           </div>
         </div>

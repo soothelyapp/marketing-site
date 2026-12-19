@@ -372,7 +372,7 @@ export function Motion() {
 
         /* Grouped pop-ins (fade + scale 0.96 -> 1 + translateY 16 -> 0, ~70ms stagger, once) */
         sec.querySelectorAll<HTMLElement>('.sm-helps-visual').forEach((g) => {
-          const items = g.querySelectorAll<HTMLElement>('.sm-phone-panel, .sm-moment-card');
+          const items = g.querySelectorAll<HTMLElement>('.sm-phone-panel');
           if (items.length) popIn(items, g, { stagger: 0.07 });
         });
         sec.querySelectorAll<HTMLElement>('.sm-faq-list').forEach((g) => {
