@@ -3,15 +3,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Display } from './Display';
 import { Sea } from './Sea';
+import { SectionMeta } from './home/SectionMeta';
 
 type State = { step: 'form'; error?: string } | { step: 'joining'; email: string } | { step: 'done'; email: string };
 
 /*
-  Early-list sign-up. Submits to POST /api/waitlist with a honeypot field and keeps
+  Waitlist sign-up. Submits to POST /api/waitlist with a honeypot field and keeps
   the form, joining, error, and done states, dispatching `soothely:joined` and
   running the tide transition on success.
 */
-export function Join({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
+export function Join({
+  headingAs = 'h2',
+  indexLabel = '[004]',
+}: {
+  headingAs?: 'h1' | 'h2';
+  indexLabel?: string;
+} = {}) {
   const [state, setState] = useState<State>({ step: 'form' });
   const card = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -56,53 +63,92 @@ export function Join({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
     if (state.step !== 'done' || !card.current) return;
     card.current.focus({ preventScroll: true });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // a calm beat to read Soothe's line, then the tide rises and carries you back to the top
+    // a calm beat to read the message, then the tide rises and carries you back to the top
     const t = window.setTimeout(riseTide, 2600);
     return () => window.clearTimeout(t);
   }, [state.step]);
 
   return (
-    <section className="cta" id="join" aria-labelledby="join-h" data-roam="wave" data-roam-anchor=".cta-scene" data-roam-at="0.5,0.74" data-roam-say="Take a breath. I’ll be here.">
+    <section
+      className="cta sm-join"
+      id="join"
+      aria-labelledby="join-h"
+      data-roam="wave"
+      data-roam-anchor=".cta-scene"
+      data-roam-at="0.5,0.74"
+      data-roam-say="Take a breath. I’ll be here."
+    >
       <div className="wrap">
-        <div className="eyebrow">Coming soon to iOS and Android</div>
-        <Display as={headingAs} id="join-h" parts={['Take a breath. We’ll be ', ['here'], '.']} />
-        <p className="lede" style={{ textAlign: 'center' }}>Join the early list and we’ll let you know the moment Soothely is ready.</p>
-        {state.step !== 'done' ? (
-          <>
-            <form onSubmit={submit} className={state.step === 'joining' ? 'su-loading' : undefined}>
-              <label htmlFor="email" className="sr">Email address</label>
-              <input
-                ref={input}
-                id="email"
-                name="email"
-                type="email"
-                required
-                placeholder="you@example.com"
-                autoComplete="email"
-                readOnly={state.step === 'joining'}
-                onChange={() => {
-                  if (state.step === 'form' && state.error) setState({ step: 'form' });
-                }}
-              />
-              <div className="hp" aria-hidden="true">
-                <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-              </div>
-              <button className="btn" type="submit" data-magnet aria-busy={state.step === 'joining'}>
-                {state.step === 'joining' ? <><span>Joining</span><span className="su-dots"><i /><i /><i /></span></> : 'Join the early list'}
-              </button>
-            </form>
-            {state.step === 'form' && state.error && (
-              <p className="su-err" role="alert">{state.error}</p>
-            )}
-            <p className="su-note">One email when Soothely launches. No spam, and we never share it.</p>
-          </>
-        ) : (
-          <div className="su-calm" role="status" tabIndex={-1} ref={card}>
-            <p className="su-calm-h">Your sage, Soothe, is here to bring you the <b>peace</b> you’ve wanted.</p>
-            <p className="su-calm-p">We’ll write to <b>{state.email}</b> the moment Soothely is ready.</p>
-            <button type="button" className="su-again" onClick={() => { setState({ step: 'form' }); window.setTimeout(() => input.current?.focus(), 0); }}>Use a different email</button>
+        <SectionMeta label="/ JOIN THE WAITLIST" index={indexLabel} />
+
+        <div className="sm-join-card">
+          <div className="sm-join-copy">
+            <Display
+              as={headingAs}
+              id="join-h"
+              className="display sm-h2"
+              parts={['Be among the first to experience Soothely.']}
+            />
+            <p className="sm-body">
+              A little support can go a long way. We&apos;re building Soothely to help you navigate difficult emotions, find moments of calm and make space for emotional well-being. Join our waitlist and be among the first to know when Soothely is ready.
+            </p>
           </div>
-        )}
+
+          <div className="sm-join-form-col">
+            {state.step !== 'done' ? (
+              <>
+                <form onSubmit={submit} className={state.step === 'joining' ? 'su-loading' : undefined}>
+                  <label htmlFor="email" className="sr">Email address</label>
+                  <input
+                    ref={input}
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    readOnly={state.step === 'joining'}
+                    onChange={() => {
+                      if (state.step === 'form' && state.error) setState({ step: 'form' });
+                    }}
+                  />
+                  <div className="hp" aria-hidden="true">
+                    <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                  </div>
+                  <button className="btn" type="submit" data-magnet aria-busy={state.step === 'joining'}>
+                    {state.step === 'joining' ? (
+                      <>
+                        <span>Joining</span>
+                        <span className="su-dots"><i /><i /><i /></span>
+                      </>
+                    ) : (
+                      'Join the Waitlist'
+                    )}
+                  </button>
+                </form>
+                {state.step === 'form' && state.error && (
+                  <p className="su-err" role="alert">{state.error}</p>
+                )}
+                <p className="su-note">One email when Soothely launches. No spam, and we never share it.</p>
+              </>
+            ) : (
+              <div className="su-calm" role="status" tabIndex={-1} ref={card}>
+                <p className="su-calm-h">Thank you for joining us.</p>
+                <p className="su-calm-p">We&apos;ll be in touch with updates on Soothely.</p>
+                <button
+                  type="button"
+                  className="su-again"
+                  onClick={() => {
+                    setState({ step: 'form' });
+                    window.setTimeout(() => input.current?.focus(), 0);
+                  }}
+                >
+                  Use a different email
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
       <Sea config={{ base: 160, amp: 20, f: 2, speed: 0.8 }} ride className="cta-scene" />
     </section>

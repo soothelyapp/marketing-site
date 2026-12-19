@@ -13,9 +13,12 @@ export type SiteContent = {
 };
 
 export const SITE_DEFAULTS: SiteContent = {
-  settings: { siteName: 'Soothely', tagline: 'A calmer day, one small reset at a time.', contactEmail: 'hello@soothely.app', contactPhone: '' },
+  settings: { siteName: 'Soothely', tagline: "Your companion for life's difficult moments.", contactEmail: 'hello@soothely.app', contactPhone: '' },
   social: { instagram: '', linkedin: '', x: '', youtube: '' },
-  seo: { title: 'Soothely — calm, daily', description: 'Short resets, affirmations and sleep help for a calmer day.' },
+  seo: {
+    title: 'Soothely — Pause. Breathe. Restore.',
+    description: "Your companion for life's difficult moments. Guided audio experiences to help you navigate difficult emotions, find moments of calm and build healthier everyday habits.",
+  },
 };
 
 function merge(data: Partial<SiteContent> | null): SiteContent {

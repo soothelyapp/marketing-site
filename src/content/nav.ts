@@ -3,5 +3,5 @@ export const NAV_ITEMS = [
   { href: '/how-it-works', label: 'How it works' },
   { href: '/safety', label: 'Safety' },
   { href: '/about', label: 'About' },
-  { href: '/help', label: 'Help' },
+  { href: '/faq', label: 'FAQ' },
 ] as const;

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { getSiteContent } from '@/lib/site';
 import { PageTransition } from '@/components/PageTransition';
-import { Hero } from '@/components/Hero';
-import { Marquee, Day } from '@/components/Sections';
-import { Feelings } from '@/components/Feelings';
-import { WhyJoin } from '@/components/WhyJoin';
+import { HeroSection } from '@/components/home/HeroSection';
+import { MeetSoothe } from '@/components/home/MeetSoothe';
+import { SootheMe } from '@/components/home/SootheMe';
+import { EverydayPractices } from '@/components/home/EverydayPractices';
+import { WhySoothely } from '@/components/home/WhySoothely';
 import { Join } from '@/components/Join';
+import { Faq } from '@/components/Faq';
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteContent();
@@ -18,13 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Home() {
   return (
     <PageTransition>
-      {/* Ordered page sections: add new sections here (Hero owns h1; sections below use h2). */}
-      <Hero />
-      <Marquee />
-      <Feelings headingAs="h2" />
-      <Day headingAs="h2" />
-      <WhyJoin headingAs="h2" />
+      <HeroSection />
+      <MeetSoothe />
+      <SootheMe />
+      <EverydayPractices />
+      <WhySoothely />
       <Join headingAs="h2" />
+      <Faq headingAs="h2" />
     </PageTransition>
   );
 }

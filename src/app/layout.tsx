@@ -11,6 +11,7 @@ import '@/styles/phones.css';
 import '@/styles/signup.css';
 import '@/styles/roam.css';
 import '@/styles/brand.css';
+import '@/styles/home.css';
 import './globals.css';
 
 // Funnel Display (headlines, lowercase) and Funnel Sans (text), as in the app.

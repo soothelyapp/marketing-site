@@ -1,41 +1,92 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Display } from './Display';
-import { FAQ } from '@/content/home';
+import { SectionMeta } from './home/SectionMeta';
+import { FAQ } from '@/content/faq';
 
-function Item({ q, a, i }: { q: string; a: string; i: number }) {
-  const [open, setOpen] = useState(false);
+function Item({ q, a, i, defaultOpen = false }: { q: string; a: string; i: number; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const panel = useRef<HTMLDivElement>(null);
 
-  // Opens on hover where there is a mouse; tap or click everywhere.
-  const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  function toggle() { setTo(!open); }
-  function setTo(next: boolean) {
-    if (next === open) return;
+  function toggle() {
+    const next = !open;
     setOpen(next);
     const el = panel.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.height = next ? 'auto' : '0'; return; }
-    gsap.to(el, { height: next ? 'auto' : 0, duration: next ? 0.6 : 0.45, ease: next ? 'expo.out' : 'power2.inOut', overwrite: true, onComplete: () => ScrollTrigger.refresh() });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.style.height = next ? 'auto' : '0';
+      return;
+    }
+    gsap.to(el, {
+      height: next ? 'auto' : 0,
+      duration: next ? 0.5 : 0.38,
+      ease: next ? 'expo.out' : 'power2.inOut',
+      overwrite: true,
+      onComplete: () => ScrollTrigger.refresh(),
+    });
   }
 
   return (
-    <div className="qa" data-open={open ? '' : undefined} onPointerEnter={() => { if (canHover()) setTo(true); }} onPointerLeave={() => { if (canHover()) setTo(false); }}>
-      <button type="button" aria-expanded={open} aria-controls={`qa-${i}`} onClick={toggle}>{q}<i aria-hidden="true" /></button>
-      <div className="a" id={`qa-${i}`} ref={panel} role="region" aria-label={q}><p>{a}</p></div>
+    <div className="sm-qa" data-open={open ? '' : undefined}>
+      <button type="button" aria-expanded={open} aria-controls={`qa-${i}`} onClick={toggle}>
+        <span>{q}</span>
+        <span className="sm-qa-icon" aria-hidden="true" />
+      </button>
+      <div
+        className="sm-qa-panel"
+        id={`qa-${i}`}
+        ref={panel}
+        role="region"
+        aria-label={q}
+        style={{ height: defaultOpen ? 'auto' : 0 }}
+      >
+        <p>{a}</p>
+      </div>
     </div>
   );
 }
 
-export function Faq({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
+export function Faq({
+  headingAs = 'h2',
+  indexLabel = '[005]',
+  pageTop = false,
+}: {
+  headingAs?: 'h1' | 'h2';
+  indexLabel?: string;
+  pageTop?: boolean;
+} = {}) {
   return (
-    <section className="sec faq" id="faq" aria-labelledby="faq-h" data-roam="sit" data-roam-anchor=".sec-head" data-roam-at="0.2,1,0,56" data-roam-say="Questions? I’ve got answers.">
-      <div className="wrap faq-grid">
-        <div className="sec-head"><div className="eyebrow">FAQ</div><Display as={headingAs} id="faq-h" className="display h2" parts={['Questions, ', ['gently'], ' answered.']} /></div>
-        <div className="faq-list" data-stagger>{FAQ.map(([q, a], i) => <Item key={q} q={q} a={a} i={i} />)}</div>
+    <section
+      className={`faq sm-faq${pageTop ? ' sm-sec--page-top' : ''}`}
+      id="faq"
+      aria-labelledby="faq-h"
+    >
+      <div className="wrap">
+        <SectionMeta label="/ A FEW GOOD QUESTIONS" index={indexLabel} />
+        <div className="sm-faq-grid">
+          <div className="sm-faq-left">
+            <Display
+              as={headingAs}
+              id="faq-h"
+              className="display sm-h2"
+              parts={['Everything you need to know.']}
+            />
+            <p className="sm-body-sm">A little clarity before you begin.</p>
+            <Link className="sm-btn" href="/#join" scroll={false}>
+              Join the Waitlist
+            </Link>
+          </div>
+
+          <div className="sm-faq-list">
+            {FAQ.map(([q, a], i) => (
+              <Item key={q} q={q} a={a} i={i} defaultOpen={i === 0} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -30,7 +30,7 @@ export function Header({ siteName }: { siteName: string }) {
         </Suspense>
         <div className="nav-end">
           <ThemeToggle />
-          <Link className="btn" href="/#join" scroll={false} data-magnet>Join the early list</Link>
+          <Link className="btn" href="/#join" scroll={false} data-magnet>Join the Waitlist</Link>
         </div>
       </div>
     </header>

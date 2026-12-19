@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/features', destination: '/how-it-works', permanent: true },
       { source: '/your-day', destination: '/how-it-works', permanent: true },
-      { source: '/faq', destination: '/help', permanent: true },
+      { source: '/help', destination: '/faq', permanent: true },
     ];
   },
 };

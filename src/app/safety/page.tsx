@@ -1,26 +1,67 @@
-import type { ComponentType } from 'react';
 import type { Metadata } from 'next';
 import { PageTransition } from '@/components/PageTransition';
-import { Promises } from '@/components/Sections';
+import { Display } from '@/components/Display';
+import { SectionMeta } from '@/components/home/SectionMeta';
+import { HelpContact } from '@/components/HelpContact';
 
 export const metadata: Metadata = {
   title: 'Safety — Soothely',
-  description: 'No sign-up needed, a guide not a therapist, help in two taps with Tele-MANAS 14416, and your data stays yours.',
+  description: 'Supportive experiences, with clear boundaries. Soothely is designed to support everyday emotional well-being and is not a substitute for professional mental health care.',
 };
 
-type SectionComponent = ComponentType<{ headingAs?: 'h1' | 'h2' }>;
-
-// Ordered sections for /safety. Add the next section component below; the first renders h1, the rest h2.
-const SECTIONS: SectionComponent[] = [
-  Promises,
-];
+const NOT_PROVIDED = [
+  'Mental health diagnosis',
+  'Medical treatment',
+  'Psychotherapy',
+  'Crisis intervention or emergency services',
+] as const;
 
 export default function SafetyPage() {
   return (
     <PageTransition>
-      {SECTIONS.map((Section, i) => (
-        <Section key={i} headingAs={i === 0 ? 'h1' : 'h2'} />
-      ))}
+      <section className="sm-sec sm-sec--page-top" id="safety" aria-labelledby="safety-h">
+        <div className="wrap">
+          <SectionMeta label="/ SAFETY AND RESPONSIBLE USE" />
+
+          <div className="sm-page-intro">
+            <Display
+              as="h1"
+              id="safety-h"
+              className="display sm-h2 sm-h2--wide"
+              parts={['Supportive experiences, with clear boundaries.']}
+            />
+            <p className="sm-body">
+              Soothely is designed to support everyday emotional well-being through guided experiences and evidence-informed techniques. It is not a substitute for professional mental health care.
+            </p>
+          </div>
+
+          <div className="sm-safety-grid">
+            <div className="sm-safety-box" data-reveal>
+              <p className="sm-small-label">Soothely does not provide:</p>
+              <ul className="sm-safety-rows">
+                {NOT_PROVIDED.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="sm-prose" data-reveal>
+              <p>
+                Our content will be developed with care, with appropriate input and review from qualified mental health professionals.
+              </p>
+              <p>
+                If you&apos;re experiencing persistent or severe emotional distress, please seek support from a qualified mental health professional.
+              </p>
+              <p>
+                If you are in immediate danger or experiencing a mental health emergency, contact your local emergency services or an appropriate crisis support service.
+              </p>
+              <p className="sm-safety-bold">Your well-being matters.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <HelpContact headingAs="h2" />
     </PageTransition>
   );
 }
