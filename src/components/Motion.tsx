@@ -11,6 +11,8 @@ import { mountRoam, type RoamHandle } from '@/lib/roam';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+let navArrived = false;
+
 /*
   The page's motion, in one place. Sections are server-rendered; this layer adds:
   smooth scroll (Lenis), the hero entrance, scroll reveals, the feature phone crossfade,
@@ -42,6 +44,64 @@ export function Motion() {
   useEffect(() => {
     roamRef.current?.refresh();
   }, [pathname]);
+
+  // Nav wave arrival: once per page load (not on client-side navigations), skipped under reduced motion.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navArrived) {
+      root.classList.add('nav-arrived');
+      return;
+    }
+
+    const nav = document.querySelector<HTMLElement>('.nav');
+    if (!nav) {
+      root.classList.add('nav-arrived');
+      return;
+    }
+
+    const brand = nav.querySelector<HTMLElement>('.brand');
+    const links = Array.from(nav.querySelectorAll<HTMLElement>('.nav-links > a'));
+    const end = nav.querySelector<HTMLElement>('.nav-end');
+    const all = [brand, ...links, end].filter((el): el is HTMLElement => Boolean(el));
+    if (!all.length) {
+      root.classList.add('nav-arrived');
+      return;
+    }
+
+    if (brand) gsap.set(brand, { opacity: 0 });
+    links.forEach((link, i) => {
+      gsap.set(link, { opacity: 0, y: 10 + 6 * Math.sin(i * 0.9) });
+    });
+    if (end) gsap.set(end, { opacity: 0, y: 6 });
+    root.classList.add('nav-arrived');
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        navArrived = true;
+        gsap.set(all, { clearProps: 'opacity,transform' });
+      },
+    });
+
+    if (brand) {
+      tl.to(brand, { opacity: 1, duration: 0.22, ease: 'sine.out' }, 0);
+    }
+    if (links.length) {
+      tl.to(
+        links,
+        { opacity: 1, y: 0, duration: 0.6, stagger: 0.07, ease: 'sine.out' },
+        0.08,
+      );
+    }
+    if (end) {
+      const endStart = links.length ? 0.08 + (links.length - 1) * 0.07 + 0.12 : 0.14;
+      tl.to(end, { opacity: 1, y: 0, duration: 0.45, ease: 'sine.out' }, endStart);
+    }
+
+    return () => {
+      tl.kill();
+      gsap.set(all, { clearProps: 'opacity,transform' });
+    };
+  }, []);
 
   // Reset scroll to the top before the new page paints on every route change
   useLayoutEffect(() => {
