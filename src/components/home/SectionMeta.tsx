@@ -1,14 +1,12 @@
 type Props = {
   label: string;
-  index?: string;
 };
 
-// Souma-style section header row: plain uppercase label left, thin index right.
-export function SectionMeta({ label, index }: Props) {
+// Quiet section label above a section's heading.
+export function SectionMeta({ label }: Props) {
   return (
     <div className="sm-meta">
       <p className="sm-label">{label}</p>
-      {index && <span className="sm-index">{index}</span>}
     </div>
   );
 }

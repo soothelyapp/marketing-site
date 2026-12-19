@@ -201,9 +201,17 @@ export function Motion() {
     const root = document.documentElement;
     const mm = gsap.matchMedia();
 
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      root.classList.remove('motion-ok', 'js');
+    });
+
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      root.classList.add('js');
+      root.classList.add('motion-ok', 'js');
       const cleanups: (() => void)[] = [];
+      const isMobile = window.matchMedia('(max-width: 760px)').matches;
+      const popDur = 0.65;
+      const fadeDur = 0.6;
+      const easeOut = 'power3.out';
       gsap.defaults({ ease: 'expo.out' });
 
       window.scrollTo(0, 0);
@@ -239,17 +247,42 @@ export function Motion() {
         gsap.ticker.remove(tick);
         lenis.destroy();
         lenisRef.current = null;
-        root.classList.remove('lenis', 'js');
+        root.classList.remove('lenis');
       });
+
+      const popIn = (target: gsap.TweenTarget, trigger: HTMLElement, opts?: { stagger?: number; delay?: number; duration?: number }) => {
+        gsap.to(target, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: opts?.duration ?? popDur,
+          stagger: opts?.stagger,
+          delay: opts?.delay ?? 0,
+          ease: easeOut,
+          scrollTrigger: { trigger, start: 'top 92%', once: true },
+        });
+      };
+
+      const fadeUp = (target: gsap.TweenTarget, trigger: HTMLElement, opts?: { stagger?: number; delay?: number }) => {
+        gsap.to(target, {
+          opacity: 1,
+          y: 0,
+          duration: fadeDur,
+          stagger: opts?.stagger,
+          delay: opts?.delay ?? 0,
+          ease: easeOut,
+          scrollTrigger: { trigger, start: 'top 92%', once: true },
+        });
+      };
 
       /* create ScrollTriggers per section on the current page so adding sections stays isolated */
       const sections = getSections();
       for (const sec of sections) {
         if (sec.classList.contains('hero')) {
-          gsap.timeline({ delay: 0.15 })
-            .from(sec.querySelectorAll('h1 .w > span'), { yPercent: 110, duration: 1.3, stagger: 0.05, ease: 'power4.out' })
-            .from(sec.querySelectorAll('.eyebrow, .lede, .hero-cta'), { y: 22, opacity: 0, duration: 1.1, stagger: 0.08, ease: 'power3.out' }, 0.3)
-            .from(sec.querySelectorAll('.hero-art'), { opacity: 0, scale: 0.95, duration: 1.6, ease: 'power3.out' }, 0.1);
+          gsap.timeline({ delay: 0.08 })
+            .to(sec.querySelectorAll('h1 .w > span'), { opacity: 1, y: 0, duration: isMobile ? 0.52 : 0.6, stagger: 0.04, ease: easeOut }, 0.04)
+            .to(sec.querySelectorAll('.sm-hero-phone, .hero-art'), { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: easeOut }, 0)
+            .to(sec.querySelectorAll('.sm-hero-strong, .sm-hero-right .lede, .sm-hero-cta, .eyebrow'), { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: easeOut }, 0.18);
           sec.querySelectorAll<HTMLElement>('.cloud').forEach((c, i) => {
             gsap.to(c, { x: i % 2 ? -40 : 46, duration: 9 + i * 2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
           });
@@ -259,19 +292,71 @@ export function Motion() {
           const phone = sec.querySelector<HTMLElement>('.feats-phone');
           const grid = sec.querySelector<HTMLElement>('.feats-grid');
           if (phone && grid) {
-            gsap.from(phone, { y: 80, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: grid, start: 'top 85%', once: true } });
+            gsap.from(phone, { y: isMobile ? 36 : 80, opacity: 0, duration: 1.1, ease: easeOut, scrollTrigger: { trigger: grid, start: 'top 85%', once: true } });
           }
         }
 
-        /* one reveal language: short rise, calm ease, once */
-        sec.querySelectorAll<HTMLElement>('.sec-head .h2, .cta .display').forEach((h) => {
-          gsap.from(h.querySelectorAll('.w > span'), { yPercent: 110, duration: 1.1, stagger: 0.045, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true } });
+        /* Display headings (h1 and h2, excluding hero which animates on load): word-by-word once */
+        sec.querySelectorAll<HTMLElement>('.display:not(.sm-hero-h1):not(.sm-hero-line)').forEach((h) => {
+          const words = h.querySelectorAll<HTMLElement>('.w > span');
+          if (!words.length) return;
+          gsap.to(words, {
+            opacity: 1,
+            y: 0,
+            duration: 0.52,
+            stagger: 0.04,
+            ease: easeOut,
+            scrollTrigger: { trigger: h, start: 'top 92%', once: true },
+          });
         });
-        sec.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
-          gsap.from(el, { y: 28, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
+
+        /* Grouped pop-ins (fade + scale 0.96 -> 1 + translateY 16 -> 0, ~70ms stagger, once) */
+        sec.querySelectorAll<HTMLElement>('.sm-helps-visual').forEach((g) => {
+          const items = g.querySelectorAll<HTMLElement>('.sm-phone-panel, .sm-moment-card');
+          if (items.length) popIn(items, g, { stagger: 0.07 });
+        });
+        sec.querySelectorAll<HTMLElement>('.sm-faq-list').forEach((g) => {
+          const items = g.querySelectorAll<HTMLElement>('.sm-qa');
+          if (items.length) popIn(items, g, { stagger: 0.07 });
+        });
+        sec.querySelectorAll<HTMLElement>('.sm-num-list').forEach((g) => {
+          const items = g.querySelectorAll<HTMLElement>('.sm-num-row, .sm-cat-row');
+          if (items.length) popIn(items, g, { stagger: 0.07 });
+        });
+        sec.querySelectorAll<HTMLElement>('.help-cols').forEach((g) => {
+          const items = g.querySelectorAll<HTMLElement>('.help-col');
+          if (items.length) popIn(items, g, { stagger: 0.07 });
+        });
+        sec.querySelectorAll<HTMLElement>('.sm-morning-tile').forEach((tile) => {
+          popIn(tile, tile);
+          const overlay = tile.querySelector<HTMLElement>('.sm-overlay-card');
+          if (overlay) popIn(overlay, tile, { delay: 0.12 });
+        });
+        sec.querySelectorAll<HTMLElement>('.sm-safety-box').forEach((box) => {
+          popIn(box, box);
+          const rows = box.querySelectorAll<HTMLElement>('.sm-safety-rows li');
+          if (rows.length) popIn(rows, box, { delay: 0.1, stagger: 0.07 });
+        });
+
+        /* Standalone pop-ins */
+        sec.querySelectorAll<HTMLElement>(
+          '.sm-reminder, .sm-sea-tile, .sm-why-card, .sm-join-card, .sm-close-cta, [data-pop]'
+        ).forEach((el) => {
+          popIn(el, el);
+        });
+
+        /* Simple fade-up for labels, metadata, body copy, and practice rows */
+        sec.querySelectorAll<HTMLElement>('.sm-row-list').forEach((g) => {
+          const rows = g.querySelectorAll<HTMLElement>('.sm-row');
+          if (rows.length) fadeUp(rows, g, { stagger: 0.07 });
+        });
+        sec.querySelectorAll<HTMLElement>(
+          '.sm-meta, .sm-tile-caption, .sm-meet-note, .sm-page-intro > p, [data-reveal]'
+        ).forEach((el) => {
+          fadeUp(el, el);
         });
         sec.querySelectorAll<HTMLElement>('[data-stagger]').forEach((g) => {
-          gsap.from(g.children, { y: 22, opacity: 0, duration: 1, stagger: 0.06, ease: 'power3.out', scrollTrigger: { trigger: g, start: 'top 86%', once: true } });
+          if (g.children.length) fadeUp(g.children, g, { stagger: 0.06 });
         });
       }
 

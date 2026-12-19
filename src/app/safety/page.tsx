@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { PageTransition } from '@/components/PageTransition';
 import { Display } from '@/components/Display';
-import { SectionMeta } from '@/components/home/SectionMeta';
 import { HelpContact } from '@/components/HelpContact';
 
 export const metadata: Metadata = {
@@ -21,8 +20,6 @@ export default function SafetyPage() {
     <PageTransition>
       <section className="sm-sec sm-sec--page-top" id="safety" aria-labelledby="safety-h">
         <div className="wrap">
-          <SectionMeta label="/ SAFETY AND RESPONSIBLE USE" />
-
           <div className="sm-page-intro">
             <Display
               as="h1"
@@ -36,7 +33,7 @@ export default function SafetyPage() {
           </div>
 
           <div className="sm-safety-grid">
-            <div className="sm-safety-box" data-reveal>
+            <div className="sm-safety-box">
               <p className="sm-small-label">Soothely does not provide:</p>
               <ul className="sm-safety-rows">
                 {NOT_PROVIDED.map((item) => (

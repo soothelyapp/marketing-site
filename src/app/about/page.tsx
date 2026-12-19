@@ -15,7 +15,7 @@ export default function AboutPage() {
     <PageTransition>
       <section className="sm-sec sm-sec--page-top" id="about" aria-labelledby="about-h">
         <div className="wrap">
-          <SectionMeta label="/ ABOUT SOOTHELY" />
+          <SectionMeta label="About Soothely" />
 
           <div className="sm-page-intro">
             <Display
@@ -48,21 +48,19 @@ export default function AboutPage() {
 
       <section className="sm-sec sm-divider-top" id="meet-soothe" aria-labelledby="about-soothe-h">
         <div className="wrap">
-          <SectionMeta label="/ MEET SOOTHE" />
-
           <div className="sm-meet-grid">
-            <div className="sm-meet-media" data-reveal>
+            <div className="sm-meet-media">
               <MeetSootheTile />
             </div>
 
-            <div className="sm-meet-copy" data-reveal>
+            <div className="sm-meet-copy">
               <Display
                 as="h2"
                 id="about-soothe-h"
                 className="display sm-h2"
                 parts={['Meet Soothe']}
               />
-              <div className="sm-prose">
+              <div className="sm-prose" data-reveal>
                 <p>
                   Soothe is our turtle companion, inspired by the patience and resilience of sea turtles.
                 </p>
@@ -80,7 +78,7 @@ export default function AboutPage() {
 
       <section className="sm-sec">
         <div className="wrap">
-          <div className="sm-close-cta" data-reveal>
+          <div className="sm-close-cta">
             <div className="sm-close-cta-copy">
               <h2>Be among the first to experience Soothely.</h2>
               <p>Join our waitlist and be among the first to know when Soothely is ready.</p>

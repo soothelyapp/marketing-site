@@ -15,7 +15,7 @@ export function SootheMe() {
   return (
     <section className="sm-sec sm-divider-top" id="helps" aria-labelledby="helps-h">
       <div className="wrap">
-        <SectionMeta label="/ HOW SOOTHELY HELPS" index="[002]" />
+        <SectionMeta label="How Soothely helps" />
 
         <div className="sm-helps-grid">
           <div className="sm-helps-copy">
@@ -54,7 +54,7 @@ export function SootheMe() {
             </div>
           </div>
 
-          <div className="sm-helps-visual" data-reveal>
+          <div className="sm-helps-visual">
             <div className="sm-phone-panel">
               <div className="phone sm-phone">
                 <div className="screen">
@@ -68,7 +68,7 @@ export function SootheMe() {
 
             <div className="sm-moment-card">
               <div className="sm-moment-top">
-                <p className="sm-small-label">SOOTHE ME</p>
+                <p className="sm-small-label">Soothe Me</p>
                 <span className="sm-moment-meta">10–15 min</span>
               </div>
               <p className="sm-moment-title">A guided audio experience</p>

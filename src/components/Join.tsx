@@ -14,10 +14,8 @@ type State = { step: 'form'; error?: string } | { step: 'joining'; email: string
 */
 export function Join({
   headingAs = 'h2',
-  indexLabel = '[004]',
 }: {
   headingAs?: 'h1' | 'h2';
-  indexLabel?: string;
 } = {}) {
   const [state, setState] = useState<State>({ step: 'form' });
   const card = useRef<HTMLDivElement>(null);
@@ -79,7 +77,7 @@ export function Join({
       data-roam-say="Take a breath. I’ll be here."
     >
       <div className="wrap">
-        <SectionMeta label="/ JOIN THE WAITLIST" index={indexLabel} />
+        <SectionMeta label="Join the waitlist" />
 
         <div className="sm-join-card">
           <div className="sm-join-copy">

@@ -5,33 +5,33 @@ const PRACTICES = [
   {
     title: 'Soothe Me',
     text: "When you're not feeling okay, start here.",
-    meta: 'ANYTIME · 10–15 MIN',
+    meta: 'Anytime · 10–15 min',
   },
   {
     title: 'Morning Mantra',
     text: 'A short morning practice with thoughtful affirmations and encouraging words to help you begin the day with a positive, grounded mindset.',
-    meta: 'MORNING · AFFIRMATIONS',
+    meta: 'Morning · Affirmations',
   },
   {
     title: 'Evening Wind Down',
     text: "A calming evening experience to help you reflect, let go of the day's tension and prepare for rest.",
-    meta: 'EVENING · REFLECTION',
+    meta: 'Evening · Reflection',
   },
   {
     title: 'Breathe',
     text: 'Guided breathing exercises to help you slow down, reconnect with the present moment and create space for calm.',
-    meta: 'ANYTIME · BREATHING',
+    meta: 'Anytime · Breathing',
   },
 ] as const;
 
 const MORNING_H1 = 'M0 120 C180 50 360 60 560 118 C740 170 920 80 1200 70 V220 H0Z';
 const MORNING_H2 = 'M0 170 C220 120 460 140 640 168 C820 196 1000 150 1200 144 V220 H0Z';
 
-export function EverydayPractices({ indexLabel = '[003]' }: { indexLabel?: string } = {}) {
+export function EverydayPractices() {
   return (
     <section className="sm-sec sm-divider-top" id="practices" aria-labelledby="practices-h">
       <div className="wrap">
-        <SectionMeta label="/ EVERYDAY PRACTICES" index={indexLabel} />
+        <SectionMeta label="Everyday practices" />
 
         <div className="sm-prac-head">
           <Display
@@ -46,7 +46,7 @@ export function EverydayPractices({ indexLabel = '[003]' }: { indexLabel?: strin
         </div>
 
         <div className="sm-prac-grid">
-          <div className="sm-morning-tile" data-reveal>
+          <div className="sm-morning-tile">
             <div className="sm-morning-sun" aria-hidden="true" />
             <svg className="sm-morning-hills" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
               <path d={MORNING_H1} fill="#E8A58A" />
@@ -54,13 +54,13 @@ export function EverydayPractices({ indexLabel = '[003]' }: { indexLabel?: strin
             </svg>
 
             <div className="sm-overlay-card">
-              <p className="sm-small-label">MORNING MANTRA</p>
+              <p className="sm-small-label">Morning Mantra</p>
               <p className="sm-overlay-title">Start your day with intention.</p>
               <p className="sm-overlay-meta">Short · Affirmations</p>
             </div>
           </div>
 
-          <ul className="sm-row-list" data-stagger>
+          <ul className="sm-row-list">
             {PRACTICES.map((item) => (
               <li className="sm-row" key={item.title}>
                 <h3 className="sm-row-h">{item.title}</h3>

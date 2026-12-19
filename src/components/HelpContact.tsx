@@ -9,7 +9,7 @@ export async function HelpContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2
   return (
     <section className="sec help-contact" id="contact" aria-labelledby="help-now-h">
       <div className="wrap">
-        <div className={`help-cols${email ? '' : ' is-single'}`} data-stagger>
+        <div className={`help-cols${email ? '' : ' is-single'}`}>
           <div className="help-col">
             <Heading id="help-now-h" className="help-col-h">Need help right now?</Heading>
             <div className="help-lines">

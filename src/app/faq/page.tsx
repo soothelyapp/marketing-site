@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function FaqPage() {
   return (
     <PageTransition>
-      <Faq headingAs="h1" indexLabel={undefined} pageTop />
+      <Faq headingAs="h1" pageTop showLabel={false} />
       <HelpContact headingAs="h2" />
     </PageTransition>
   );

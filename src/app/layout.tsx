@@ -21,6 +21,9 @@ const sans = Funnel_Sans({ subsets: ['latin'], variable: '--font-sans', display:
 // Light or dark before the first paint: the visitor's saved choice, else their system setting.
 const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem('soothely-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()`;
 
+// Mark motion-safe pages before first paint so reveal start states never flash and no-JS / reduced-motion stay visible.
+const MOTION_SCRIPT = `(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-ok')}}catch(e){}})()`;
+
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteContent();
   return {
@@ -46,6 +49,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
       </head>
       <body data-layout="classic" data-art="shell">
         <Header siteName={site.settings.siteName} />

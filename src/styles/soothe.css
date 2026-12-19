@@ -13,7 +13,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:max(var(--page-pad),env(safe-area-inset-left,0px));padding-right:max(var(--page-pad),env(safe-area-inset-right,0px))}
 .display{font-family:var(--f-display);font-weight:var(--d-weight);letter-spacing:var(--d-track);line-height:1.02;text-wrap:balance;margin:0}
 .display em{font-style:var(--d-em,italic);color:var(--em,var(--accent))}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.eyebrow{font-size:13.5px;font-weight:400;letter-spacing:normal;text-transform:none;color:var(--ink3)}
 .lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:36ch;margin:0}
 .h2{font-size:clamp(38px,5.6vw,72px)}
 .sec{padding-block:clamp(80px,12vw,150px)}
@@ -196,7 +196,7 @@ html.js .feel-card:not(.on){visibility:visible}
 .feats-more ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(24px,4vw,56px)}
 .feats-more h3{font-family:var(--f-display);font-weight:var(--d-weight);letter-spacing:var(--d-track);font-size:clamp(28px,3vw,40px);line-height:1.1;margin:0 0 8px}
 .feats-more p{margin:0;color:var(--ink2);max-width:42ch}
-.feat .tag{font-size:13px;font-weight:700;color:var(--warm);letter-spacing:.06em;text-transform:uppercase}
+.feat .tag{font-size:13.5px;font-weight:400;color:var(--ink3);letter-spacing:normal;text-transform:none}
 html.js .feat{opacity:.4;transition:opacity .6s}
 html.js .feat.on{opacity:1}
 @media (max-width:860px){.feats-grid{grid-template-columns:1fr;gap:0}.feats-stage{display:contents}.feats-phone{align-self:start}.feats-phone{top:64px;height:auto;z-index:2;padding-block:10px 18px;background:linear-gradient(var(--bg) 85%,transparent)}.feats-phone .phone{height:min(360px,48svh);border-radius:30px;padding:7px}.feats-phone .screen{border-radius:24px}.feats-phone .screen::before{width:52px;height:15px;top:8px}.feats-list{padding:8svh 0 24svh;gap:30svh}}
@@ -351,7 +351,7 @@ html.js .feat.on{opacity:1}
 html.js .day-panel:not(.on){visibility:visible}
 .sky-copy{position:relative;z-index:1;width:100%;max-width:540px;display:grid;justify-items:center;text-align:center;gap:clamp(6px,1svh,10px);color:var(--sky-ink)}
 .sky-time{font-family:var(--f-display);font-weight:var(--d-weight);font-size:clamp(38px,min(11vw,8svh),88px);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.sky-label{font-weight:700;font-size:clamp(12px,1.6svh,14px);letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:clamp(2px,.8svh,8px)}
+.sky-label{font-weight:400;font-size:clamp(13px,1.6svh,14px);letter-spacing:normal;text-transform:none;opacity:.85;margin-bottom:clamp(2px,.8svh,8px)}
 .sky-copy h3{font-family:var(--f-display);font-weight:var(--d-weight);letter-spacing:var(--d-track);font-size:clamp(22px,min(6vw,4svh),38px);line-height:1.1;margin:0}
 .sky-copy p{margin:0;font-size:clamp(15px,2svh,18px);max-width:36ch;opacity:.9}
 .day-controls{position:absolute;left:clamp(20px,5vw,48px);bottom:clamp(20px,3.5svh,36px);z-index:4;display:flex;align-items:center;gap:14px;color:var(--sky-ink)}

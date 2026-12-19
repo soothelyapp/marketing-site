@@ -1,9 +1,15 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { Display } from '@/components/Display';
+import { SplitWords } from '@/components/SplitWords';
 
 const INTERVAL_MS = 5000;
+
+function wordStagger(count: number) {
+  return Math.min(0.025, 0.32 / Math.max(1, count - 1));
+}
 
 const REASONS = [
   {
@@ -31,6 +37,9 @@ const REASONS = [
 export function WhySoothely() {
   const total = REASONS.length;
   const cardRef = useRef<HTMLDivElement>(null);
+  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const prevIndexRef = useRef(0);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
   const remainingRef = useRef(INTERVAL_MS);
 
   const [index, setIndex] = useState(0);
@@ -71,6 +80,67 @@ export function WhySoothely() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const slides = slideRefs.current.filter((s): s is HTMLDivElement => s !== null);
+    if (reducedMotion) {
+      tlRef.current?.kill();
+      tlRef.current = null;
+      gsap.set(slides, { clearProps: 'opacity,visibility,transform' });
+      slides.forEach((s) => {
+        gsap.set(s.querySelectorAll('.sm-word'), { clearProps: 'opacity,transform' });
+      });
+      prevIndexRef.current = index;
+      return;
+    }
+
+    const prevIndex = prevIndexRef.current;
+    if (prevIndex === index) {
+      slides.forEach((s, i) => {
+        gsap.set(s, { autoAlpha: i === index ? 1 : 0 });
+      });
+      return;
+    }
+
+    prevIndexRef.current = index;
+    const outgoing = slideRefs.current[prevIndex];
+    const incoming = slideRefs.current[index];
+    tlRef.current?.kill();
+
+    slides.forEach((s, i) => {
+      if (i !== prevIndex && i !== index) {
+        gsap.set(s, { autoAlpha: 0 });
+      }
+    });
+
+    const tl = gsap.timeline();
+    tlRef.current = tl;
+    const yOffset = window.matchMedia('(max-width: 760px)').matches ? 4 : 6;
+
+    if (incoming) {
+      const incomingWords = Array.from(incoming.querySelectorAll<HTMLElement>('.sm-word'));
+      gsap.set(incoming, { autoAlpha: 0 });
+      gsap.set(incomingWords, { opacity: 0, y: yOffset });
+
+      if (outgoing) {
+        tl.to(outgoing, { autoAlpha: 0, duration: 0.2, ease: 'power2.in' });
+      }
+      tl.set(incoming, { autoAlpha: 1 });
+      tl.to(incomingWords, {
+        opacity: 1,
+        y: 0,
+        duration: 0.26,
+        stagger: wordStagger(incomingWords.length),
+        ease: 'power2.out',
+      });
+    } else if (outgoing) {
+      tl.to(outgoing, { autoAlpha: 0, duration: 0.2, ease: 'power2.in' });
+    }
+
+    return () => {
+      tl.kill();
+    };
+  }, [index, reducedMotion]);
 
   const shouldRun =
     !reducedMotion && !userPaused && !hovered && !focusWithin && inView && tabVisible;
@@ -116,7 +186,7 @@ export function WhySoothely() {
           }}
         >
           <div className="sm-why-head">
-            <p className="sm-label">/ WHY SOOTHELY</p>
+            <p className="sm-label">Why Soothely</p>
             <Display
               as="h2"
               id="why-h"
@@ -141,11 +211,18 @@ export function WhySoothely() {
                 return (
                   <div
                     key={reason.title}
+                    ref={(el) => {
+                      slideRefs.current[i] = el;
+                    }}
                     className={`sm-why-slide${isActive ? ' is-active' : ''}`}
                     aria-hidden={reducedMotion || isActive ? undefined : true}
                   >
-                    <h3 className="sm-why-title">{reason.title}</h3>
-                    <p className="sm-why-text">{reason.text}</p>
+                    <h3 className="sm-why-title">
+                      <SplitWords text={reason.title} />
+                    </h3>
+                    <p className="sm-why-text">
+                      <SplitWords text={reason.text} />
+                    </p>
                   </div>
                 );
               })}

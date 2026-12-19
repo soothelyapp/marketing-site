@@ -65,7 +65,7 @@ export default function HowItWorksPage() {
     <PageTransition>
       <section className="sm-sec sm-sec--page-top" id="how-it-works" aria-labelledby="how-h">
         <div className="wrap">
-          <SectionMeta label="/ HOW IT WORKS" />
+          <SectionMeta label="How it works" />
 
           <div className="sm-page-intro">
             <Display
@@ -77,7 +77,7 @@ export default function HowItWorksPage() {
             <p className="sm-body">Soothely is designed to make getting support straightforward.</p>
           </div>
 
-          <ol className="sm-num-list" data-stagger>
+          <ol className="sm-num-list">
             {STEPS.map((step) => (
               <li className="sm-num-row" key={step.num}>
                 <span className="sm-num" aria-hidden="true">{step.num}</span>
@@ -93,7 +93,7 @@ export default function HowItWorksPage() {
 
       <section className="sm-sec sm-divider-top" id="categories" aria-labelledby="cat-h">
         <div className="wrap">
-          <SectionMeta label="/ SOOTHE ME" />
+          <SectionMeta label="Soothe Me" />
 
           <div className="sm-page-intro">
             <Display
@@ -107,7 +107,7 @@ export default function HowItWorksPage() {
             </p>
           </div>
 
-          <ul className="sm-num-list" data-stagger>
+          <ul className="sm-num-list">
             {CATEGORIES.map((cat) => (
               <li className="sm-cat-row" key={cat.name}>
                 <h3 className="sm-cat-name">{cat.name}</h3>
@@ -118,11 +118,11 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <EverydayPractices indexLabel={undefined} />
+      <EverydayPractices />
 
       <section className="sm-sec">
         <div className="wrap">
-          <div className="sm-close-cta" data-reveal>
+          <div className="sm-close-cta">
             <div className="sm-close-cta-copy">
               <h2>Be among the first to experience Soothely.</h2>
               <p>Join our waitlist and be among the first to know when Soothely is ready.</p>
