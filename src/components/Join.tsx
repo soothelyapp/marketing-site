@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Display } from './Display';
 import { Sea } from './Sea';
+import { SketchShore } from './art/SketchShore';
 import { SectionMeta } from './home/SectionMeta';
 
 type State = { step: 'form'; error?: string } | { step: 'joining'; email: string } | { step: 'done'; email: string };
@@ -147,6 +148,9 @@ export function Join({
             )}
           </div>
         </div>
+      </div>
+      <div className="sm-join-shore" aria-hidden="true">
+        <SketchShore className="sm-sketch-shore" />
       </div>
       <Sea config={{ base: 160, amp: 20, f: 2, speed: 0.8 }} ride className="cta-scene" />
     </section>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageTransition } from '@/components/PageTransition';
 import { Display } from '@/components/Display';
+import { SketchHope } from '@/components/art/SketchHope';
 import { SectionMeta } from '@/components/home/SectionMeta';
 import { MeetSootheTile } from '@/components/home/MeetSootheTile';
 
@@ -26,22 +27,28 @@ export default function AboutPage() {
             />
           </div>
 
-          <div className="sm-prose" data-reveal>
-            <p>
-              Soothely was created around a simple idea: everyone experiences difficult emotions, and sometimes a little guidance can help us navigate them.
-            </p>
-            <p>
-              An argument, a stressful day at work, loneliness, uncertainty or simply feeling overwhelmed can affect how we think, feel and respond.
-            </p>
-            <p>
-              In those moments, it can be difficult to know what to do next.
-            </p>
-            <p>
-              Soothely aims to make emotional support more approachable through guided audio experiences, practical techniques and everyday practices.
-            </p>
-            <p>
-              Our goal is to create a companion that helps people pause, work through difficult moments and make room for emotional well-being.
-            </p>
+          <div className="sm-about-story">
+            <div className="sm-prose" data-reveal>
+              <p>
+                Soothely was created around a simple idea: everyone experiences difficult emotions, and sometimes a little guidance can help us navigate them.
+              </p>
+              <p>
+                An argument, a stressful day at work, loneliness, uncertainty or simply feeling overwhelmed can affect how we think, feel and respond.
+              </p>
+              <p>
+                In those moments, it can be difficult to know what to do next.
+              </p>
+              <p>
+                Soothely aims to make emotional support more approachable through guided audio experiences, practical techniques and everyday practices.
+              </p>
+              <p>
+                Our goal is to create a companion that helps people pause, work through difficult moments and make room for emotional well-being.
+              </p>
+            </div>
+
+            <div className="sm-about-art" aria-hidden="true">
+              <SketchHope className="sm-sketch-hope" />
+            </div>
           </div>
         </div>
       </section>
