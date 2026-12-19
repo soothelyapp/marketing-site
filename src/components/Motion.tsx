@@ -69,7 +69,7 @@ export function Motion() {
         const el = document.querySelector(url.hash);
         if (!el) return;
         e.preventDefault();
-        if (lenisRef.current) lenisRef.current.scrollTo(el as HTMLElement, { offset: 0, duration: 1.4 });
+        if (lenisRef.current) lenisRef.current.scrollTo(el as HTMLElement, { offset: 0, duration: 1.4, force: true });
         else el.scrollIntoView({ behavior: 'auto', block: 'start' });
         return;
       }
@@ -225,10 +225,17 @@ export function Motion() {
         if (typeof d === 'number') lenis.scrollTo(d, { duration: 1.2 });
         else lenis.scrollTo(d.y, { immediate: d.immediate, force: true });
       };
+      const onMenu = (e: Event) => {
+        const isOpen = Boolean((e as CustomEvent<{ open: boolean }>).detail?.open);
+        if (isOpen) lenis.stop();
+        else lenis.start();
+      };
       window.addEventListener('soothely:scrollto', onScrollTo);
+      window.addEventListener('soothely:menu', onMenu);
       ScrollTrigger.config({ ignoreMobileResize: true });
       cleanups.push(() => {
         window.removeEventListener('soothely:scrollto', onScrollTo);
+        window.removeEventListener('soothely:menu', onMenu);
         gsap.ticker.remove(tick);
         lenis.destroy();
         lenisRef.current = null;

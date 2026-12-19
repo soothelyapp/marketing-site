@@ -33,7 +33,7 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   };
   const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => c.querySelector<T & Element>(s) as T | null;
   const $$ = (s: string, c: ParentNode = document) => Array.from(c.querySelectorAll<HTMLElement>(s));
-  const phone = () => window.innerWidth < 560;
+  const isMobile = () => window.innerWidth <= 600;
 
   // everything we start, so cleanup can stop it
   const offs: (() => void)[] = [];
@@ -72,13 +72,25 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
 
   /* ---------- small reactions ---------- */
   let sayT: number | undefined;
-  function say(text: string, ms = 4000) {
+  let bubbleFromUser = false;
+  function say(text: string, ms = 4000, fromUser = false) {
     if (!text || !card.hidden) return;
+    if (isMobile() && !fromUser) return;
+    bubbleFromUser = fromUser;
     bubble.textContent = text;
     el.classList.add('is-saying');
     stop(sayT);
-    sayT = later(() => el.classList.remove('is-saying'), ms);
+    sayT = later(() => {
+      el.classList.remove('is-saying');
+      bubbleFromUser = false;
+    }, isMobile() ? 3000 : ms);
   }
+  on(window, 'resize', () => {
+    if (isMobile() && !bubbleFromUser && el.classList.contains('is-saying')) {
+      stop(sayT);
+      el.classList.remove('is-saying');
+    }
+  }, { passive: true });
   function restart(c: string, ms: number) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); later(() => el.classList.remove(c), ms); }
   const hop = () => { if (!reduce) restart('is-hop', 750); };
   const wave = () => restart('is-wave', 3400);
@@ -102,7 +114,9 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
     el.classList.toggle('is-open', open);
     if (!open) return;
     mood('is-happy', 2600);
+    stop(sayT);
     el.classList.remove('is-saying');
+    bubbleFromUser = false;
     wake();
     if (focus) ($('.rc-btn', card) || $('.roam-x', card))?.focus();
   }
@@ -156,7 +170,18 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   };
   on(window, 'pointerup', endDrag);
   on(window, 'pointercancel', endDrag);
-  on(me, 'click', () => { if (dragged) { dragged = false; return; } hop(); setCard(card.hidden, true); });
+  on(me, 'click', () => {
+    if (dragged) { dragged = false; return; }
+    hop();
+    if (isMobile()) {
+      if (!card.hidden) { setCard(false); return; }
+      if (el.classList.contains('is-saying')) { setCard(true, true); return; }
+      qi = (qi + 1) % QUIPS.length;
+      say(store.get('sooth-card') ? QUIPS[qi] : 'Hi, I’m Soothe. Tap again for help.', 3000, true);
+      return;
+    }
+    setCard(card.hidden, true);
+  });
 
   /* ---------- paddle while scrolling, nap when idle ---------- */
   let idleT: number | undefined, scrollT: number | undefined, sleeping = false, lastY = window.scrollY;

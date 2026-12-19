@@ -200,3 +200,20 @@ html[data-dark] .rc-btn,body[data-layout="journal"] .rc-btn{background:#FEA77A;c
 /* on the footer screen, place Soothe's bubble to the left so it stays clear of footer links and copy */
 .roam.is-footer .roam-bubble{right:calc(100% + 14px);bottom:8px;max-width:min(240px,calc(100vw - 190px));border-radius:18px 18px 6px 18px;transform-origin:100% 85%}
 @media (max-width:700px){.roam.is-footer .roam-bubble{right:calc(100% + 12px);bottom:0;max-width:min(230px,calc(100vw - 134px))}}
+
+/* hide the corner turtle while the mobile menu is open */
+html.menu-open .roam{opacity:0;pointer-events:none}
+
+/* touch targets: close button on Soothe's card */
+@media (max-width:1024px),(pointer:coarse){
+  .roam-x{width:44px;height:44px;top:4px;right:4px}
+}
+
+/* phones (<= 600px): smaller 56px turtle tucked into the bottom-right corner with 12px inset */
+@media (max-width:600px){
+  .roam{--rw:56px;--rh:44px;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px))}
+  .roam-bubble{font-size:13px;right:0;bottom:calc(100% + 12px);max-width:min(210px,calc(100vw - 40px))}
+  .roam.is-footer .roam-bubble{right:calc(100% + 10px);bottom:0;max-width:min(210px,calc(100vw - 92px))}
+  .roam-card{width:min(264px,calc(100vw - 24px));right:0;bottom:calc(100% + 14px)}
+  .roam-card::after{right:20px}
+}

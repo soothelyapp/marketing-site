@@ -12,7 +12,7 @@
 }
 .foot-wrap {
   font-size: 15px;
-  padding-right: max(20px, calc(188px - max(0px, (100vw - 1200px) / 2)), env(safe-area-inset-right, 0px));
+  padding-right: max(var(--page-pad), calc(188px - max(0px, (100vw - 1200px) / 2)), env(safe-area-inset-right, 0px));
 }
 .foot-grid {
   display: grid;
@@ -137,12 +137,22 @@
   color: var(--ink3);
   text-align: left;
 }
+@media (max-width: 1024px), (pointer: coarse) {
+  .foot-list a,
+  .foot-phone,
+  .foot-email,
+  .foot-social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
 @media (max-width: 860px) {
   .foot {
-    padding-block: 44px 172px;
+    padding-block: 44px 104px;
   }
   .foot-wrap {
-    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    padding-right: max(var(--page-pad), env(safe-area-inset-right, 0px));
   }
   .foot-grid {
     grid-template-columns: 1fr;
@@ -342,5 +352,11 @@ a.help-pill { text-decoration: none; }
 @media (max-width: 860px) {
   .help-cols {
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .help-col {
+    padding: 20px;
+    border-radius: 20px;
   }
 }

@@ -90,21 +90,23 @@ html[data-theme="light"] {
 }
 .sm-body {
   margin: 0;
-  font-size: clamp(15px, 1.35vw, 16.5px);
+  font-size: clamp(15px, 1.5vw, 17px);
   line-height: 1.65;
   color: var(--ink2);
   max-width: 52ch;
+  text-wrap: pretty;
 }
 .sm-body-sm {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--ink2);
   max-width: 44ch;
+  text-wrap: pretty;
 }
 .sm-small-label {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -168,6 +170,7 @@ html[data-theme="light"] {
   border-radius: 40px;
   padding: 8px;
   width: clamp(228px, 21vw, 272px);
+  max-width: 100%;
   height: auto;
   aspect-ratio: 262 / 540;
   box-shadow: 0 36px 70px -28px var(--shadow);
@@ -300,7 +303,7 @@ html[data-theme="light"] {
   color: var(--ink);
 }
 .sm-hero-right .lede {
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.58;
   color: color-mix(in srgb, var(--ink) 82%, transparent);
   max-width: none;
@@ -511,16 +514,18 @@ html[data-theme="light"] {
 }
 .sm-reminder-sm {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--ink2);
 }
 
-@media (max-width: 860px) {
-  .sm-meet-grid {
+@media (max-width: 1024px) {
+  .sm-meet-sub {
     grid-template-columns: 1fr;
   }
-  .sm-meet-sub {
+}
+@media (max-width: 860px) {
+  .sm-meet-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -580,7 +585,7 @@ html[data-theme="light"] {
 }
 .sm-helps-notes p {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.58;
   color: var(--ink3);
   max-width: 50ch;
@@ -767,7 +772,7 @@ html[data-theme="dark"] .sm-morning-tile {
 }
 .sm-row-meta {
   margin: 2px 0 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -968,15 +973,8 @@ html[data-theme="dark"] .sm-morning-tile {
   margin-top: clamp(28px, 4vw, 48px);
 }
 
-@media (max-width: 860px) {
-  .cta.sm-join .wrap {
-  align-items: stretch;
-  gap: 0;
-}
-.cta.sm-join h2.sm-h2 {
-  font-size: clamp(32px, 4.4vw, 54px);
-}
-.sm-join-card {
+@media (max-width: 920px) {
+  .sm-join-card {
     grid-template-columns: 1fr;
   }
 }
@@ -1028,6 +1026,10 @@ html[data-theme="dark"] .sm-morning-tile {
   color: var(--ink);
   cursor: pointer;
 }
+.sm-qa button span:first-child {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
 .sm-qa button:hover .sm-qa-icon,
 .sm-qa button:focus-visible .sm-qa-icon {
   color: var(--ink);
@@ -1071,7 +1073,7 @@ html[data-theme="dark"] .sm-morning-tile {
   max-width: 60ch;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .sm-faq-grid {
     grid-template-columns: 1fr;
   }
@@ -1127,7 +1129,7 @@ html[data-theme="dark"] .sm-morning-tile {
 }
 .sm-foot-h {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1142,9 +1144,11 @@ html[data-theme="dark"] .sm-morning-tile {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
+  min-width: 0;
   font-size: 14.5px;
   color: #E2E7EE;
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: color 0.2s ease;
 }
 .sm-foot-links a:hover,
@@ -1199,6 +1203,14 @@ html[data-theme="dark"] .sm-morning-tile {
   margin: 0;
 }
 
+@media (max-width: 1024px), (pointer: coarse) {
+  .sm-foot-links {
+    gap: 2px;
+  }
+  .sm-foot-links a {
+    min-height: 44px;
+  }
+}
 @media (max-width: 960px) {
   .sm-foot-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1209,7 +1221,7 @@ html[data-theme="dark"] .sm-morning-tile {
 }
 @media (max-width: 600px) {
   .foot.sm-foot {
-    padding-bottom: 148px;
+    padding-bottom: 88px;
   }
   .sm-foot-grid {
     grid-template-columns: 1fr;
@@ -1218,9 +1230,6 @@ html[data-theme="dark"] .sm-morning-tile {
   .sm-foot-signoff-line {
     display: inline;
     white-space: normal;
-  }
-  .sm-foot-links a {
-    min-height: 44px;
   }
 }
 
@@ -1236,13 +1245,14 @@ html[data-theme="dark"] .sm-morning-tile {
 .sm-prose {
   display: grid;
   gap: 16px;
-  max-width: 62ch;
+  max-width: 65ch;
 }
 .sm-prose p {
   margin: 0;
-  font-size: clamp(16px, 1.45vw, 18px);
+  font-size: clamp(16px, 1.8vw, 18px);
   line-height: 1.68;
   color: var(--ink2);
+  text-wrap: pretty;
 }
 .sm-num-list {
   list-style: none;
@@ -1375,6 +1385,35 @@ html[data-theme="dark"] .sm-morning-tile {
   border-top: 1px solid var(--line);
 }
 
+@media (min-width: 600px) and (max-width: 1024px) {
+  .sm-body,
+  .sm-body-sm,
+  .sm-helps-notes p,
+  .sm-row-p,
+  .sm-qa-panel p,
+  .sm-num-body p,
+  .sm-cat-desc,
+  .sm-close-cta p {
+    font-size: 16px;
+    max-width: 65ch;
+  }
+}
+@media (min-width: 601px) and (max-width: 860px) {
+  .sm-page-intro {
+    margin-bottom: 40px;
+  }
+  .sm-meet-copy {
+    gap: 24px;
+  }
+  .sm-meet-media .sm-sea-tile {
+    aspect-ratio: 16 / 10;
+    max-width: 560px;
+  }
+  .sm-morning-tile {
+    aspect-ratio: 16 / 10;
+    min-height: 300px;
+  }
+}
 @media (max-width: 860px) {
   .sm-cat-row,
   .sm-safety-grid {
@@ -1382,6 +1421,112 @@ html[data-theme="dark"] .sm-morning-tile {
   }
   .sm-num-row {
     grid-template-columns: 42px minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  /* Consistent section vertical rhythm on phones */
+  .sm-sec,
+  .faq.sm-faq {
+    padding-block: 56px;
+  }
+  .sm-sec--page-top,
+  .faq.sm-faq.sm-sec--page-top {
+    padding-top: calc(76px + env(safe-area-inset-top, 0px) + 32px);
+  }
+  .cta.sm-join {
+    padding-top: 56px;
+  }
+  .cta.sm-join .cta-scene.nb-sea {
+    margin-top: 28px;
+  }
+  .sm-meta {
+    margin-bottom: 24px;
+  }
+  .sm-page-intro {
+    margin-bottom: 32px;
+  }
+
+  /* Unified mobile card spacing: 20px outer (20px radius), 18px inner (16px radius) */
+  .sm-reminder,
+  .sm-phone-panel,
+  .sm-moment-card,
+  .sm-safety-box,
+  .sm-close-cta {
+    padding: 20px;
+    border-radius: 20px;
+  }
+  .sm-sea-tile {
+    border-radius: 20px;
+  }
+  .sm-morning-tile {
+    padding: 16px;
+    border-radius: 20px;
+    min-height: 300px;
+  }
+  .sm-overlay-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  /* Full-bleed dark Why Soothely band */
+  #why.sm-sec {
+    padding-block: 0;
+  }
+  #why > .wrap {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .sm-why-card {
+    border-radius: 0;
+    padding: 36px max(var(--page-pad), env(safe-area-inset-right, 0px)) 36px max(var(--page-pad), env(safe-area-inset-left, 0px));
+    gap: 28px;
+  }
+  .sm-why-inner {
+    padding: 18px;
+    border-radius: 16px;
+    gap: 28px;
+    min-height: auto;
+  }
+  .sm-why-h2,
+  .sm-why-slide {
+    max-width: none;
+  }
+
+  /* Full-bleed waitlist band */
+  .sm-join-card {
+    margin-left: calc(-1 * max(var(--page-pad), env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(var(--page-pad), env(safe-area-inset-right, 0px)));
+    border-radius: 0;
+    padding: 32px max(var(--page-pad), env(safe-area-inset-right, 0px)) 32px max(var(--page-pad), env(safe-area-inset-left, 0px));
+    gap: 24px;
+  }
+  .cta.sm-join h2.sm-h2,
+  .sm-join-card .sm-body {
+    max-width: none;
+  }
+  .cta.sm-join input {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .cta.sm-join .su-again {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Headings inside cards use full width */
+  .sm-close-cta-copy,
+  .sm-close-cta h2 {
+    max-width: none;
+  }
+
+  /* Roomier prose column on 320px lists */
+  .sm-num-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .sm-tile-caption span {
+    font-size: 15px;
   }
 }
 

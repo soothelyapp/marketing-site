@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { NavLinks } from './NavLinks';
+import { MobileMenu } from './MobileMenu';
 import { NAV_ITEMS } from '@/content/nav';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -13,6 +14,27 @@ function NavLinksFallback() {
         </Link>
       ))}
     </nav>
+  );
+}
+
+function MobileMenuFallback() {
+  return (
+    <div className="nav-mobile">
+      <button
+        type="button"
+        className="nav-menu-btn"
+        aria-expanded={false}
+        aria-controls="mobile-menu-panel"
+        aria-label="Open menu"
+        disabled
+      >
+        <span className="nav-menu-icon" aria-hidden="true">
+          <span />
+          <span />
+        </span>
+        <span className="nav-menu-text">Menu</span>
+      </button>
+    </div>
   );
 }
 
@@ -30,7 +52,10 @@ export function Header({ siteName }: { siteName: string }) {
         </Suspense>
         <div className="nav-end">
           <ThemeToggle />
-          <Link className="btn" href="/#join" scroll={false} data-magnet>Join the Waitlist</Link>
+          <Link className="btn nav-cta" href="/#join" scroll={false} data-magnet>Join the Waitlist</Link>
+          <Suspense fallback={<MobileMenuFallback />}>
+            <MobileMenu />
+          </Suspense>
         </div>
       </div>
     </header>
