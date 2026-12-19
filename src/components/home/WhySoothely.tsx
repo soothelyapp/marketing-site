@@ -1,15 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 import { Display } from '@/components/Display';
-import { SplitWords } from '@/components/SplitWords';
+import { SketchHands } from '@/components/art/SketchHands';
 
 const INTERVAL_MS = 5000;
-
-function wordStagger(count: number) {
-  return Math.min(0.025, 0.32 / Math.max(1, count - 1));
-}
+const SEG_LEN = 0.16;
 
 const REASONS = [
   {
@@ -34,12 +30,36 @@ const REASONS = [
   },
 ] as const;
 
+function buildHorizontalWave(): string {
+  const steps = 60;
+  const pts: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const x = (t * 1000).toFixed(1);
+    const y = (48 - 22 * Math.sin(5 * Math.PI * t)).toFixed(2);
+    pts.push(`${i === 0 ? 'M' : 'L'}${x} ${y}`);
+  }
+  return pts.join(' ');
+}
+
+function buildVerticalWave(): string {
+  const steps = 60;
+  const pts: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const x = (20 + 9 * Math.sin(5 * Math.PI * t)).toFixed(2);
+    const y = (t * 1000).toFixed(1);
+    pts.push(`${i === 0 ? 'M' : 'L'}${x} ${y}`);
+  }
+  return pts.join(' ');
+}
+
+const HORIZONTAL_WAVE = buildHorizontalWave();
+const VERTICAL_WAVE = buildVerticalWave();
+
 export function WhySoothely() {
   const total = REASONS.length;
   const cardRef = useRef<HTMLDivElement>(null);
-  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const prevIndexRef = useRef(0);
-  const tlRef = useRef<gsap.core.Timeline | null>(null);
   const remainingRef = useRef(INTERVAL_MS);
 
   const [index, setIndex] = useState(0);
@@ -47,7 +67,6 @@ export function WhySoothely() {
   const [tabVisible, setTabVisible] = useState(true);
   const [hovered, setHovered] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -72,78 +91,16 @@ export function WhySoothely() {
       (entries) => {
         const entry = entries[0];
         if (entry) {
-          setInView(entry.intersectionRatio >= 0.4);
+          setInView(entry.intersectionRatio >= 0.25);
         }
       },
-      { threshold: [0, 0.4] }
+      { threshold: [0, 0.25] }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const slides = slideRefs.current.filter((s): s is HTMLDivElement => s !== null);
-    if (reducedMotion) {
-      tlRef.current?.kill();
-      tlRef.current = null;
-      gsap.set(slides, { clearProps: 'opacity,visibility,transform' });
-      slides.forEach((s) => {
-        gsap.set(s.querySelectorAll('.sm-word'), { clearProps: 'opacity,transform' });
-      });
-      prevIndexRef.current = index;
-      return;
-    }
-
-    const prevIndex = prevIndexRef.current;
-    if (prevIndex === index) {
-      slides.forEach((s, i) => {
-        gsap.set(s, { autoAlpha: i === index ? 1 : 0 });
-      });
-      return;
-    }
-
-    prevIndexRef.current = index;
-    const outgoing = slideRefs.current[prevIndex];
-    const incoming = slideRefs.current[index];
-    tlRef.current?.kill();
-
-    slides.forEach((s, i) => {
-      if (i !== prevIndex && i !== index) {
-        gsap.set(s, { autoAlpha: 0 });
-      }
-    });
-
-    const tl = gsap.timeline();
-    tlRef.current = tl;
-    const yOffset = window.matchMedia('(max-width: 760px)').matches ? 4 : 6;
-
-    if (incoming) {
-      const incomingWords = Array.from(incoming.querySelectorAll<HTMLElement>('.sm-word'));
-      gsap.set(incoming, { autoAlpha: 0 });
-      gsap.set(incomingWords, { opacity: 0, y: yOffset });
-
-      if (outgoing) {
-        tl.to(outgoing, { autoAlpha: 0, duration: 0.2, ease: 'power2.in' });
-      }
-      tl.set(incoming, { autoAlpha: 1 });
-      tl.to(incomingWords, {
-        opacity: 1,
-        y: 0,
-        duration: 0.26,
-        stagger: wordStagger(incomingWords.length),
-        ease: 'power2.out',
-      });
-    } else if (outgoing) {
-      tl.to(outgoing, { autoAlpha: 0, duration: 0.2, ease: 'power2.in' });
-    }
-
-    return () => {
-      tl.kill();
-    };
-  }, [index, reducedMotion]);
-
-  const shouldRun =
-    !reducedMotion && !userPaused && !hovered && !focusWithin && inView && tabVisible;
+  const shouldRun = !reducedMotion && !hovered && !focusWithin && inView && tabVisible;
 
   useEffect(() => {
     if (!shouldRun) return;
@@ -164,7 +121,7 @@ export function WhySoothely() {
     };
   }, [shouldRun, index, total]);
 
-  const counter = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  const dashOffset = -(index * 0.2 + 0.02);
 
   return (
     <section className="sm-sec" id="why" aria-labelledby="why-h">
@@ -185,6 +142,10 @@ export function WhySoothely() {
             }
           }}
         >
+          <div className="sm-why-art" aria-hidden="true">
+            <SketchHands className="sm-sketch-hands" />
+          </div>
+
           <div className="sm-why-head">
             <p className="sm-label">Why Soothely</p>
             <Display
@@ -195,60 +156,73 @@ export function WhySoothely() {
             />
           </div>
 
-          <div
-            className="sm-why-inner"
-            role="region"
-            aria-roledescription={reducedMotion ? undefined : 'carousel'}
-            aria-label="Why Soothely"
-          >
-            <div
-              className="sm-why-slides"
-              aria-live={reducedMotion || shouldRun ? 'off' : 'polite'}
-              aria-atomic={reducedMotion ? undefined : 'true'}
+          <div className="sm-why-flow">
+            {/* Horizontal wave path (desktop flow: left -> right) */}
+            <svg
+              className="sm-why-wave sm-why-wave--h"
+              viewBox="0 0 1000 96"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
             >
+              <path
+                className="sm-why-wave-base"
+                d={HORIZONTAL_WAVE}
+                vectorEffect="non-scaling-stroke"
+              />
+              {!reducedMotion && (
+                <path
+                  className="sm-why-wave-active"
+                  d={HORIZONTAL_WAVE}
+                  pathLength={1}
+                  strokeDasharray={`${SEG_LEN} 1`}
+                  strokeDashoffset={dashOffset}
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
+            </svg>
+
+            {/* Vertical wave path (mobile/tablet & reduced motion stacked layout) */}
+            <svg
+              className="sm-why-wave sm-why-wave--v"
+              viewBox="0 0 40 1000"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                className="sm-why-wave-base"
+                d={VERTICAL_WAVE}
+                vectorEffect="non-scaling-stroke"
+              />
+              {!reducedMotion && (
+                <path
+                  className="sm-why-wave-active"
+                  d={VERTICAL_WAVE}
+                  pathLength={1}
+                  strokeDasharray={`${SEG_LEN} 1`}
+                  strokeDashoffset={dashOffset}
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
+            </svg>
+
+            <ol className="sm-why-flow-list">
               {REASONS.map((reason, i) => {
-                const isActive = i === index;
+                const isActive = reducedMotion || i === index;
+                const posClass = i % 2 === 0 ? 'is-above' : 'is-below';
                 return (
-                  <div
+                  <li
                     key={reason.title}
-                    ref={(el) => {
-                      slideRefs.current[i] = el;
-                    }}
-                    className={`sm-why-slide${isActive ? ' is-active' : ''}`}
-                    aria-hidden={reducedMotion || isActive ? undefined : true}
+                    className={`sm-why-step ${posClass}${isActive ? ' is-active' : ''}`}
+                    aria-current={!reducedMotion && i === index ? 'true' : undefined}
                   >
-                    <h3 className="sm-why-title">
-                      <SplitWords text={reason.title} />
-                    </h3>
-                    <p className="sm-why-text">
-                      <SplitWords text={reason.text} />
-                    </p>
-                  </div>
+                    <h3 className="sm-why-title">{reason.title}</h3>
+                    <p className="sm-why-text">{reason.text}</p>
+                  </li>
                 );
               })}
-            </div>
-
-            <div className="sm-why-controls">
-              <div className="sm-why-progress-group">
-                <span className="sm-why-counter">{counter}</span>
-                <span className="sm-why-progress" aria-hidden="true">
-                  <span
-                    key={index}
-                    className="sm-why-progress-fill"
-                    data-running={shouldRun ? 'true' : 'false'}
-                  />
-                </span>
-              </div>
-
-              <button
-                type="button"
-                className="sm-why-toggle"
-                aria-pressed={userPaused}
-                onClick={() => setUserPaused((p) => !p)}
-              >
-                {userPaused ? 'Play' : 'Pause'}
-              </button>
-            </div>
+            </ol>
           </div>
         </div>
       </div>
