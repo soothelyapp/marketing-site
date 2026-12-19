@@ -895,10 +895,10 @@ html[data-theme="dark"] .sm-morning-tile {
 }
 .sm-why-art {
   position: absolute;
-  right: -12px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: clamp(290px, 34vw, 430px);
+  right: clamp(24px, 4vw, 64px);
+  top: clamp(20px, 3vw, 40px);
+  transform: none;
+  width: clamp(150px, 15vw, 210px);
   pointer-events: none;
   z-index: 0;
 }
@@ -1006,11 +1006,13 @@ html[data-theme="dark"] .sm-morning-tile {
 
 @media (max-width: 959px) {
   .sm-why-art {
+    position: relative;
     right: auto;
-    left: 50%;
-    top: -18px;
-    transform: translateX(-50%);
-    width: min(300px, 78vw);
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(150px, 40vw);
+    margin: 0 0 20px auto;
   }
   .sm-sketch.sm-sketch-hands {
     color: rgba(247, 241, 229, 0.19);
