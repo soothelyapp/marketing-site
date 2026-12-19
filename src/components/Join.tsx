@@ -56,7 +56,7 @@ export function Join({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
     if (state.step !== 'done' || !card.current) return;
     card.current.focus({ preventScroll: true });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // a calm beat to read Sooth's line, then the tide rises and carries you back to the top
+    // a calm beat to read Soothe's line, then the tide rises and carries you back to the top
     const t = window.setTimeout(riseTide, 2600);
     return () => window.clearTimeout(t);
   }, [state.step]);
@@ -98,7 +98,7 @@ export function Join({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
           </>
         ) : (
           <div className="su-calm" role="status" tabIndex={-1} ref={card}>
-            <p className="su-calm-h">Your sage, Sooth, is here to bring you the <b>peace</b> you’ve wanted.</p>
+            <p className="su-calm-h">Your sage, Soothe, is here to bring you the <b>peace</b> you’ve wanted.</p>
             <p className="su-calm-p">We’ll write to <b>{state.email}</b> the moment Soothely is ready.</p>
             <button type="button" className="su-again" onClick={() => { setState({ step: 'form' }); window.setTimeout(() => input.current?.focus(), 0); }}>Use a different email</button>
           </div>
@@ -111,7 +111,7 @@ export function Join({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
 
 const WAVE = 'M0 60 C120 20 240 20 360 60 S600 100 720 60 S960 20 1080 60 S1320 100 1440 60 V200 H0Z';
 
-// The tide: water rises from the bottom with Sooth on the crest, covers the page, and as it
+// The tide: water rises from the bottom with Soothe on the crest, covers the page, and as it
 // passes over the top the page is back at the start.
 function riseTide() {
   const tide = document.createElement('div');

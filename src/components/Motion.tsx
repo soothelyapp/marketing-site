@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /*
   The page's motion, in one place. Sections are server-rendered; this layer adds:
   smooth scroll (Lenis), the hero entrance, scroll reveals, the feature phone crossfade,
-  the seas and Sooth in the corner.
+  the seas and Soothe in the corner.
   One shared feel: short rises, calm power/expo eases, reveals play once.
   Everything is created inside useGSAP, so it is reverted on unmount/route change; reduced
   motion gets a still page with the same content.
@@ -82,7 +82,7 @@ export function Motion() {
     return () => document.removeEventListener('click', onAnchor, { capture: true });
   }, []);
 
-  // the seas: every layer slides on one clock, Sooth rides the crest under it
+  // the seas: every layer slides on one clock, Soothe rides the crest under it
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const stops: (() => void)[] = [];
@@ -109,7 +109,7 @@ export function Motion() {
         if (visible && !raf) raf = requestAnimationFrame(frame);
       });
       io.observe(s);
-      frame(t0); // place Sooth on the water before the first scroll
+      frame(t0); // place Soothe on the water before the first scroll
       stops.push(() => { io.disconnect(); cancelAnimationFrame(raf); });
     });
     return () => stops.forEach((f) => f());

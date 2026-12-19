@@ -1,6 +1,6 @@
 // The app's sea (soothely/src/components/Sea.js): three layers of one wave function, drawn two
 // widths wide so sliding by one width loops without a seam. Shared by the server (paths) and the
-// client (Sooth rides the crest).
+// client (Soothe rides the crest).
 export const SEA_W = 1440;
 export const SEA_H = 360;
 const LAYERS: [number, number, number][] = [[0, 0, 1], [-16, 1.3, 0.5], [24, 2.4, 0.45]]; // [base offset, phase, amp factor]

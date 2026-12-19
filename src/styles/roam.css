@@ -1,4 +1,4 @@
-/* Sooth, the corner mascot (bottom-right, like a help widget). */
+/* Soothe, the corner mascot (bottom-right, like a help widget). */
 .roam{--rw:96px;--rh:68px;position:fixed;right:44px;bottom:24px;width:var(--rw);height:var(--rh);z-index:55;pointer-events:none;transition:opacity .5s ease,translate .65s cubic-bezier(.2,1.5,.4,1)}
 .roam.is-drag{transition:opacity .5s ease}
 .roam.is-hidden{opacity:0}
@@ -80,7 +80,7 @@ html[data-dark] .rc-help a{color:#FF8A9B}
 /* phones: smaller, tucked in, and clear of the demo switcher */
 @media (max-width:700px){.roam{--rw:72px;--rh:51px;right:30px;bottom:78px}.roam-bubble{font-size:13px}.roam-card{width:260px}}
 
-/* 3D Sooth (roam3d.js) replaces the flat drawing once it loads */
+/* 3D Soothe (roam3d.js) replaces the flat drawing once it loads */
 .roam.is-3d .roam-svg,.roam.is-3d .roam-shadow{display:none}
 .roam.is-3d .roam-flip{transform:none!important}
 .roam-3d{position:absolute;left:50%;bottom:-16%;width:185%;height:190%;translate:-50% 0;transform-origin:50% 75%;pointer-events:none;display:block}
@@ -99,14 +99,14 @@ html[data-dark] .rc-help a{color:#FF8A9B}
   .roam-heart{display:none}
 }
 
-/* v1.1: no glow around Sooth */
+/* v1.1: no glow around Soothe */
 .roam-glow,html[data-dark] .roam-glow{display:none!important}
 html[data-dark] .roam-svg{filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
 
-/* swimming Sooth image */
+/* swimming Soothe image */
 .roam-svg{object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
 
-/* ===== v1.1 Sooth: front-facing when idle, the app's swimming side view while scrolling ===== */
+/* ===== v1.1 Soothe: front-facing when idle, the app's swimming side view while scrolling ===== */
 .roam{--rw:112px;--rh:86px}
 .roam-flip{position:relative}
 .roam-flip .roam-svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28));transition:opacity .3s ease,transform .35s cubic-bezier(.3,1.4,.5,1)}
@@ -173,7 +173,7 @@ html[data-dark] .rc-btn,body[data-layout="journal"] .rc-btn{background:#FEA77A;c
 .roam-z{color:#FEA77A}
 .switcher .sw-sooth img{width:26px}
 
-/* corner Sooth: side-facing swimmer only (front view retired) */
+/* corner Soothe: side-facing swimmer only (front view retired) */
 .roam-front{display:none!important}
 .roam .roam-side,.roam.is-moving .roam-side{opacity:1;transform:none}
 .roam-side{transform-origin:50% 80%}
@@ -197,6 +197,6 @@ html[data-dark] .rc-btn,body[data-layout="journal"] .rc-btn{background:#FEA77A;c
 .roam.is-sleep .roam-z{display:none}
 .roam.is-sleep .roam-me:hover{transform:none}
 
-/* on the footer screen, place Sooth's bubble to the left so it stays clear of footer links and copy */
+/* on the footer screen, place Soothe's bubble to the left so it stays clear of footer links and copy */
 .roam.is-footer .roam-bubble{right:calc(100% + 14px);bottom:8px;max-width:min(240px,calc(100vw - 190px));border-radius:18px 18px 6px 18px;transform-origin:100% 85%}
 @media (max-width:700px){.roam.is-footer .roam-bubble{right:calc(100% + 12px);bottom:0;max-width:min(230px,calc(100vw - 134px))}}

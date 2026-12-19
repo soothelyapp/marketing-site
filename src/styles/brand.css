@@ -48,7 +48,7 @@ body[data-layout="journal"] .nb-ripple{border-color:var(--sea-crest)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 
-/* ===== shared by all demos: the app's sea with Sooth riding it (sea.js moves it) ===== */
+/* ===== shared by all demos: the app's sea with Soothe riding it (sea.js moves it) ===== */
 .nb-sea{position:relative;overflow:hidden;height:clamp(240px,26vw,380px)}
 .nb-sea svg{position:absolute;left:0;top:0;width:200%;height:100%;will-change:transform}
 .nb-sea .sea-f{z-index:2}
@@ -72,7 +72,7 @@ body[data-layout="journal"] .nb-ripple{border-color:var(--sea-crest)}
 /* closing scenes: older .cta-scene svg/img rules lose to these */
 .cta-scene.nb-sea svg{left:0;top:0;bottom:auto;width:200%;height:100%}
 .cta-scene.nb-sea .nb-ride img{position:static;width:100%;height:auto;left:auto;bottom:auto}
-/* sticker book: the dawn sea (dusk at night) and the soft 3D Sooth */
+/* sticker book: the dawn sea (dusk at night) and the soft 3D Soothe */
 .sea--dawn{--sea-1:#F2B999;--sea-2:#EBA683;--sea-front:#DE916F;--sea-crest:rgba(255,255,255,.6)}
 html[data-theme="dark"] .sea--dawn{--sea-1:#3A3656;--sea-2:#232845;--sea-front:#141B30;--sea-crest:rgba(247,241,229,.3)}
 .g-cta-sea.nb-sea{height:clamp(220px,24vw,340px)}
@@ -97,7 +97,7 @@ body[data-layout="glow"] .g-cta-block input{background:#F7F1E5;color:#161E33}
 /* the sea's geometry is fixed: layout rules (tide's band, classic cta svg) may not squeeze it */
 .nb-sea>svg.sea-b,.nb-sea>svg.sea-f{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:200%!important;height:100%!important;max-width:none!important;display:block!important}
 .nb-sea>.nb-ride>img{position:static!important;width:100%!important;height:auto!important;max-width:none!important;inset:auto!important}
-/* Sooth in hero illustrations: a companion, not a giant */
+/* Soothe in hero illustrations: a companion, not a giant */
 .hero-art .nb-ride{width:36%}
 /* tide: the moon glow is a faint haze at night, never a white wash behind the text */
 html[data-theme="dark"] body[data-layout="tide"] .t-sky .moon-glow{background:radial-gradient(circle,rgba(247,241,229,.10) 0%,rgba(247,241,229,0) 62%)}

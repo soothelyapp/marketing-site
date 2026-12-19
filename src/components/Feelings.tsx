@@ -16,7 +16,7 @@ const PAUSE_MS = 10000;
 
 /*
   Check in. While at least 40% in view, the section auto-advances through the five feelings
-  every 3.2 s: the background tints to each feeling's sea colour, Sooth's reply and phone
+  every 3.2 s: the background tints to each feeling's sea colour, Soothe's reply and phone
   screenshot crossfade, and a progress line fills under the active feeling. Hovering or
   keyboard-focusing the list pauses auto-advance; clicking a feeling selects it and pauses
   for 10 s. With reduced motion, auto-advance and the progress line stay off and clicks swap
@@ -165,7 +165,7 @@ export function Feelings({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {})
                 </button>
               ))}
             </div>
-            <p className="feel-note">Sooth is a guide, not a therapist. If you’re in crisis, use Get Support in the app.</p>
+            <p className="feel-note">Soothe is a guide, not a therapist. If you’re in crisis, use Get Support in the app.</p>
           </div>
           <div className="feel-stage">
             <div className="feel-phone">
@@ -192,7 +192,7 @@ export function Feelings({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {})
                     <div className="reply-who">
                       {/* eslint-disable-next-line @next/next/no-img-element -- brand mark SVG */}
                       <img src="/brand/sooth.svg" alt="" width={1336} height={775} />
-                      <div>Sooth<span>replies to “{f.label.toLowerCase()}”</span></div>
+                      <div>Soothe<span>replies to “{f.label.toLowerCase()}”</span></div>
                     </div>
                     <p className="reply-text">{f.say}</p>
                     <div className="reply-try">

@@ -73,10 +73,10 @@ export function About({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
         <div className="about-foot" data-reveal>
           <div className="about-sooth">
             {/* eslint-disable-next-line @next/next/no-img-element -- brand mark SVG */}
-            <img src="/brand/sooth.svg" alt="Sooth the turtle" width={1336} height={775} />
+            <img src="/brand/sooth.svg" alt="Soothe the turtle" width={1336} height={775} />
             <div className="about-sooth-copy">
-              <SubHeading className="about-sub">Meet Sooth</SubHeading>
-              <p className="about-p">Sooth is the little turtle who keeps you company in the app. Slow on purpose.</p>
+              <SubHeading className="about-sub">Meet Soothe</SubHeading>
+              <p className="about-p">Soothe is the little turtle who keeps you company in the app. Slow on purpose.</p>
             </div>
           </div>
           <Link className="why-link" href="/#join" scroll={false}>Join the early list</Link>
