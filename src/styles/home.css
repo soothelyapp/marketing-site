@@ -860,7 +860,7 @@ html[data-theme="dark"] .ip-toast {
 }
 
 /* ============================================================
-   4. Everyday Practices (morning tile + divider list)
+   4. Everyday Practices (day strip: dawn -> midday -> dusk -> night)
    ============================================================ */
 .sm-prac-head {
   display: grid;
@@ -873,127 +873,344 @@ html[data-theme="dark"] .ip-toast {
   justify-self: end;
   max-width: 36ch;
 }
-.sm-prac-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: stretch;
-}
-/* Morning sky/sea tile reusing Day.tsx morning colours (#FEA77A -> #F7E3D3, orb #FFD7B8, hills #E8A58A / #C98A78) */
-.sm-morning-tile {
+
+.sm-day-strip {
+  --orb-x: 12.5%;
+  --orb-sky-y: 68%;
+  --orb-y-px: 64px;
+  --split-y: 50%;
+  --orb-color: #FFD7B8;
+  --orb-glow: rgba(255, 215, 184, 0.72);
   position: relative;
-  border-radius: 24px;
+  border-radius: 28px;
   overflow: hidden;
-  min-height: clamp(380px, 42vw, 540px);
-  background: linear-gradient(180deg, #FEA77A 0%, #F7E3D3 68%, #E8BFA8 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 18px;
-}
-html[data-theme="dark"] .sm-morning-tile {
-  background: linear-gradient(180deg, #8F5B4E 0%, #C98A78 44%, #E8B59B 100%);
-}
-.sm-morning-sun {
-  position: absolute;
-  left: 52%;
-  top: 26%;
-  width: clamp(88px, 11vw, 140px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: #FFD7B8;
-  box-shadow: 0 0 90px 28px rgba(255, 215, 184, 0.62);
-  pointer-events: none;
-}
-.sm-morning-hills {
-  position: absolute;
-  inset: auto 0 0 0;
-  width: 100%;
-  height: 52%;
-  pointer-events: none;
-}
-.sm-overlay-card {
-  position: relative;
-  z-index: 2;
-  background: rgba(255, 253, 248, 0.94);
-  color: #161E33;
-  border-radius: 18px;
-  padding: clamp(20px, 2.4vw, 26px);
-  display: grid;
-  gap: 8px;
-}
-.sm-overlay-card .sm-small-label {
-  color: #5E6574;
-}
-.sm-overlay-title {
-  margin: 0;
-  font-family: var(--f-display);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  font-size: clamp(24px, 2.4vw, 32px);
-  line-height: 1.12;
-  color: #161E33;
-}
-.sm-overlay-meta {
-  margin: 2px 0 0;
-  font-size: 13px;
-  font-weight: 500;
-  color: #4E5768;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    90deg,
+    #F9CAA9 0%,
+    #F7E7DA 22%,
+    #D6DFE8 43%,
+    #4C4364 51%,
+    #252F4A 76%,
+    #141B30 100%
+  );
+  box-shadow: 0 28px 60px -40px var(--shadow);
 }
 
-.sm-row-list {
+/* Soft sunset warmth tucked into the upper sky band near dusk */
+.sm-day-dusk-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 128px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 38% 95% at 56% 92%,
+    rgba(254, 167, 122, 0.42) 0%,
+    rgba(201, 138, 120, 0.16) 52%,
+    transparent 100%
+  );
+}
+
+/* Subtle twilight stars fading in across dusk/night */
+.sm-day-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(1.2px 1.2px at 66% 18%, rgba(247, 241, 229, 0.55) 50%, transparent),
+    radial-gradient(1px 1px at 74% 34%, rgba(247, 241, 229, 0.4) 50%, transparent),
+    radial-gradient(1.4px 1.4px at 81% 14%, rgba(247, 241, 229, 0.6) 50%, transparent),
+    radial-gradient(1px 1px at 89% 28%, rgba(247, 241, 229, 0.45) 50%, transparent),
+    radial-gradient(1.3px 1.3px at 94% 16%, rgba(247, 241, 229, 0.55) 50%, transparent),
+    radial-gradient(1px 1px at 78% 64%, rgba(247, 241, 229, 0.28) 50%, transparent),
+    radial-gradient(1.2px 1.2px at 92% 72%, rgba(247, 241, 229, 0.35) 50%, transparent),
+    radial-gradient(1px 1px at 85% 48%, rgba(247, 241, 229, 0.3) 50%, transparent);
+}
+
+/* Sky band + thin drawn horizon line + gliding celestial orb */
+.sm-day-horizon {
+  position: relative;
+  height: 112px;
+  z-index: 2;
+  pointer-events: none;
+}
+.sm-day-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 30, 51, 0.26) 0%,
+    rgba(22, 30, 51, 0.22) 44%,
+    rgba(247, 241, 229, 0.28) 52%,
+    rgba(247, 241, 229, 0.24) 100%
+  );
+}
+.sm-day-orb {
+  position: absolute;
+  left: var(--orb-x);
+  top: var(--orb-sky-y);
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  transition: left 680ms cubic-bezier(0.22, 1, 0.36, 1), top 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: left, top;
+}
+.sm-day-sun {
+  grid-area: 1 / 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--orb-color);
+  box-shadow: 0 0 26px 8px var(--orb-glow);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 420ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1), background-color 500ms ease, box-shadow 500ms ease;
+}
+.sm-day-moon {
+  grid-area: 1 / 1;
+  width: 24px;
+  height: 24px;
+  color: #F7F1E5;
+  filter: drop-shadow(0 0 12px rgba(247, 241, 229, 0.55));
+  opacity: 0;
+  transform: scale(0.65) rotate(-25deg);
+  transition: opacity 420ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sm-day-strip[data-orb="moon"] .sm-day-sun {
+  opacity: 0;
+  transform: scale(0.65);
+}
+.sm-day-strip[data-orb="moon"] .sm-day-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Four stops along the strip */
+.sm-day-stops {
+  position: relative;
+  z-index: 2;
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.sm-day-stop-cell {
+  display: flex;
+}
+.sm-day-stop {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 34px clamp(18px, 2.2vw, 30px) clamp(28px, 3.2vw, 40px);
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 320ms ease, background-color 280ms ease;
 }
-.sm-row {
-  padding-block: clamp(22px, 2.8vw, 32px);
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  gap: 8px;
+.sm-day-stop--light {
+  color: #161E33;
 }
-.sm-row-h {
-  margin: 0;
+.sm-day-stop--dark {
+  color: #F7F1E5;
+}
+.sm-day-stop:hover,
+.sm-day-stop:focus-visible,
+.sm-day-stop.is-active {
+  opacity: 1;
+}
+.sm-day-stop:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+
+/* Horizon marker dot sitting directly on the drawn horizon line */
+.sm-day-marker {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translateX(-50%) scale(0.85);
+  border: 1.5px solid currentColor;
+  background: transparent;
+  opacity: 0.55;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, background-color 280ms ease;
+}
+.sm-day-stop.is-active .sm-day-marker {
+  opacity: 1;
+  background: currentColor;
+  transform: translateX(-50%) scale(1.1);
+}
+/* Soothe Me "Anytime" marker: subtle floating dashed orbit ring */
+.sm-day-stop.is-anytime .sm-day-marker {
+  width: 13px;
+  height: 13px;
+  top: -7px;
+  border-style: dashed;
+  background: transparent;
+}
+.sm-day-stop.is-anytime.is-active .sm-day-marker {
+  background: rgba(247, 241, 229, 0.25);
+  border-style: solid;
+}
+
+.sm-day-time {
+  font-family: var(--f-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  opacity: 0.72;
+}
+.sm-day-stop.is-active .sm-day-time {
+  opacity: 0.92;
+}
+.sm-day-title {
   font-family: var(--f-display);
   font-weight: 400;
   letter-spacing: -0.025em;
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-size: clamp(22px, 2vw, 27px);
   line-height: 1.15;
-  color: var(--ink);
 }
-.sm-row-p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--ink2);
-  max-width: 52ch;
+.sm-day-stop.is-active .sm-day-title {
+  font-weight: 600;
 }
-.sm-row-meta {
-  margin: 2px 0 0;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-  color: var(--ink3);
-  line-height: 1.3;
+.sm-day-text {
+  font-family: var(--f-body);
+  font-size: 14.5px;
+  line-height: 1.56;
+  max-width: 30ch;
+  opacity: 0.84;
+}
+.sm-day-stop.is-active .sm-day-text {
+  opacity: 0.95;
 }
 
 @media (max-width: 860px) {
-  .sm-prac-head,
-  .sm-prac-grid {
+  .sm-prac-head {
     grid-template-columns: 1fr;
   }
   .sm-prac-head .sm-body {
     justify-self: start;
     max-width: 48ch;
   }
-  .sm-morning-tile {
-    min-height: 320px;
+  .sm-day-strip {
+    border-radius: 22px;
+    background: linear-gradient(
+      180deg,
+      #F9CAA9 0%,
+      #F7E7DA calc(var(--split-y) * 0.45),
+      #D6DFE8 calc(var(--split-y) - 4%),
+      #4C4364 calc(var(--split-y) + 4%),
+      #252F4A 78%,
+      #141B30 100%
+    );
+  }
+  .sm-day-dusk-glow {
+    top: calc(var(--split-y) - 90px);
+    height: 180px;
+    background: radial-gradient(
+      ellipse 80% 55% at 14% 55%,
+      rgba(254, 167, 122, 0.36) 0%,
+      rgba(201, 138, 120, 0.14) 55%,
+      transparent 100%
+    );
+  }
+  .sm-day-stars {
+    background:
+      radial-gradient(1.2px 1.2px at 78% 68%, rgba(247, 241, 229, 0.52) 50%, transparent),
+      radial-gradient(1px 1px at 88% 76%, rgba(247, 241, 229, 0.4) 50%, transparent),
+      radial-gradient(1.4px 1.4px at 72% 86%, rgba(247, 241, 229, 0.55) 50%, transparent),
+      radial-gradient(1px 1px at 92% 91%, rgba(247, 241, 229, 0.42) 50%, transparent),
+      radial-gradient(1.1px 1.1px at 84% 60%, rgba(247, 241, 229, 0.35) 50%, transparent);
+  }
+  .sm-day-horizon {
+    position: absolute;
+    left: 32px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    height: auto;
+  }
+  .sm-day-line {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(
+      180deg,
+      rgba(22, 30, 51, 0.26) 0%,
+      rgba(22, 30, 51, 0.22) calc(var(--split-y) - 4%),
+      rgba(247, 241, 229, 0.28) calc(var(--split-y) + 4%),
+      rgba(247, 241, 229, 0.24) 100%
+    );
+  }
+  .sm-day-orb {
+    left: 0.5px;
+    top: var(--orb-y-px);
+    width: 26px;
+    height: 26px;
+  }
+  .sm-day-sun {
+    width: 22px;
+    height: 22px;
+    box-shadow: 0 0 20px 6px var(--orb-glow);
+  }
+  .sm-day-moon {
+    width: 20px;
+    height: 20px;
+  }
+  .sm-day-stops {
+    grid-template-columns: 1fr;
+  }
+  .sm-day-stop {
+    padding: 26px 22px 26px 60px;
+    gap: 6px;
+  }
+  .sm-day-marker {
+    left: 32px;
+    top: 38px;
+    transform: translate(-50%, -50%) scale(0.85);
+    display: none;
+  }
+  .sm-day-text {
+    max-width: 46ch;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-day-orb,
+  .sm-day-sun,
+  .sm-day-moon,
+  .sm-day-stop,
+  .sm-day-marker {
+    transition: none !important;
+  }
+  .sm-day-stop {
+    opacity: 1 !important;
   }
 }
 

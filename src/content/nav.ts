@@ -1,7 +1,10 @@
-// Main navigation. Plain module so both the server Header and the client NavLinks can import it.
-export const NAV_ITEMS = [
-  { href: '/how-it-works', label: 'How it works' },
-  { href: '/safety', label: 'Safety' },
-  { href: '/about', label: 'About' },
-  { href: '/faq', label: 'FAQ' },
-] as const;
+// Main navigation. Plain module so both the server Header and client nav components can import it.
+export type NavIconKey = 'wave' | 'lighthouse' | 'soothe' | 'faq';
+
+export const NAV_ITEMS: readonly { href: string; label: string; icon: NavIconKey }[] = [
+  { href: '/how-it-works', label: 'How it works', icon: 'wave' },
+  { href: '/safety', label: 'Safety', icon: 'lighthouse' },
+  { href: '/about', label: 'About', icon: 'soothe' },
+  { href: '/faq', label: 'FAQ', icon: 'faq' },
+];
+
