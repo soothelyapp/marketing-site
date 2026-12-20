@@ -133,7 +133,7 @@ export function EverydayPractices() {
     return () => io.disconnect();
   }, []);
 
-  const shouldRun = !reducedMotion && !hovered && !focusWithin && inView && tabVisible;
+  const shouldRun = !reducedMotion && !focusWithin && inView && tabVisible;
 
   useEffect(() => {
     if (!shouldRun) return;

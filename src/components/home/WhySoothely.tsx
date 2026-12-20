@@ -213,7 +213,7 @@ export function WhySoothely() {
     };
   }, [index, prevIndex, reducedMotion]);
 
-  const shouldRun = !reducedMotion && !hovered && !focusWithin && inView && tabVisible;
+  const shouldRun = !reducedMotion && !focusWithin && inView && tabVisible;
 
   useEffect(() => {
     if (!shouldRun) return;
