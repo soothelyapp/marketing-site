@@ -6,21 +6,22 @@ html,body{background:var(--page)}
 .display em{font-weight:700}
 .display{text-transform:lowercase}
 
-/* nav */
+/* nav: floating bubbles (base layout in soothe.css) */
 .nav .brand{font-family:var(--f-display);font-weight:700;letter-spacing:-.04em;text-transform:lowercase;color:var(--ink)}
-.nav{background:var(--nav-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nav{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 .btn{background:var(--ink);color:var(--bg)}
 body[data-layout="journal"] .nb-cta .btn{background:#FEA77A;color:#161E33}
 
-/* theme switch: a sun and a moon that trade places */
-.theme-toggle{all:unset;position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;color:var(--ink);transition:background-color .3s ease}
-.theme-toggle:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
-.theme-toggle:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
-.theme-toggle svg{grid-area:1/1;width:22px;height:22px;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .35s ease}
+/* theme switch: round bubble with a sun and a moon that trade places */
+.theme-toggle{all:unset;position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;cursor:pointer;color:var(--ink);background:var(--nav-bub-bg);border:1px solid var(--nav-bub-border);box-shadow:var(--nav-bub-shadow);box-sizing:border-box;flex:none;transition:background-color .28s ease,border-color .28s ease,box-shadow .28s ease}
+.theme-toggle:hover{background:color-mix(in srgb,var(--ink) 8%,var(--nav-bub-bg))}
+.theme-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.nav.is-scrolled .theme-toggle{background:var(--nav-bub-bg-scrolled);border-color:var(--nav-bub-border-scrolled);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.theme-toggle svg{grid-area:1/1;width:20px;height:20px;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .35s ease}
 html[data-theme="dark"] .theme-toggle .t-sun{transform:rotate(-90deg) scale(.4);opacity:0}
 html[data-theme="light"] .theme-toggle .t-moon{transform:rotate(90deg) scale(.4);opacity:0}
-.nav .wrap{gap:12px}
-.nav-end{display:flex;align-items:center;gap:8px}
+@media (max-width:859px){.theme-toggle{width:46px;height:46px}}
+@media (max-width:399px){.theme-toggle{width:44px;height:44px}}
 
 /* hero sky: night with stars, or the top of a fresh page */
 body[data-layout="journal"] .nb-hero{background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 70%,var(--sky-3) 100%)}
