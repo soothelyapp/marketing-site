@@ -37,6 +37,17 @@ type ScreenDef = {
 
 const TOAST_MS = 2000;
 const FADE_MS = 250;
+const DEMO_RIPPLE_MS = 650;
+const DEMO_SWITCH_MS = 520;
+const DEMO_HOLD_MS = 1400;
+
+const DEMO_HOTSPOT_BY_SCREEN: Partial<Record<ScreenId, string>> = {
+  home: 'soothe-me',
+  comfort: 'anxious',
+};
+
+// Track which phones have already run (or cancelled) their one-time self-demo this page load.
+const demoedPhones = new Set<ScreenId>();
 
 const CLOSE_HOTSPOT: Hotspot = {
   id: 'close',
@@ -193,6 +204,12 @@ function preloadScreenImages(exclude: ScreenId) {
   queue(otherTheme);
 }
 
+type DemoRipple = {
+  left: number;
+  top: number;
+  key: number;
+};
+
 export function InteractivePhone({
   initialScreen,
   eager = false,
@@ -205,14 +222,25 @@ export function InteractivePhone({
   const [transitionId, setTransitionId] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
+  const [demoRipple, setDemoRipple] = useState<DemoRipple | null>(null);
+  const [demoActive, setDemoActive] = useState(false);
 
+  const phoneRef = useRef<HTMLDivElement>(null);
   const hotspotsRef = useRef<HTMLDivElement>(null);
   const toastTimerRef = useRef<number | null>(null);
   const fadeTimerRef = useRef<number | null>(null);
+  const demoTimersRef = useRef<number[]>([]);
+  const demoRunningRef = useRef(false);
+  const interactedRef = useRef(false);
   const preloadedRef = useRef(false);
+  const currentRef = useRef<ScreenId>(initialScreen);
 
   const current = history[history.length - 1];
+  useEffect(() => {
+    currentRef.current = current;
+  }, [current]);
   const hasLeftStart = history.length > 1 || current !== initialScreen;
+  const showReset = hasLeftStart && !demoActive;
   const def = SCREENS[current];
 
   const triggerPreload = useCallback(() => {
@@ -220,6 +248,24 @@ export function InteractivePhone({
     preloadedRef.current = true;
     preloadScreenImages(initialScreen);
   }, [initialScreen]);
+
+  const clearDemoTimers = useCallback(() => {
+    for (const id of demoTimersRef.current) {
+      window.clearTimeout(id);
+    }
+    demoTimersRef.current = [];
+  }, []);
+
+  const cancelDemo = useCallback(() => {
+    interactedRef.current = true;
+    demoedPhones.add(initialScreen);
+    clearDemoTimers();
+    if (demoRunningRef.current) {
+      demoRunningRef.current = false;
+      setDemoActive(false);
+      setDemoRipple(null);
+    }
+  }, [clearDemoTimers, initialScreen]);
 
   const clearToast = useCallback(() => {
     if (toastTimerRef.current !== null) {
@@ -237,7 +283,7 @@ export function InteractivePhone({
   }, []);
 
   const transitionTo = useCallback(
-    (from: ScreenId, nextHistory: ScreenId[], moveFocus: boolean) => {
+    (from: ScreenId, nextHistory: ScreenId[], moveFocus: boolean, announce = true) => {
       const next = nextHistory[nextHistory.length - 1];
       if (next === from) return;
       clearToast();
@@ -257,7 +303,7 @@ export function InteractivePhone({
       }
       setHistory(nextHistory);
       setTransitionId((n) => n + 1);
-      setAnnouncement(SCREENS[next].alt);
+      if (announce) setAnnouncement(SCREENS[next].alt);
       if (moveFocus) focusFirstHotspot();
     },
     [clearToast, focusFirstHotspot],
@@ -265,6 +311,7 @@ export function InteractivePhone({
 
   const handleHotspot = useCallback(
     (hotspot: Hotspot, fromKeyboard: boolean) => {
+      cancelDemo();
       triggerPreload();
       if (hotspot.action.type === 'go') {
         transitionTo(current, [...history, hotspot.action.to], fromKeyboard);
@@ -289,27 +336,110 @@ export function InteractivePhone({
         toastTimerRef.current = null;
       }, TOAST_MS);
     },
-    [current, history, transitionTo, triggerPreload],
+    [cancelDemo, current, history, transitionTo, triggerPreload],
   );
 
-  const handleReset = useCallback((moveFocus: boolean) => {
-    transitionTo(current, [initialScreen], moveFocus);
-  }, [current, initialScreen, transitionTo]);
+  const handleReset = useCallback(
+    (moveFocus: boolean) => {
+      cancelDemo();
+      transitionTo(current, [initialScreen], moveFocus);
+    },
+    [cancelDemo, current, initialScreen, transitionTo],
+  );
+
+  // One-time self-demo when the phone first scrolls at least 60% into view.
+  useEffect(() => {
+    const targetId = DEMO_HOTSPOT_BY_SCREEN[initialScreen];
+    const startDef = SCREENS[initialScreen];
+    const targetHotspot = targetId
+      ? startDef.hotspots.find((h) => h.id === targetId && h.action.type === 'go')
+      : undefined;
+    const phoneEl = phoneRef.current;
+
+    if (!phoneEl || !targetHotspot || targetHotspot.action.type !== 'go') return;
+    if (demoedPhones.has(initialScreen) || interactedRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const nextScreen = targetHotspot.action.to;
+    const rippleLeft = targetHotspot.left + targetHotspot.width / 2;
+    const rippleTop = targetHotspot.top + targetHotspot.height / 2;
+
+    let started = false;
+    const schedule = (fn: () => void, ms: number) => {
+      const id = window.setTimeout(fn, ms);
+      demoTimersRef.current.push(id);
+    };
+
+    const startDemo = () => {
+      if (started || demoedPhones.has(initialScreen) || interactedRef.current) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      started = true;
+      triggerPreload();
+
+      // Give the phone entrance animation a calm beat to settle before the tap ripple.
+      const leadMs = eager ? 900 : 420;
+      schedule(() => {
+        if (interactedRef.current || demoedPhones.has(initialScreen)) return;
+        if (currentRef.current !== initialScreen) return;
+        demoedPhones.add(initialScreen);
+        demoRunningRef.current = true;
+        setDemoActive(true);
+        setDemoRipple({ left: rippleLeft, top: rippleTop, key: Date.now() });
+
+        schedule(() => {
+          if (interactedRef.current || !demoRunningRef.current) return;
+          transitionTo(currentRef.current, [initialScreen, nextScreen], false, false);
+        }, DEMO_SWITCH_MS);
+
+        schedule(() => {
+          setDemoRipple(null);
+        }, DEMO_RIPPLE_MS);
+
+        schedule(() => {
+          if (interactedRef.current || !demoRunningRef.current) return;
+          transitionTo(currentRef.current, [initialScreen], false, false);
+          demoRunningRef.current = false;
+          setDemoActive(false);
+        }, DEMO_SWITCH_MS + FADE_MS + DEMO_HOLD_MS);
+      }, leadMs);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.6)) {
+          io.disconnect();
+          startDemo();
+        }
+      },
+      { threshold: [0, 0.6, 1] },
+    );
+    io.observe(phoneEl);
+
+    return () => {
+      io.disconnect();
+      clearDemoTimers();
+      demoRunningRef.current = false;
+    };
+  }, [clearDemoTimers, eager, initialScreen, transitionTo, triggerPreload]);
 
   useEffect(() => {
     return () => {
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
       if (fadeTimerRef.current !== null) window.clearTimeout(fadeTimerRef.current);
+      clearDemoTimers();
     };
-  }, []);
+  }, [clearDemoTimers]);
 
   return (
     <div
       className="ip-wrap"
       onPointerEnter={triggerPreload}
       onFocusCapture={triggerPreload}
+      onPointerDownCapture={cancelDemo}
+      onTouchStartCapture={cancelDemo}
+      onKeyDownCapture={cancelDemo}
     >
-      <div className="phone sm-phone ip-phone">
+      <div className="phone sm-phone ip-phone" ref={phoneRef}>
         <div className="screen ip-screen">
           <div className="ip-layers">
             {exitingScreen && (
@@ -348,6 +478,15 @@ export function InteractivePhone({
                 />
               );
             })}
+
+            {demoRipple && (
+              <span
+                key={demoRipple.key}
+                className="ip-ripple"
+                style={{ left: `${demoRipple.left}%`, top: `${demoRipple.top}%` }}
+                aria-hidden="true"
+              />
+            )}
           </div>
 
           <div className={`ip-toast${toast ? ' is-on' : ''}`} aria-hidden="true">
@@ -362,7 +501,7 @@ export function InteractivePhone({
 
       <div className="ip-hint">
         <span className="ip-hint-text">Tap the screen to try it.</span>
-        {hasLeftStart && (
+        {showReset && (
           <button type="button" className="ip-reset" onClick={(e) => handleReset(e.detail === 0)}>
             Reset
           </button>
