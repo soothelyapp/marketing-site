@@ -1,13 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Display } from '@/components/Display';
 import { SketchHands } from '@/components/art/SketchHands';
 
-const INTERVAL_MS = 5000;
-const SEG_LEN = 0.16;
-const SWIM_SEC = 0.9;
+const INTERVAL_MS = 4000;
+const FILL_MS = 700;
 
 const REASONS = [
   {
@@ -32,73 +31,55 @@ const REASONS = [
   },
 ] as const;
 
-function horizontalWaveY(t: number): number {
-  return 48 - 22 * Math.sin(5 * Math.PI * t);
+function ariaLabelFor(title: string, i: number, total: number): string {
+  return `Reason ${i + 1} of ${total}: ${title.replace(/\.$/, '')}`;
 }
 
-function verticalWaveX(t: number): number {
-  return 20 + 9 * Math.sin(5 * Math.PI * t);
+function splitWords(text: string): string[] {
+  return text.split(/\s+/).filter(Boolean);
 }
 
-function buildHorizontalWave(): string {
-  const steps = 60;
-  const pts: string[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const x = (t * 1000).toFixed(1);
-    const y = horizontalWaveY(t).toFixed(2);
-    pts.push(`${i === 0 ? 'M' : 'L'}${x} ${y}`);
+function segmentTiming(segIndex: number, fromIndex: number, toIndex: number): {
+  durationMs: number;
+  delayMs: number;
+} {
+  if (fromIndex === toIndex) {
+    return { durationMs: FILL_MS, delayMs: 0 };
   }
-  return pts.join(' ');
-}
 
-function buildVerticalWave(): string {
-  const steps = 60;
-  const pts: string[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const x = verticalWaveX(t).toFixed(2);
-    const y = (t * 1000).toFixed(1);
-    pts.push(`${i === 0 ? 'M' : 'L'}${x} ${y}`);
+  const movingForward = toIndex > fromIndex;
+  const minIdx = movingForward ? fromIndex : toIndex;
+  const maxIdx = movingForward ? toIndex - 1 : fromIndex - 1;
+  if (segIndex < minIdx || segIndex > maxIdx) {
+    return { durationMs: FILL_MS, delayMs: 0 };
   }
-  return pts.join(' ');
-}
 
-const HORIZONTAL_WAVE = buildHorizontalWave();
-const VERTICAL_WAVE = buildVerticalWave();
+  const span = maxIdx - minIdx + 1;
+  if (span === 1) {
+    return { durationMs: FILL_MS, delayMs: 0 };
+  }
 
-function stepCenterT(i: number): number {
-  return (i + 0.5) / REASONS.length;
+  const stepMs = 120;
+  const durationMs = Math.max(240, FILL_MS - stepMs * (span - 1));
+  const order = movingForward ? segIndex - minIdx : maxIdx - segIndex;
+  return { durationMs, delayMs: order * stepMs };
 }
 
 export function WhySoothely() {
   const total = REASONS.length;
   const cardRef = useRef<HTMLDivElement>(null);
-  const flowRef = useRef<HTMLDivElement>(null);
-  const waveHRef = useRef<SVGSVGElement>(null);
-  const waveVRef = useRef<SVGSVGElement>(null);
-  const activeHRef = useRef<SVGPathElement>(null);
-  const activeVRef = useRef<SVGPathElement>(null);
-  const sootheRef = useRef<HTMLDivElement>(null);
-  const flipRef = useRef<HTMLDivElement>(null);
-  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
-
+  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const remainingRef = useRef(INTERVAL_MS);
-  const progressRef = useRef({ t: stepCenterT(0) });
-  const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const manualResetRef = useRef(false);
   const hasMountedRef = useRef(false);
-  const indexRef = useRef(0);
 
-  const [index, setIndex] = useState(0);
+  const [{ index, prevIndex }, setSelection] = useState({ index: 0, prevIndex: 0 });
+  const [resetTick, setResetTick] = useState(0);
   const [inView, setInView] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
   const [hovered, setHovered] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    indexRef.current = index;
-  }, [index]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -122,172 +103,150 @@ export function WhySoothely() {
       (entries) => {
         const entry = entries[0];
         if (entry) {
-          setInView(entry.intersectionRatio >= 0.25);
+          setInView(entry.intersectionRatio >= 0.4);
         }
       },
-      { threshold: [0, 0.25] },
+      { threshold: [0, 0.2, 0.4, 0.6, 1] },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const isVerticalLayout = useCallback(() => {
-    if (reducedMotion) return true;
-    return window.matchMedia('(max-width: 959px)').matches;
-  }, [reducedMotion]);
-
-  const targetTForIndex = useCallback(
-    (i: number, vertical: boolean) => {
-      if (!vertical) return stepCenterT(i);
-      const flow = flowRef.current;
-      const step = stepRefs.current[i];
-      if (!flow || !step || flow.offsetHeight <= 0) return stepCenterT(i);
-      const y = step.offsetTop + Math.min(step.offsetHeight * 0.36, 30);
-      return Math.max(0.04, Math.min(0.96, y / flow.offsetHeight));
-    },
-    [],
-  );
-
-  const renderAtT = useCallback(
-    (t: number, vertical: boolean) => {
-      const soothe = sootheRef.current;
-      const flow = flowRef.current;
-      if (!soothe || !flow) return;
-
-      const dashOffset = String(-(t - SEG_LEN / 2));
-
-      if (vertical) {
-        const waveV = waveVRef.current;
-        if (!waveV) return;
-        const w = waveV.clientWidth || 34;
-        const h = flow.offsetHeight || 1;
-        const vOff = waveV.getBoundingClientRect().left - flow.getBoundingClientRect().left;
-        const x = vOff + (verticalWaveX(t) / 40) * w;
-        const y = t * h;
-        soothe.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
-        if (activeVRef.current) {
-          activeVRef.current.style.strokeDashoffset = dashOffset;
-        }
-        return;
-      }
-
-      const waveH = waveHRef.current;
-      if (!waveH) return;
-      const w = waveH.clientWidth || flow.clientWidth || 1;
-      const h = waveH.clientHeight || 96;
-      const hr = waveH.getBoundingClientRect();
-      const fr = flow.getBoundingClientRect();
-      const x = hr.left - fr.left + t * w;
-      const y = hr.top - fr.top + (horizontalWaveY(t) / 96) * h;
-
-      // Tangent slope in screen coordinates aligns Soothe with the wave in both directions.
-      const eps = 0.008;
-      const dy = horizontalWaveY(Math.min(1, t + eps)) - horizontalWaveY(Math.max(0, t - eps));
-      const dx = 1000 * (Math.min(1, t + eps) - Math.max(0, t - eps));
-      const rawDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
-      const deg = Math.max(-10, Math.min(10, rawDeg * 0.42));
-
-      soothe.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -62%) rotate(${deg.toFixed(2)}deg)`;
-      if (activeHRef.current) {
-        activeHRef.current.style.strokeDashoffset = dashOffset;
-      }
-    },
-    [],
-  );
-
-  // Move Soothe and the peach highlight segment together along the wave line.
+  // Crossfade / word-fade the desktop detail area on reason change.
   useEffect(() => {
-    const vertical = isVerticalLayout();
-    const targetT = targetTForIndex(reducedMotion ? 0 : index, vertical);
+    const panels = panelRefs.current.filter(Boolean) as HTMLDivElement[];
+    if (!panels.length) return;
 
-    tweenRef.current?.kill();
-    tweenRef.current = null;
-
-    if (reducedMotion || !hasMountedRef.current) {
-      hasMountedRef.current = true;
-      progressRef.current.t = targetT;
-      if (flipRef.current) {
-        flipRef.current.style.transform = 'scaleX(1)';
+    const killAll = () => {
+      for (const panel of panels) {
+        gsap.killTweensOf(panel);
+        gsap.killTweensOf(panel.querySelectorAll('.sm-chain-w, .sm-chain-panel-text'));
       }
-      renderAtT(targetT, vertical);
+    };
+
+    if (reducedMotion) {
+      killAll();
+      for (const panel of panels) {
+        gsap.set(panel, { clearProps: 'opacity,transform' });
+        gsap.set(panel.querySelectorAll('.sm-chain-w, .sm-chain-panel-text'), {
+          clearProps: 'opacity,transform',
+        });
+      }
       return;
     }
 
-    const fromT = progressRef.current.t;
-    if (flipRef.current && !vertical) {
-      const facing = targetT < fromT - 0.001 ? -1 : 1;
-      flipRef.current.style.transform = `scaleX(${facing})`;
-    } else if (flipRef.current && vertical) {
-      flipRef.current.style.transform = 'scaleX(1)';
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      panels.forEach((panel, i) => {
+        gsap.set(panel, { opacity: i === index ? 1 : 0 });
+      });
+      return;
     }
 
-    tweenRef.current = gsap.to(progressRef.current, {
-      t: targetT,
-      duration: SWIM_SEC,
-      ease: 'power2.inOut',
-      onUpdate: () => {
-        renderAtT(progressRef.current.t, vertical);
-      },
-      onComplete: () => {
-        tweenRef.current = null;
-        renderAtT(targetT, vertical);
-      },
+    if (index === prevIndex) return;
+
+    killAll();
+
+    // Only animate the desktop stage when it is displayed.
+    if (!window.matchMedia('(min-width: 760px)').matches) {
+      panels.forEach((panel, i) => {
+        gsap.set(panel, { opacity: i === index ? 1 : 0 });
+        gsap.set(panel.querySelectorAll('.sm-chain-w, .sm-chain-panel-text'), {
+          clearProps: 'opacity,transform',
+        });
+      });
+      return;
+    }
+
+    const prevPanel = panelRefs.current[prevIndex];
+    const nextPanel = panelRefs.current[index];
+
+    panels.forEach((panel, i) => {
+      if (i !== index && i !== prevIndex) {
+        gsap.set(panel, { opacity: 0 });
+      }
     });
 
-    return () => {
-      tweenRef.current?.kill();
-      tweenRef.current = null;
-    };
-  }, [index, reducedMotion, isVerticalLayout, targetTForIndex, renderAtT]);
+    if (prevPanel) {
+      gsap.fromTo(
+        prevPanel,
+        { opacity: 1 },
+        { opacity: 0, duration: 0.24, ease: 'power2.out' },
+      );
+    }
 
-  // Keep Soothe aligned on resize / orientation / breakpoint changes.
-  useEffect(() => {
-    const flow = flowRef.current;
-    if (!flow) return;
-
-    const snap = () => {
-      const vertical = isVerticalLayout();
-      const targetT = targetTForIndex(reducedMotion ? 0 : indexRef.current, vertical);
-      tweenRef.current?.kill();
-      tweenRef.current = null;
-      progressRef.current.t = targetT;
-      if (vertical && flipRef.current) {
-        flipRef.current.style.transform = 'scaleX(1)';
+    if (nextPanel) {
+      gsap.set(nextPanel, { opacity: 1 });
+      const words = nextPanel.querySelectorAll('.sm-chain-w');
+      const desc = nextPanel.querySelector('.sm-chain-panel-text');
+      if (words.length) {
+        gsap.fromTo(
+          words,
+          { opacity: 0, y: 8 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.42,
+            stagger: 0.022,
+            delay: 0.06,
+            ease: 'power2.out',
+          },
+        );
       }
-      renderAtT(targetT, vertical);
-    };
+      if (desc) {
+        gsap.fromTo(
+          desc,
+          { opacity: 0, y: 6 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.42,
+            delay: 0.14,
+            ease: 'power2.out',
+          },
+        );
+      }
+    }
 
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(snap) : null;
-    ro?.observe(flow);
-    window.addEventListener('resize', snap);
     return () => {
-      ro?.disconnect();
-      window.removeEventListener('resize', snap);
+      killAll();
     };
-  }, [isVerticalLayout, targetTForIndex, renderAtT, reducedMotion]);
+  }, [index, prevIndex, reducedMotion]);
 
   const shouldRun = !reducedMotion && !hovered && !focusWithin && inView && tabVisible;
 
   useEffect(() => {
     if (!shouldRun) return;
+    if (manualResetRef.current) {
+      manualResetRef.current = false;
+    }
     let fired = false;
     const start = performance.now();
     const timer = window.setTimeout(() => {
       fired = true;
       remainingRef.current = INTERVAL_MS;
-      setIndex((i) => (i + 1) % total);
+      setSelection((s) => ({ index: (s.index + 1) % total, prevIndex: s.index }));
     }, remainingRef.current);
 
     return () => {
       window.clearTimeout(timer);
-      if (!fired) {
+      if (!fired && !manualResetRef.current) {
         const elapsed = performance.now() - start;
         remainingRef.current = Math.max(0, remainingRef.current - elapsed);
       }
     };
-  }, [shouldRun, index, total]);
+  }, [shouldRun, index, resetTick, total]);
 
-  const initialDashOffset = -(stepCenterT(0) - SEG_LEN / 2);
+  const selectReason = (nextIndex: number) => {
+    if (reducedMotion) return;
+    manualResetRef.current = true;
+    remainingRef.current = INTERVAL_MS;
+    setSelection((s) => (s.index === nextIndex ? s : { index: nextIndex, prevIndex: s.index }));
+    setResetTick((t) => t + 1);
+  };
+
+  const progress = reducedMotion ? 1 : index / (total - 1);
+  const chainStyle = { '--chain-progress': String(progress) } as CSSProperties;
 
   return (
     <section className="sm-sec" id="why" aria-labelledby="why-h">
@@ -322,96 +281,101 @@ export function WhySoothely() {
             />
           </div>
 
-          <div ref={flowRef} className="sm-why-flow">
-            {/* Horizontal wave path (desktop flow: left -> right) */}
-            <svg
-              ref={waveHRef}
-              className="sm-why-wave sm-why-wave--h"
-              viewBox="0 0 1000 96"
-              preserveAspectRatio="none"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                className="sm-why-wave-base"
-                d={HORIZONTAL_WAVE}
-                vectorEffect="non-scaling-stroke"
-              />
-              {!reducedMotion && (
-                <path
-                  ref={activeHRef}
-                  className="sm-why-wave-active"
-                  d={HORIZONTAL_WAVE}
-                  pathLength={1}
-                  strokeDasharray={`${SEG_LEN} 1`}
-                  strokeDashoffset={initialDashOffset}
-                  vectorEffect="non-scaling-stroke"
-                />
-              )}
-            </svg>
-
-            {/* Vertical wave path (mobile/tablet & reduced motion stacked layout) */}
-            <svg
-              ref={waveVRef}
-              className="sm-why-wave sm-why-wave--v"
-              viewBox="0 0 40 1000"
-              preserveAspectRatio="none"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                className="sm-why-wave-base"
-                d={VERTICAL_WAVE}
-                vectorEffect="non-scaling-stroke"
-              />
-              {!reducedMotion && (
-                <path
-                  ref={activeVRef}
-                  className="sm-why-wave-active"
-                  d={VERTICAL_WAVE}
-                  pathLength={1}
-                  strokeDasharray={`${SEG_LEN} 1`}
-                  strokeDashoffset={initialDashOffset}
-                  vectorEffect="non-scaling-stroke"
-                />
-              )}
-            </svg>
-
-            {/* Soothe riding along the wave line */}
-            <div ref={sootheRef} className="sm-why-soothe" aria-hidden="true">
-              <div ref={flipRef} className="sm-why-soothe-flip">
-                {/* eslint-disable-next-line @next/next/no-img-element -- animated SVG: next/image would rasterise it */}
-                <img
-                  className="sm-why-soothe-img"
-                  src="/brand/sooth-swim.svg"
-                  alt=""
-                  width={1384}
-                  height={823}
-                  aria-hidden="true"
-                />
-                <span className="sm-why-soothe-shadow" aria-hidden="true" />
-              </div>
+          <div className="sm-chain" style={chainStyle}>
+            {/* Desktop horizontal base line + peach fill */}
+            <div className="sm-chain-track" aria-hidden="true">
+              <span className="sm-chain-fill" />
             </div>
 
-            <ol className="sm-why-flow-list">
+            <ol className="sm-chain-list">
               {REASONS.map((reason, i) => {
-                const isActive = reducedMotion || i === index;
-                const posClass = i % 2 === 0 ? 'is-above' : 'is-below';
+                const isActive = !reducedMotion && i === index;
+                const isFilled = reducedMotion || i <= index;
+                const isLast = i === total - 1;
+                const segFilled = reducedMotion || i < index;
+                const timing = segmentTiming(i, prevIndex, index);
+                const segFillStyle = {
+                  transform: segFilled ? 'scaleY(1)' : 'scaleY(0)',
+                  transitionDuration: reducedMotion ? '0ms' : `${timing.durationMs}ms`,
+                  transitionDelay: reducedMotion ? '0ms' : `${timing.delayMs}ms`,
+                } as CSSProperties;
+
+                const ringContent = (
+                  <>
+                    <span className="sm-chain-ring" aria-hidden="true">
+                      <span className="sm-chain-ring-dot" />
+                    </span>
+                    <span className="sm-chain-label">{reason.title}</span>
+                  </>
+                );
+
                 return (
                   <li
                     key={reason.title}
-                    ref={(node) => {
-                      stepRefs.current[i] = node;
-                    }}
-                    className={`sm-why-step ${posClass}${isActive ? ' is-active' : ''}`}
-                    aria-current={!reducedMotion && i === index ? 'true' : undefined}
+                    className={`sm-chain-item${isFilled ? ' is-filled' : ''}${isActive ? ' is-active' : ''}`}
                   >
-                    <h3 className="sm-why-title">{reason.title}</h3>
-                    <p className="sm-why-text">{reason.text}</p>
+                    {/* Mobile / vertical connector segment to the next ring */}
+                    {!isLast && (
+                      <span className="sm-chain-seg" aria-hidden="true">
+                        <span className="sm-chain-seg-fill" style={segFillStyle} />
+                      </span>
+                    )}
+
+                    {reducedMotion ? (
+                      <div className="sm-chain-btn sm-chain-btn--static">{ringContent}</div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="sm-chain-btn"
+                        aria-label={ariaLabelFor(reason.title, i, total)}
+                        aria-current={isActive ? 'true' : undefined}
+                        onClick={() => selectReason(i)}
+                      >
+                        {ringContent}
+                      </button>
+                    )}
+
+                    {/* Mobile accordion & reduced-motion list description */}
+                    <div
+                      className="sm-chain-accordion"
+                      aria-hidden={reducedMotion ? false : !isActive}
+                    >
+                      <div className="sm-chain-accordion-inner">
+                        <p className="sm-chain-accordion-text">{reason.text}</p>
+                      </div>
+                    </div>
                   </li>
                 );
               })}
             </ol>
+
+            {/* Desktop active reason display (NOT a live region; reserves tallest height) */}
+            <div className="sm-chain-stage">
+              {REASONS.map((reason, i) => {
+                const isActive = !reducedMotion && i === index;
+                const words = splitWords(reason.title);
+                return (
+                  <div
+                    key={reason.title}
+                    ref={(node) => {
+                      panelRefs.current[i] = node;
+                    }}
+                    className={`sm-chain-panel${isActive ? ' is-active' : ''}`}
+                    aria-hidden={!isActive}
+                  >
+                    <h3 className="sm-chain-panel-title">
+                      {words.map((word, wi) => (
+                        <span key={`${wi}-${word}`}>
+                          {wi > 0 ? ' ' : ''}
+                          <span className="sm-chain-w">{word}</span>
+                        </span>
+                      ))}
+                    </h3>
+                    <p className="sm-chain-panel-text">{reason.text}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
