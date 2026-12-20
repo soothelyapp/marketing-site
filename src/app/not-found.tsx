@@ -8,7 +8,7 @@ import { NAV_ITEMS } from '@/content/nav';
 import { HELPLINE } from '@/content/home';
 
 export const metadata: Metadata = {
-  title: 'Page not found — Soothely',
+  title: 'Page not found | Soothely',
   robots: { index: false },
 };
 
