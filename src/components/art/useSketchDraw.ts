@@ -178,6 +178,15 @@ export function useSketchDraw(options?: SketchDrawOptions) {
       onEnterBack: play,
     });
 
+    const onCompleteNow = () => {
+      if (el.getAttribute('data-draw') === 'done') return;
+      st.kill();
+      tl.progress(1);
+      el.setAttribute('data-draw', 'done');
+      restoreAttrs();
+    };
+    el.addEventListener('sketch:complete', onCompleteNow);
+
     // If the section is already past the start threshold on mount (e.g. direct hash navigation).
     if (st.progress > 0 || trigger.getBoundingClientRect().top < window.innerHeight * 0.82) {
       st.kill();
@@ -185,6 +194,7 @@ export function useSketchDraw(options?: SketchDrawOptions) {
     }
 
     return () => {
+      el.removeEventListener('sketch:complete', onCompleteNow);
       st.kill();
       tl.kill();
       restoreAttrs();

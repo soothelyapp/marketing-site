@@ -13,12 +13,14 @@ type State =
   | { step: 'done'; email: string };
 
 const RIPPLE_COUNT = 4;
+const DONE_WORDS = ["You're", 'on', 'the', 'waitlist.'];
 
 /*
   Waitlist sign-up built around the hand-drawn shore sketch.
   Submits to POST /api/waitlist with a honeypot field, keeps form/joining/error/done
-  states, dispatches `soothely:joined` on success, and plays a calm "message in a bottle"
-  animation drifting toward the sun before fading in the confirmation message.
+  states, dispatches `soothely:joined` on success, and plays a calm ~4.5s scene where
+  the background wash lifts away, the shore sketch comes alive, the bottle sails to
+  the rising sun, and the confirmation message writes itself above the horizon.
 */
 export function Join({
   headingAs = 'h2',
@@ -28,7 +30,15 @@ export function Join({
   const [state, setState] = useState<State>({ step: 'form' });
   const [showHeart, setShowHeart] = useState(false);
 
+  const washRef = useRef<HTMLDivElement>(null);
+  const metaRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const formShellRef = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const doneHeadingRef = useRef<HTMLParagraphElement>(null);
+  const underlineRef = useRef<SVGPathElement>(null);
+  const doneLineRef = useRef<HTMLParagraphElement>(null);
+  const doneBtnRef = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const capsuleRef = useRef<HTMLDivElement>(null);
   const shoreRef = useRef<HTMLDivElement>(null);
@@ -46,6 +56,27 @@ export function Join({
   const resetFx = useCallback(() => {
     tlRef.current?.kill();
     tlRef.current = null;
+
+    // Restore wash, meta, copy, and form shell without clearing ScrollTrigger reveal state.
+    if (washRef.current) gsap.set(washRef.current, { opacity: 1, y: 0 });
+    if (metaRef.current) gsap.set(metaRef.current, { opacity: 1, y: 0 });
+    if (copyRef.current) gsap.set(copyRef.current, { opacity: 1, y: 0 });
+    if (formShellRef.current) gsap.set(formShellRef.current, { opacity: 1, y: 0 });
+
+    // Restore all animated shore SVG groups to their starting positions.
+    const shoreSvg = shoreRef.current?.querySelector('svg');
+    if (shoreSvg) {
+      const animatedNodes = shoreSvg.querySelectorAll(
+        '#shore-sun, #shore-sun-rays, .sm-shore-cloud, .sm-shore-bird, .sm-shore-water-line, .sm-shore-shimmer, .sm-shore-reeds',
+      );
+      if (animatedNodes.length) {
+        gsap.set(animatedNodes, {
+          clearProps: 'transform,opacity,strokeDasharray,strokeDashoffset',
+        });
+      }
+    }
+
+    // Reset bottle FX overlay.
     if (slipRef.current) gsap.set(slipRef.current, { clearProps: 'all', opacity: 0 });
     if (bottleRef.current) gsap.set(bottleRef.current, { clearProps: 'all', opacity: 0 });
     if (heartRef.current) gsap.set(heartRef.current, { clearProps: 'all', opacity: 0 });
@@ -53,6 +84,18 @@ export function Join({
     rippleRefs.current.forEach((el) => {
       if (el) gsap.set(el, { clearProps: 'all', opacity: 0 });
     });
+
+    // Reset done-message animation props.
+    if (doneHeadingRef.current) {
+      const words = doneHeadingRef.current.querySelectorAll('.sm-join-done-w');
+      if (words.length) gsap.set(words, { clearProps: 'transform,opacity' });
+    }
+    if (underlineRef.current) {
+      gsap.set(underlineRef.current, { clearProps: 'strokeDasharray,strokeDashoffset,opacity' });
+    }
+    if (doneLineRef.current) gsap.set(doneLineRef.current, { clearProps: 'transform,opacity' });
+    if (doneBtnRef.current) gsap.set(doneBtnRef.current, { clearProps: 'transform,opacity' });
+
     setShowHeart(false);
   }, []);
 
@@ -96,10 +139,15 @@ export function Join({
     }
   }
 
-  // Message-in-a-bottle animation sequence after sign-up succeeds.
+  // Full ~4.5s after-sign-up sequence: wash leaves -> shore comes alive -> bottle sails -> message arrives.
   const sendingEmail = state.step === 'sending' ? state.email : '';
   useEffect(() => {
     if (state.step !== 'sending' || !sendingEmail) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const t = window.setTimeout(() => setState({ step: 'done', email: sendingEmail }), 0);
+      return () => window.clearTimeout(t);
+    }
 
     const shoreEl = shoreRef.current;
     const fxEl = fxRef.current;
@@ -114,6 +162,10 @@ export function Join({
       return;
     }
 
+    // Ensure the shore sketch finishes drawing in immediately if the user submitted right after scrolling in.
+    const shoreSvg = shoreEl.querySelector<SVGSVGElement>('svg');
+    shoreSvg?.dispatchEvent(new Event('sketch:complete'));
+
     // Match SketchShore's viewBox (1440 x 420, preserveAspectRatio="xMidYMax slice").
     const vbW = 1440;
     const vbH = 420;
@@ -127,12 +179,12 @@ export function Join({
     const offsetX = sRect.left - fxRect.left + (sRect.width - renderedW) / 2;
     const offsetY = sRect.top - fxRect.top + (sRect.height - renderedH);
 
+    const isNarrow = window.innerWidth <= 600;
     const sunX = offsetX + 866 * scale;
     const horizonY = offsetY + 300 * scale;
     const heartX = sunX;
-    const heartY = Math.max(22, offsetY + 150 * scale);
+    const heartY = Math.max(20, offsetY + (isNarrow ? 124 : 114) * scale);
 
-    const isNarrow = window.innerWidth <= 600;
     const startX = cRect.left - fxRect.left + cRect.width / 2;
     const startY = cRect.top - fxRect.top + Math.min(28, cRect.height * 0.45);
     const waterStartY = Math.max(
@@ -144,12 +196,40 @@ export function Join({
     const bottleStartScale = isNarrow ? 0.84 : 1;
     const bottleEndScale = isNarrow ? 0.36 : 0.42;
 
-    // Position the heart path for stroke draw-in.
+    // Measure heart & underline path lengths for stroke draw-in.
     let heartLen = 64;
     try {
       heartLen = Math.max(1, heartPath.getTotalLength());
     } catch {
       heartLen = 64;
+    }
+
+    const underlineEl = underlineRef.current;
+    let underlineLen = 316;
+    if (underlineEl) {
+      try {
+        underlineLen = Math.max(1, underlineEl.getTotalLength());
+      } catch {
+        underlineLen = 316;
+      }
+      gsap.set(underlineEl, {
+        strokeDasharray: underlineLen,
+        strokeDashoffset: underlineLen,
+        opacity: 0,
+      });
+    }
+
+    const doneWords = doneHeadingRef.current
+      ? Array.from(doneHeadingRef.current.querySelectorAll<HTMLElement>('.sm-join-done-w'))
+      : [];
+    if (doneWords.length) {
+      gsap.set(doneWords, { opacity: 0, y: isNarrow ? 10 : 14 });
+    }
+    if (doneLineRef.current) {
+      gsap.set(doneLineRef.current, { opacity: 0, y: isNarrow ? 8 : 10 });
+    }
+    if (doneBtnRef.current) {
+      gsap.set(doneBtnRef.current, { opacity: 0, y: isNarrow ? 6 : 8 });
     }
 
     gsap.set(slipEl, {
@@ -229,7 +309,41 @@ export function Join({
     const tl = gsap.timeline();
     tlRef.current = tl;
 
-    // 1. Email text lifts softly and folds into a tiny note slip (0.00 -> 0.56s)
+    // ------------------------------------------------------------
+    // 1. Background wash, heading, paragraph & form leave (~0.7s)
+    // ------------------------------------------------------------
+    if (washRef.current) {
+      tl.to(
+        washRef.current,
+        { y: isNarrow ? -28 : -48, opacity: 0, duration: 0.72, ease: 'power2.inOut' },
+        0,
+      );
+    }
+    if (metaRef.current) {
+      tl.to(
+        metaRef.current,
+        { y: isNarrow ? -14 : -22, opacity: 0, duration: 0.58, ease: 'power2.out' },
+        0,
+      );
+    }
+    if (copyRef.current) {
+      tl.to(
+        copyRef.current,
+        { y: isNarrow ? -18 : -28, opacity: 0, duration: 0.68, ease: 'power2.inOut' },
+        0.02,
+      );
+    }
+    if (formShellRef.current) {
+      tl.to(
+        formShellRef.current,
+        { y: isNarrow ? -18 : -26, opacity: 0, duration: 0.64, ease: 'power2.inOut' },
+        0.06,
+      );
+    }
+
+    // ------------------------------------------------------------
+    // 2. Existing message-in-a-bottle sequence (0.00s -> 3.48s)
+    // ------------------------------------------------------------
     tl.to(slipEl, { opacity: 1, duration: 0.14, ease: 'power1.out' }, 0);
     tl.to(
       slipEl,
@@ -245,7 +359,6 @@ export function Join({
     );
     tl.to(slipEl, { opacity: 0, duration: 0.12, ease: 'power1.in' }, 0.48);
 
-    // 2. Hand-drawn bottle catches the slip and drops onto the water (0.34 -> 0.88s)
     tl.to(
       bottleEl,
       {
@@ -268,10 +381,8 @@ export function Join({
       0.56,
     );
 
-    // First landing ripple right under the bottle
     spawnRipple(tl, 0, 0.72, startX, waterStartY + 14 * bottleStartScale, 1.35, 1.05);
 
-    // 3. Bottle bobs & drifts out toward the sun along a gentle wave path (~2.6s)
     const driftProxy = { t: 0 };
     const driftStart = 0.88;
     const driftDuration = 2.6;
@@ -299,7 +410,6 @@ export function Join({
       driftStart,
     );
 
-    // Wake ripples left behind along the drift path
     const r1 = pointAt(0.28);
     const r2 = pointAt(0.56);
     const r3 = pointAt(0.8);
@@ -307,16 +417,173 @@ export function Join({
     spawnRipple(tl, 2, driftStart + 1.38, r2.x, r2.y + 7 * bottleStartScale, 0.92, 0.9);
     spawnRipple(tl, 3, driftStart + 1.98, r3.x, r3.y + 5 * bottleStartScale, 0.72, 0.85);
 
-    // 4. Hand-drawn heart appears above the sun, then success text fades in centred
+    // ------------------------------------------------------------
+    // 3. The shore sketch comes alive (settles & stops by ~4.5s)
+    // ------------------------------------------------------------
+    if (shoreSvg) {
+      // Clouds drift slowly right (40–80px desktop, smaller on mobile) at slightly different speeds.
+      const cloudSpecs = [
+        { sel: '#shore-cloud-1', dx: isNarrow ? 34 : 68, start: 0.3, dur: 4.05 },
+        { sel: '#shore-cloud-2', dx: isNarrow ? 22 : 44, start: 0.4, dur: 4.1 },
+        { sel: '#shore-cloud-3', dx: isNarrow ? 38 : 78, start: 0.25, dur: 3.9 },
+      ];
+      for (const c of cloudSpecs) {
+        const node = shoreSvg.querySelector<SVGElement>(c.sel);
+        if (node) {
+          tl.to(node, { x: c.dx, duration: c.dur, ease: 'sine.inOut' }, c.start);
+        }
+      }
+
+      // Birds fly up and away to the top-right and fade out.
+      const birdSpecs = [
+        { sel: '#shore-bird-3', dx: isNarrow ? 56 : 105, dy: isNarrow ? -44 : -82, scale: 0.7, start: 0.45, dur: 2.6 },
+        { sel: '#shore-bird-1', dx: isNarrow ? 62 : 115, dy: isNarrow ? -50 : -90, scale: 0.72, start: 0.55, dur: 2.9 },
+        { sel: '#shore-bird-4', dx: isNarrow ? 68 : 128, dy: isNarrow ? -52 : -96, scale: 0.62, start: 0.62, dur: 2.85 },
+        { sel: '#shore-bird-2', dx: isNarrow ? 74 : 140, dy: isNarrow ? -58 : -110, scale: 0.65, start: 0.72, dur: 2.7 },
+      ];
+      for (const b of birdSpecs) {
+        const node = shoreSvg.querySelector<SVGElement>(b.sel);
+        if (!node) continue;
+        tl.to(
+          node,
+          { x: b.dx, y: b.dy, scale: b.scale, rotation: -6, transformOrigin: '50% 50%', duration: b.dur, ease: 'power1.inOut' },
+          b.start,
+        );
+        tl.to(
+          node,
+          { opacity: 0, duration: b.dur * 0.45, ease: 'power1.in' },
+          b.start + b.dur * 0.52,
+        );
+      }
+
+      // Sun rises ~24px (16 on mobile) and its rays rotate gently ~12° (10° on mobile).
+      const sunGroup = shoreSvg.querySelector<SVGGElement>('#shore-sun');
+      if (sunGroup) {
+        tl.to(
+          sunGroup,
+          { y: isNarrow ? -16 : -24, duration: 3.3, ease: 'power2.out' },
+          0.55,
+        );
+      }
+      const sunRays = shoreSvg.querySelector<SVGGElement>('#shore-sun-rays');
+      if (sunRays) {
+        tl.to(
+          sunRays,
+          { rotation: isNarrow ? 10 : 12, svgOrigin: '867 298', duration: 3.5, ease: 'sine.inOut' },
+          0.65,
+        );
+      }
+
+      // Water lines ripple (small horizontal sway + subtle dash offset) for 3s, then settle cleanly.
+      const waterLines = Array.from(shoreSvg.querySelectorAll<SVGPathElement>('.sm-shore-water-line'));
+      const waterSway = isNarrow ? 5 : 10;
+      const waterStart = 0.65;
+      waterLines.forEach((line, i) => {
+        const dir = i % 2 === 0 ? 1 : -1;
+        let len = 360;
+        try {
+          len = Math.max(40, line.getTotalLength());
+        } catch {
+          len = 360;
+        }
+        const seg = Math.max(48, Math.round(len * 0.28));
+        const gap = Math.max(4, Math.round(len * 0.02));
+        tl.set(line, { strokeDasharray: `${seg} ${gap}`, strokeDashoffset: 0 }, waterStart);
+        tl.to(
+          line,
+          { x: dir * waterSway, strokeDashoffset: dir * -22, duration: 0.9, ease: 'sine.inOut' },
+          waterStart,
+        );
+        tl.to(
+          line,
+          { x: dir * -waterSway * 0.75, strokeDashoffset: dir * 16, duration: 1.05, ease: 'sine.inOut' },
+          waterStart + 0.9,
+        );
+        tl.to(
+          line,
+          { x: dir * waterSway * 0.35, strokeDashoffset: dir * -8, duration: 0.55, ease: 'sine.inOut' },
+          waterStart + 1.95,
+        );
+        tl.to(
+          line,
+          { x: 0, strokeDashoffset: 0, duration: 0.5, ease: 'sine.out' },
+          waterStart + 2.5,
+        );
+        tl.set(line, { clearProps: 'strokeDasharray,strokeDashoffset' }, waterStart + 3.02);
+      });
+
+      const shimmer = shoreSvg.querySelector<SVGPathElement>('.sm-shore-shimmer');
+      if (shimmer) {
+        const shimX = isNarrow ? 3 : 6;
+        tl.to(shimmer, { x: shimX, duration: 0.95, ease: 'sine.inOut' }, waterStart + 0.08);
+        tl.to(shimmer, { x: -shimX * 0.8, duration: 1.05, ease: 'sine.inOut' }, waterStart + 1.03);
+        tl.to(shimmer, { x: 0, duration: 0.9, ease: 'sine.out' }, waterStart + 2.08);
+      }
+
+      // Reeds sway once left-right from their base, then settle.
+      const leftReeds = shoreSvg.querySelector<SVGGElement>('#shore-reeds-left');
+      if (leftReeds) {
+        const a = isNarrow ? 3 : 5;
+        tl.to(leftReeds, { rotation: -a, svgOrigin: '112 418', duration: 0.75, ease: 'sine.inOut' }, 0.7);
+        tl.to(leftReeds, { rotation: a * 0.8, svgOrigin: '112 418', duration: 0.95, ease: 'sine.inOut' }, 1.45);
+        tl.to(leftReeds, { rotation: 0, svgOrigin: '112 418', duration: 0.8, ease: 'sine.out' }, 2.4);
+      }
+      const rightReeds = shoreSvg.querySelector<SVGGElement>('#shore-reeds-right');
+      if (rightReeds) {
+        const a = isNarrow ? 2.6 : 4.5;
+        tl.to(rightReeds, { rotation: -a, svgOrigin: '1318 418', duration: 0.75, ease: 'sine.inOut' }, 0.84);
+        tl.to(rightReeds, { rotation: a * 0.82, svgOrigin: '1318 418', duration: 0.95, ease: 'sine.inOut' }, 1.59);
+        tl.to(rightReeds, { rotation: 0, svgOrigin: '1318 418', duration: 0.8, ease: 'sine.out' }, 2.54);
+      }
+    }
+
+    // ------------------------------------------------------------
+    // 4. Heart draws above the sun & confirmation message writes in
+    // ------------------------------------------------------------
     const heartAt = driftStart + driftDuration - 0.18;
     tl.call(() => setShowHeart(true), undefined, heartAt);
     tl.to(heartEl, { opacity: 1, scale: 1, duration: 0.34, ease: 'power2.out' }, heartAt);
     tl.to(heartPath, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out' }, heartAt);
+
+    if (doneWords.length) {
+      tl.to(
+        doneWords,
+        { opacity: 1, y: 0, duration: 0.42, stagger: 0.085, ease: 'power3.out' },
+        3.4,
+      );
+    }
+    if (underlineEl) {
+      tl.set(underlineEl, { opacity: 1 }, 3.82);
+      tl.to(
+        underlineEl,
+        { strokeDashoffset: 0, duration: 0.44, ease: 'power2.out' },
+        3.82,
+      );
+    }
+    if (doneLineRef.current) {
+      tl.to(
+        doneLineRef.current,
+        { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
+        3.98,
+      );
+    }
+    if (doneBtnRef.current) {
+      tl.to(
+        doneBtnRef.current,
+        { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out' },
+        4.16,
+      );
+    }
+
     tl.call(() => {
       gsap.set(heartEl, { opacity: 1, scale: 1 });
       gsap.set(heartPath, { strokeDashoffset: 0 });
+      if (doneWords.length) gsap.set(doneWords, { opacity: 1, y: 0 });
+      if (underlineEl) gsap.set(underlineEl, { opacity: 1, strokeDashoffset: 0 });
+      if (doneLineRef.current) gsap.set(doneLineRef.current, { opacity: 1, y: 0 });
+      if (doneBtnRef.current) gsap.set(doneBtnRef.current, { opacity: 1, y: 0 });
       setState({ step: 'done', email: sendingEmail });
-    }, undefined, heartAt + 0.72);
+    }, undefined, 4.54);
 
     return () => {
       tl.kill();
@@ -336,9 +603,12 @@ export function Join({
     };
   }, []);
 
+  const isSending = state.step === 'sending';
+  const isDone = state.step === 'done';
+
   return (
     <section
-      className="cta sm-join"
+      className={`cta sm-join${isSending ? ' is-sending' : ''}${isDone ? ' is-done' : ''}`}
       id="join"
       aria-labelledby="join-h"
       data-roam="wave"
@@ -346,21 +616,79 @@ export function Join({
       data-roam-at="0.5,0.74"
       data-roam-say="Take a breath. I’ll be here."
     >
-      <div className="wrap sm-join-meta">
+      <div className="sm-join-wash" ref={washRef} aria-hidden="true" />
+
+      <div className="wrap sm-join-meta" ref={metaRef} aria-hidden={isDone || undefined}>
         <SectionMeta label="Join the waitlist" />
       </div>
 
       <div className="sm-join-stage">
-        <div className="wrap sm-join-copy">
-          <Display
-            as={headingAs}
-            id="join-h"
-            className="display sm-h2"
-            parts={['Be among the first to experience Soothely.']}
-          />
-          <p className="sm-body" data-reveal>
-            A little support can go a long way. We&apos;re building Soothely to help you navigate difficult emotions, find moments of calm and make space for emotional well-being. Join our waitlist and be among the first to know when Soothely is ready.
-          </p>
+        <div className="sm-join-sky">
+          <div className="wrap sm-join-copy" ref={copyRef} aria-hidden={isSending || isDone || undefined}>
+            <Display
+              as={headingAs}
+              id="join-h"
+              className="display sm-h2"
+              parts={['Be among the first to experience Soothely.']}
+            />
+            <p className="sm-body" data-reveal>
+              A little support can go a long way. We&apos;re building Soothely to help you navigate difficult emotions, find moments of calm and make space for emotional well-being. Join our waitlist and be among the first to know when Soothely is ready.
+            </p>
+          </div>
+
+          {(isSending || isDone) && (
+            <div className="wrap sm-join-done-wrap">
+              <div
+                className="sm-join-done"
+                role={isDone ? 'status' : undefined}
+                aria-hidden={isSending || undefined}
+                tabIndex={isDone ? -1 : undefined}
+                ref={card}
+              >
+                <p
+                  className="sm-join-done-h display"
+                  ref={doneHeadingRef}
+                  aria-label="You're on the waitlist."
+                >
+                  {DONE_WORDS.map((word, i) => (
+                    <span key={i} className="sm-join-done-w" aria-hidden="true">
+                      {word}
+                      {i < DONE_WORDS.length - 1 ? '\u00a0' : ''}
+                    </span>
+                  ))}
+                </p>
+                <svg
+                  className="sm-join-done-ul"
+                  viewBox="0 0 320 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    ref={underlineRef}
+                    d="M 4 9 C 68 4, 152 12, 232 6 C 266 4, 294 8, 316 5"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <p className="sm-join-done-p" ref={doneLineRef}>
+                  We&apos;ll write to you the moment Soothely is ready.
+                </p>
+                <button
+                  type="button"
+                  className="su-again sm-join-again"
+                  ref={doneBtnRef}
+                  tabIndex={isDone ? undefined : -1}
+                  onClick={() => {
+                    resetFx();
+                    setState({ step: 'form' });
+                    window.setTimeout(() => input.current?.focus(), 0);
+                  }}
+                >
+                  Use a different email
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="sm-join-horizon-stage">
@@ -371,7 +699,7 @@ export function Join({
           <div className="sm-join-fx" ref={fxRef} aria-hidden="true">
             {/* Folding email paper slip */}
             <span className="sm-note-slip" ref={slipRef}>
-              {state.step === 'sending' ? state.email : ''}
+              {isSending ? state.email : ''}
             </span>
 
             {/* Expanding hand-drawn water ripples */}
@@ -473,75 +801,59 @@ export function Join({
           </div>
 
           <div className="wrap sm-join-waterline" data-pop>
-            {state.step !== 'done' ? (
+            <div
+              ref={formShellRef}
+              className={`sm-join-form-shell${isSending ? ' is-sending' : ''}${isDone ? ' is-done' : ''}`}
+              aria-hidden={isSending || isDone || undefined}
+            >
               <div
-                className={`sm-join-form-shell${state.step === 'sending' ? ' is-sending' : ''}`}
-                aria-hidden={state.step === 'sending' || undefined}
+                ref={capsuleRef}
+                className={`sm-join-capsule${state.step === 'joining' ? ' is-loading' : ''}`}
               >
-                <div
-                  ref={capsuleRef}
-                  className={`sm-join-capsule${state.step === 'joining' ? ' is-loading' : ''}`}
+                <form
+                  onSubmit={submit}
+                  className={state.step === 'joining' ? 'su-loading' : undefined}
                 >
-                  <form
-                    onSubmit={submit}
-                    className={state.step === 'joining' ? 'su-loading' : undefined}
+                  <label htmlFor="email" className="sr">Email address</label>
+                  <input
+                    ref={input}
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    readOnly={state.step === 'joining' || isSending || isDone}
+                    tabIndex={isSending || isDone ? -1 : undefined}
+                    onChange={() => {
+                      if (state.step === 'form' && state.error) setState({ step: 'form' });
+                    }}
+                  />
+                  <div className="hp" aria-hidden="true">
+                    <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                  </div>
+                  <button
+                    className="btn sm-join-btn"
+                    type="submit"
+                    aria-busy={state.step === 'joining'}
+                    tabIndex={isSending || isDone ? -1 : undefined}
                   >
-                    <label htmlFor="email" className="sr">Email address</label>
-                    <input
-                      ref={input}
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      placeholder="you@example.com"
-                      autoComplete="email"
-                      readOnly={state.step === 'joining' || state.step === 'sending'}
-                      tabIndex={state.step === 'sending' ? -1 : undefined}
-                      onChange={() => {
-                        if (state.step === 'form' && state.error) setState({ step: 'form' });
-                      }}
-                    />
-                    <div className="hp" aria-hidden="true">
-                      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-                    </div>
-                    <button
-                      className="btn sm-join-btn"
-                      type="submit"
-                      aria-busy={state.step === 'joining'}
-                      tabIndex={state.step === 'sending' ? -1 : undefined}
-                    >
-                      {state.step === 'joining' ? (
-                        <>
-                          <span>Joining…</span>
-                          <span className="su-dots" aria-hidden="true"><i /><i /><i /></span>
-                        </>
-                      ) : (
-                        'Join the Waitlist'
-                      )}
-                    </button>
-                  </form>
-                </div>
-                {state.step === 'form' && state.error && (
-                  <p className="su-err" role="alert">{state.error}</p>
-                )}
-                <p className="su-note">One email when Soothely launches. No spam, and we never share it.</p>
+                    {state.step === 'joining' ? (
+                      <>
+                        <span>Joining…</span>
+                        <span className="su-dots" aria-hidden="true"><i /><i /><i /></span>
+                      </>
+                    ) : (
+                      'Join the Waitlist'
+                    )}
+                  </button>
+                </form>
               </div>
-            ) : (
-              <div className="su-calm sm-join-done" role="status" tabIndex={-1} ref={card}>
-                <p className="su-calm-h">Thank you for joining us. We&apos;ll be in touch with updates on Soothely.</p>
-                <button
-                  type="button"
-                  className="su-again"
-                  onClick={() => {
-                    resetFx();
-                    setState({ step: 'form' });
-                    window.setTimeout(() => input.current?.focus(), 0);
-                  }}
-                >
-                  Use a different email
-                </button>
-              </div>
-            )}
+              {state.step === 'form' && state.error && (
+                <p className="su-err" role="alert">{state.error}</p>
+              )}
+              <p className="su-note">One email when Soothely launches. No spam, and we never share it.</p>
+            </div>
           </div>
         </div>
       </div>
