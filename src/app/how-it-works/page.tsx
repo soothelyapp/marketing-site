@@ -6,7 +6,7 @@ import { SectionMeta } from '@/components/home/SectionMeta';
 import { EverydayPractices } from '@/components/home/EverydayPractices';
 
 export const metadata: Metadata = {
-  title: 'How It Works — Soothely',
+  title: 'How It Works | Soothely',
   description: 'Simple support, one moment at a time. Soothely is designed to make getting support straightforward.',
 };
 
@@ -19,7 +19,7 @@ const STEPS = [
   {
     num: '02',
     title: 'Begin your guided experience',
-    text: 'Soothely recommends a guided audio experience designed for that emotion. Each experience is approximately 10–15 minutes long.',
+    text: 'Soothely recommends a guided audio experience designed for that emotion. Each experience is approximately 10 to 15 minutes long.',
   },
   {
     num: '03',

@@ -4,7 +4,7 @@ import { Faq } from '@/components/Faq';
 import { HelpContact } from '@/components/HelpContact';
 
 export const metadata: Metadata = {
-  title: 'FAQ — Soothely',
+  title: 'FAQ | Soothely',
   description: 'Everything you need to know about Soothely, plus 24/7 crisis helplines and how to reach us.',
 };
 

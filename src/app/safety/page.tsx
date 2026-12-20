@@ -4,7 +4,7 @@ import { Display } from '@/components/Display';
 import { HelpContact } from '@/components/HelpContact';
 
 export const metadata: Metadata = {
-  title: 'Safety — Soothely',
+  title: 'Safety | Soothely',
   description: 'Supportive experiences, with clear boundaries. Soothely is designed to support everyday emotional well-being and is not a substitute for professional mental health care.',
 };
 

@@ -31,7 +31,7 @@ export function SootheMe() {
 
             <div className="sm-helps-sub" data-reveal>
               <p className="sm-helps-sub-h">
-                Soothe Me — When you&apos;re not feeling okay, start here.
+                Soothe Me. When you&apos;re not feeling okay, start here.
               </p>
               <p className="sm-body-sm">
                 Choose how you&apos;re feeling and let Soothely guide you through a focused audio experience designed to help you work through that emotion.
@@ -45,7 +45,7 @@ export function SootheMe() {
 
               <div className="sm-helps-notes">
                 <p>
-                  Each selection leads to a guided audio experience of approximately 10–15 minutes. You don&apos;t need to figure out what to do next. Just listen and follow along.
+                  Each selection leads to a guided audio experience of approximately 10 to 15 minutes. You don&apos;t need to figure out what to do next. Just listen and follow along.
                 </p>
                 <p>
                   For moments of panic, Soothely will also offer dedicated panic-support guidance within the anxiety experience.

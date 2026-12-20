@@ -6,7 +6,7 @@ export const FAQ: [string, string][] = [
   ],
   [
     'How does Soothe Me work?',
-    "Choose how you're feeling from the available emotional categories. Soothely recommends a guided audio experience of approximately 10–15 minutes to help you work through that emotion.",
+    "Choose how you're feeling from the available emotional categories. Soothely recommends a guided audio experience of approximately 10 to 15 minutes to help you work through that emotion.",
   ],
   [
     'Does Soothely support panic attacks?',

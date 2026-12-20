@@ -16,7 +16,7 @@ export const SITE_DEFAULTS: SiteContent = {
   settings: { siteName: 'Soothely', tagline: "Your companion for life's difficult moments.", contactEmail: 'hello@soothely.app', contactPhone: '' },
   social: { instagram: '', linkedin: '', x: '', youtube: '' },
   seo: {
-    title: 'Soothely — Pause. Breathe. Restore.',
+    title: 'Soothely | Pause. Breathe. Restore.',
     description: "Your companion for life's difficult moments. Guided audio experiences to help you navigate difficult emotions, find moments of calm and build healthier everyday habits.",
   },
 };

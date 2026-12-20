@@ -7,7 +7,7 @@ import { SectionMeta } from '@/components/home/SectionMeta';
 import { MeetSootheTile } from '@/components/home/MeetSootheTile';
 
 export const metadata: Metadata = {
-  title: 'About — Soothely',
+  title: 'About | Soothely',
   description: 'Soothely was created around a simple idea: everyone experiences difficult emotions, and sometimes a little guidance can help us navigate them.',
 };
 
@@ -75,7 +75,7 @@ export default function AboutPage() {
                   Soothe represents the idea that progress doesn&apos;t have to be rushed. Sometimes moving forward starts with slowing down.
                 </p>
                 <p>
-                  Soothe is thoughtful, patient and reassuring—a companion who reminds you to take things one step at a time.
+                  Soothe is thoughtful, patient and reassuring: a companion who reminds you to take things one step at a time.
                 </p>
               </div>
             </div>
