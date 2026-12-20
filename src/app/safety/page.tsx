@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageTransition } from '@/components/PageTransition';
 import { Display } from '@/components/Display';
 import { HelpContact } from '@/components/HelpContact';
+import { SketchLighthouse } from '@/components/art/SketchLighthouse';
 
 export const metadata: Metadata = {
   title: 'Safety | Soothely',
@@ -18,7 +19,10 @@ const NOT_PROVIDED = [
 export default function SafetyPage() {
   return (
     <PageTransition>
-      <section className="sm-sec sm-sec--page-top" id="safety" aria-labelledby="safety-h">
+      <section className="sm-sec sm-sec--page-top sm-safety-wrap" id="safety" aria-labelledby="safety-h">
+        <div className="sm-safety-lighthouse" aria-hidden="true">
+          <SketchLighthouse />
+        </div>
         <div className="wrap">
           <div className="sm-page-intro">
             <Display

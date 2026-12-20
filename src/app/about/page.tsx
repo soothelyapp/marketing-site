@@ -57,7 +57,7 @@ export default function AboutPage() {
         <div className="wrap">
           <div className="sm-meet-grid">
             <div className="sm-meet-media">
-              <MeetSootheTile />
+              <MeetSootheTile withSoothe />
             </div>
 
             <div className="sm-meet-copy">
