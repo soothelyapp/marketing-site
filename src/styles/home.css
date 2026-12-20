@@ -2796,6 +2796,157 @@ html[data-theme="light"] .sm-sun-heart-path {
     html.motion-ok [data-stagger] > * {
       transform: translateY(9px);
     }
+
+/* ============================================================
+   Custom 404 page
+   ============================================================ */
+.nf-sec {
+  position: relative;
+  min-height: 80svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: calc(76px + env(safe-area-inset-top, 0px) + clamp(28px, 4.5vw, 56px));
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 56%, var(--sky-3) 100%);
+}
+.nf-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--stars);
+  background:
+    radial-gradient(1.2px 1.2px at 14% 16%, rgba(247, 241, 229, 0.55) 50%, transparent),
+    radial-gradient(1px 1px at 31% 10%, rgba(247, 241, 229, 0.38) 50%, transparent),
+    radial-gradient(1.4px 1.4px at 52% 20%, rgba(247, 241, 229, 0.48) 50%, transparent),
+    radial-gradient(1px 1px at 69% 12%, rgba(247, 241, 229, 0.35) 50%, transparent),
+    radial-gradient(1.3px 1.3px at 84% 26%, rgba(247, 241, 229, 0.52) 50%, transparent),
+    radial-gradient(1px 1px at 92% 9%, rgba(247, 241, 229, 0.4) 50%, transparent),
+    radial-gradient(1px 1px at 42% 38%, rgba(247, 241, 229, 0.28) 50%, transparent),
+    radial-gradient(1.2px 1.2px at 78% 46%, rgba(247, 241, 229, 0.32) 50%, transparent);
+}
+.nf-inner {
+  position: relative;
+  z-index: 2;
+  padding-bottom: clamp(36px, 5svh, 56px);
+}
+.nf-inner .sm-meta {
+  margin-bottom: clamp(24px, 3.5vw, 44px);
+}
+.nf-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 2.6vw, 24px);
+  max-width: 56ch;
+}
+.nf-h1 {
+  font-size: clamp(38px, 5.4vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+  max-width: 15ch;
+}
+.nf-body {
+  margin: 0;
+  font-size: clamp(16px, 1.55vw, 18px);
+  line-height: 1.62;
+  color: var(--ink2);
+  max-width: 48ch;
+  text-wrap: pretty;
+}
+.nf-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 4px;
+}
+.nf-nav {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(8px, 1.6vw, 16px);
+  padding-top: clamp(18px, 2.4vw, 24px);
+  border-top: 1px solid var(--line);
+  width: 100%;
+  max-width: 44ch;
+}
+.nf-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.nf-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink2);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--ink2) 45%, transparent);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.nf-links a:hover,
+.nf-links a:focus-visible {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+.nf-help {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink3);
+}
+.nf-help a {
+  color: var(--ink2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  padding-block: 6px;
+  margin-block: -6px;
+  transition: color 0.2s ease;
+}
+.nf-help a:hover,
+.nf-help a:focus-visible {
+  color: var(--ink);
+}
+.nf-sea {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(136px, 22svh, 220px);
+  margin-top: auto;
+}
+.nf-sea .nb-sea {
+  height: 100%;
+  overflow: visible;
+  overflow-x: clip;
+}
+
+@media (max-width: 600px) {
+  .nf-sec {
+    padding-top: calc(76px + env(safe-area-inset-top, 0px) + 24px);
+  }
+  .nf-inner {
+    padding-bottom: 36px;
+  }
+  .nf-inner .sm-meta {
+    margin-bottom: 22px;
+  }
+  .nf-links {
+    gap: 0 20px;
+  }
+  .nf-sea {
+    height: 112px;
   }
 }
 
@@ -2808,7 +2959,9 @@ html[data-theme="light"] .sm-sun-heart-path {
   .ip-toast,
   .ip-reset,
   .sm-join-form-shell,
-  .sm-join-capsule {
+  .sm-join-capsule,
+  .nf-links a,
+  .nf-help a {
     transition: none !important;
   }
   .ip-layer--enter,
