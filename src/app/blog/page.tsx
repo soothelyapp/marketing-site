@@ -4,6 +4,7 @@ import { SITE_URL, pageMeta } from '@/lib/seo';
 import { PageTransition } from '@/components/PageTransition';
 import { Display } from '@/components/Display';
 import { SectionMeta } from '@/components/home/SectionMeta';
+import { BlogCover } from '@/components/blog/BlogCover';
 import { BlogIndexList } from '@/components/blog/BlogIndexList';
 
 export const metadata: Metadata = pageMeta(
@@ -38,18 +39,22 @@ export default function BlogPage() {
       />
       <section className="sm-sec sm-sec--page-top blog-sec" id="blog" aria-labelledby="blog-h">
         <div className="wrap">
-          <SectionMeta label="Blog" />
-
-          <div className="sm-page-intro blog-intro">
-            <Display
-              as="h1"
-              id="blog-h"
-              className="display sm-h2 sm-h2--wide"
-              parts={['A little space to understand yourself better.']}
-            />
-            <p className="sm-body">
-              Thoughtful articles about emotions, everyday challenges and emotional well-being.
-            </p>
+          <div className="blog-hero">
+            <div className="blog-hero-copy">
+              <SectionMeta label="Blog" />
+              <Display
+                as="h1"
+                id="blog-h"
+                className="display blog-hero-title"
+                parts={['A little space to understand yourself better.']}
+              />
+              <p className="sm-body blog-hero-lede" data-reveal>
+                Thoughtful articles about emotions, everyday challenges and emotional well-being.
+              </p>
+            </div>
+            <div className="blog-hero-art" aria-hidden="true">
+              <BlogCover category="Sleep and rest" size="lg" className="blog-hero-cover" />
+            </div>
           </div>
 
           <BlogIndexList posts={POSTS} />

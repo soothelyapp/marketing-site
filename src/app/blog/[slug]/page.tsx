@@ -7,7 +7,12 @@ import { SITE_URL, pageMeta } from '@/lib/seo';
 import { extractHeadings, formatPostDate, getRelatedPosts } from '@/lib/blog';
 import { PageTransition } from '@/components/PageTransition';
 import { Display } from '@/components/Display';
+import { SketchShore } from '@/components/art/SketchShore';
+import { BlogCover } from '@/components/blog/BlogCover';
+import { LeafMark, LighthouseMark } from '@/components/blog/BlogMarks';
 import { PostFaq } from '@/components/blog/PostFaq';
+import { PostToc } from '@/components/blog/PostToc';
+import { ReadingProgress } from '@/components/blog/ReadingProgress';
 
 
 export function generateStaticParams() {
@@ -74,12 +79,20 @@ function renderBlock(block: Block, index: number, idByIndex: Map<number, string>
           <p>{block.text}</p>
         </blockquote>
       );
-    case 'note':
+    case 'note': {
+      const hasTryThis = /^try this\b/i.test(block.text.trim());
       return (
         <aside key={index} className="blog-note">
-          <p>{block.text}</p>
+          <span className="blog-note-mark" aria-hidden="true">
+            <LeafMark />
+          </span>
+          <div className="blog-note-body">
+            {hasTryThis && <p className="blog-note-label">Try this</p>}
+            <p>{block.text}</p>
+          </div>
         </aside>
       );
+    }
   }
 }
 
@@ -152,6 +165,8 @@ export default async function BlogPostPage({
         />
       )}
 
+      <ReadingProgress />
+
       <section className="sm-sec sm-sec--page-top blog-post-sec" aria-labelledby="post-h">
         <div className="wrap">
           <article className="blog-article">
@@ -171,7 +186,13 @@ export default async function BlogPostPage({
                 parts={[post.title]}
               />
 
+              <p className="blog-post-standfirst" data-reveal>
+                {post.excerpt}
+              </p>
+
               <p className="blog-post-meta" data-reveal>
+                <span>Soothely team</span>
+                <span className="blog-sep" aria-hidden="true">·</span>
                 <time dateTime={post.published}>
                   {formatPostDate(post.published, 'long')}
                 </time>
@@ -191,24 +212,15 @@ export default async function BlogPostPage({
               </p>
             </header>
 
+            <div className="blog-post-cover" aria-hidden="true">
+              <BlogCover category={post.category} size="lg" />
+            </div>
+
             <div className={`blog-layout${headings.length > 0 ? ' has-toc' : ''}`}>
-              {headings.length > 0 && (
-                <aside className="blog-toc" aria-label="On this page">
-                  <p className="blog-toc-h">On this page</p>
-                  <nav aria-label="Article sections">
-                    <ol className="blog-toc-list">
-                      {headings.map((h) => (
-                        <li key={h.id}>
-                          <a href={`#${h.id}`}>{h.text}</a>
-                        </li>
-                      ))}
-                    </ol>
-                  </nav>
-                </aside>
-              )}
+              {headings.length > 0 && <PostToc headings={headings} />}
 
               <div className="blog-main">
-                <div className="blog-body">
+                <div className="blog-body" data-reading-body>
                   {post.body.map((block, index) => renderBlock(block, index, idByIndex))}
                 </div>
 
@@ -220,31 +232,39 @@ export default async function BlogPostPage({
                     <PostFaq items={post.faq} />
                   </section>
                 )}
-
-                <aside className="blog-care-note" aria-label="Care note">
-                  <p>
-                    This article is for general information and isn&apos;t medical advice. If
-                    you&apos;re struggling, please reach out to a qualified professional. In India,
-                    Tele-MANAS is free and available 24×7 on{' '}
-                    <a href="tel:14416">14416</a>. In an emergency, call{' '}
-                    <a href="tel:112">112</a>.
-                  </p>
-                </aside>
               </div>
             </div>
+
+            <aside className="blog-care-note" aria-label="Care note" data-pop>
+              <span className="blog-care-mark" aria-hidden="true">
+                <LighthouseMark />
+              </span>
+              <p>
+                This article is for general information and isn&apos;t medical advice. If
+                you&apos;re struggling, please reach out to a qualified professional. In India,
+                Tele-MANAS is free and available 24×7 on{' '}
+                <a href="tel:14416">14416</a>. In an emergency, call{' '}
+                <a href="tel:112">112</a>.
+              </p>
+            </aside>
           </article>
         </div>
       </section>
 
       <section className="sm-sec blog-cta-sec" aria-labelledby="blog-cta-h">
         <div className="wrap">
-          <div className="sm-close-cta">
-            <div className="sm-close-cta-copy">
-              <h2 id="blog-cta-h">Soothely helps you through moments like this.</h2>
+          <div className="blog-cta-band" data-pop>
+            <div className="blog-cta-shore" aria-hidden="true">
+              <SketchShore />
             </div>
-            <Link className="sm-btn" href="/#join" scroll={false}>
-              Join the Waitlist
-            </Link>
+            <div className="blog-cta-inner">
+              <h2 id="blog-cta-h" className="display blog-cta-h">
+                Soothely helps you through moments like this.
+              </h2>
+              <Link className="sm-btn" href="/#join" scroll={false}>
+                Join the Waitlist
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -255,23 +275,27 @@ export default async function BlogPostPage({
             <h2 id="blog-related-h" className="blog-section-h">
               Keep reading
             </h2>
-            <ul className="blog-list blog-related-list">
+            <ul className="blog-related-grid">
               {related.map((item) => (
-                <li className="blog-row" key={item.slug}>
-                  <article className="blog-row-inner">
-                    <div className="blog-row-meta">
-                      <span className="blog-cat">{item.category}</span>
-                      <span className="blog-sep" aria-hidden="true">·</span>
-                      <span className="blog-read-time">{item.readingMinutes} min read</span>
+                <li className="blog-related-card" key={item.slug} data-pop>
+                  <Link href={`/blog/${item.slug}`} className="blog-related-link">
+                    <div className="blog-related-media">
+                      <BlogCover category={item.category} size="sm" />
                     </div>
-                    <h3 className="blog-row-title">
-                      <Link href={`/blog/${item.slug}`}>{item.title}</Link>
-                    </h3>
-                    <p className="blog-row-excerpt">{item.excerpt}</p>
-                    <time className="blog-date blog-row-date" dateTime={item.published}>
-                      {formatPostDate(item.published, 'short')}
-                    </time>
-                  </article>
+                    <div className="blog-related-content">
+                      <div className="blog-row-meta">
+                        <span className="blog-cat">{item.category}</span>
+                        <span className="blog-sep" aria-hidden="true">·</span>
+                        <span className="blog-read-time">{item.readingMinutes} min read</span>
+                      </div>
+                      <h3 className="blog-related-title">
+                        <span className="blog-title-line">{item.title}</span>
+                      </h3>
+                      <time className="blog-date" dateTime={item.published}>
+                        {formatPostDate(item.published, 'short')}
+                      </time>
+                    </div>
+                  </Link>
                 </li>
               ))}
             </ul>
