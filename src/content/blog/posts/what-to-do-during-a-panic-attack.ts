@@ -3,9 +3,9 @@ import type { Post } from '../types';
 export const post: Post = {
   slug: 'what-to-do-during-a-panic-attack',
   title: 'What to do during a panic attack: a calm, step-by-step guide',
-  seoTitle: 'What to Do During a Panic Attack: Step-by-Step Guide | Soothely',
+  seoTitle: 'What to Do During a Panic Attack: A Calm Guide | Soothely',
   description:
-    'A gentle, practical guide to getting through a panic attack: what it can feel like, steps to help in the moment, how to support someone else, and when to get help.',
+    'A gentle guide to getting through a panic attack: what it can feel like, steps that help, how to support someone else, and when to get help.',
   excerpt:
     "Panic attacks can feel frightening, but they do pass. A calm guide to what can help in the moment, and how to support someone who's having one.",
   category: 'Anxiety',

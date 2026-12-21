@@ -5,7 +5,7 @@ export const post: Post = {
   title: "How to calm down when you're overwhelmed: 7 gentle steps",
   seoTitle: 'How to Calm Down When Overwhelmed: 7 Gentle Steps | Soothely',
   description:
-    "Feeling overwhelmed? Seven simple, soothing steps to calm your body and mind in the moment, from slower breathing to grounding, plus when to reach out for more support.",
+    'Feeling overwhelmed? Seven simple steps to calm your body and mind, from slower breathing to grounding, plus when to reach out for more support.',
   excerpt:
     "When everything feels like too much, you don't need to fix it all at once. Here are seven small, soothing steps that help your body settle first.",
   category: 'Stress',

@@ -3,9 +3,9 @@ import type { Post } from '../types';
 export const post: Post = {
   slug: 'breathing-exercises-for-anxiety',
   title: '4 simple breathing exercises for anxiety and stress',
-  seoTitle: '4 Simple Breathing Exercises for Anxiety and Stress | Soothely',
+  seoTitle: '4 Breathing Exercises for Anxiety and Stress | Soothely',
   description:
-    'Easy breathing exercises for anxiety you can do anywhere: longer out-breaths, box breathing, 4-7-8 breathing and belly breathing, with step-by-step instructions.',
+    'Four simple breathing exercises for anxiety and stress, with step-by-step guidance, when to use each one, and safety tips to keep it gentle.',
   excerpt:
     'Your breath is always with you. Four easy breathing exercises to help you slow down when anxiety or stress builds up, and how to make them feel natural.',
   category: 'Breathing',

@@ -3,9 +3,9 @@ import type { Post } from '../types';
 export const post: Post = {
   slug: 'evening-wind-down-routine',
   title: 'A simple evening wind-down routine to help you rest',
-  seoTitle: 'A Simple Evening Wind-Down Routine for Better Rest | Soothely',
+  seoTitle: 'A Simple Evening Wind-Down Routine | Soothely',
   description:
-    'Build a calming evening wind-down routine in 20 minutes: dim the lights, put the phone down, reflect on your day, breathe slowly and let your mind settle before sleep.',
+    'Build a calming 20-minute evening wind-down: dim the lights, put the phone down, reflect, breathe slowly and let your mind settle before sleep.',
   excerpt:
     "Rest often starts long before you close your eyes. A gentle, 20-minute evening routine to help you let go of the day's tension and settle down.",
   category: 'Sleep and rest',

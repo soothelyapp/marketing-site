@@ -4,13 +4,14 @@ import { SITE_URL, pageMeta } from '@/lib/seo';
 import { PageTransition } from '@/components/PageTransition';
 import { Display } from '@/components/Display';
 import { SectionMeta } from '@/components/home/SectionMeta';
-import { BlogCover } from '@/components/blog/BlogCover';
 import { BlogIndexList } from '@/components/blog/BlogIndexList';
+import { BlogSearch } from '@/components/blog/BlogSearch';
+import { ScribbleHand } from '@/components/art/ScribbleHand';
 
 export const metadata: Metadata = pageMeta(
   '/blog',
   'Soothely Blog | Calm Reads on Anxiety, Stress and Rest',
-  'Gentle, practical articles on anxiety, stress, breathing and sleep. General well-being information, not medical advice.',
+  'Gentle, practical articles on anxiety, panic, stress, breathing and sleep, written for India. General well-being information, not medical advice.',
 );
 
 export default function BlogPage() {
@@ -39,21 +40,22 @@ export default function BlogPage() {
       />
       <section className="sm-sec sm-sec--page-top blog-sec" id="blog" aria-labelledby="blog-h">
         <div className="wrap">
-          <div className="blog-hero">
+          <div className="blog-hero blog-hero--scribble">
+            <div className="blog-hero-art" aria-hidden="true">
+              <ScribbleHand className="blog-hero-scribble" />
+            </div>
             <div className="blog-hero-copy">
-              <SectionMeta label="Blog" />
+              <SectionMeta label="Soothely Blog" />
               <Display
                 as="h1"
                 id="blog-h"
                 className="display blog-hero-title"
-                parts={['A little space to understand yourself better.']}
+                parts={['Calm reads on anxiety, stress and rest.']}
               />
               <p className="sm-body blog-hero-lede" data-reveal>
-                Thoughtful articles about emotions, everyday challenges and emotional well-being.
+                Gentle, practical articles on anxiety, stress, breathing and sleep. General well-being information, not medical advice.
               </p>
-            </div>
-            <div className="blog-hero-art" aria-hidden="true">
-              <BlogCover category="Sleep and rest" size="lg" className="blog-hero-cover" />
+              <BlogSearch />
             </div>
           </div>
 

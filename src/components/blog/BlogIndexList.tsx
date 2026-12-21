@@ -14,10 +14,19 @@ const subscribePopstate = (onChange: () => void) => {
 };
 
 const getSearchCategory = () => new URLSearchParams(window.location.search).get('category');
+const getSearchQuery = () => new URLSearchParams(window.location.search).get('q') ?? '';
+
+const matches = (post: Post, query: string) => {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const hay = [post.title, post.excerpt, post.description, post.category, ...post.keywords].join(' ').toLowerCase();
+  return words.every((w) => hay.includes(w));
+};
 
 export function BlogIndexList({ posts }: { posts: readonly Post[] }) {
   const categories = getCategories(posts);
   const urlCategory = useSyncExternalStore(subscribePopstate, getSearchCategory, () => null);
+  const query = useSyncExternalStore(subscribePopstate, getSearchQuery, () => '');
   const [chosen, setChosen] = useState<CategoryFilter | null>(null);
   const listWrapRef = useRef<HTMLDivElement>(null);
 
@@ -66,7 +75,7 @@ export function BlogIndexList({ posts }: { posts: readonly Post[] }) {
     });
 
     return () => io.disconnect();
-  }, [selected, posts.length]);
+  }, [selected, query, posts.length]);
 
   if (!posts.length) {
     return (
@@ -76,14 +85,22 @@ export function BlogIndexList({ posts }: { posts: readonly Post[] }) {
     );
   }
 
-  const visiblePosts =
-    selected === 'All' ? posts : posts.filter((post) => post.category === selected);
+  const visiblePosts = (selected === 'All' ? posts : posts.filter((post) => post.category === selected)).filter((post) =>
+    matches(post, query),
+  );
+
+  const clearSearch = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('q');
+    window.history.replaceState(window.history.state, '', url);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  };
   const [featured, ...rest] = visiblePosts;
 
   const filters: CategoryFilter[] = ['All', ...categories];
 
   return (
-    <div className="blog-collection">
+    <div className="blog-collection" id="articles">
       {categories.length > 0 && (
         <div className="blog-filter-bar" role="group" aria-label="Filter articles by category">
           {filters.map((cat) => {
@@ -104,6 +121,16 @@ export function BlogIndexList({ posts }: { posts: readonly Post[] }) {
       )}
 
       <div ref={listWrapRef} aria-live="polite" aria-atomic="false">
+        {query.trim() && (
+          <p className="blog-search-status">
+            {visiblePosts.length
+              ? `${visiblePosts.length} ${visiblePosts.length === 1 ? 'article' : 'articles'} for \u201c${query.trim()}\u201d`
+              : `No articles for \u201c${query.trim()}\u201d yet. Try anxiety, sleep or breathing.`}{' '}
+            <button type="button" className="blog-search-clear" onClick={clearSearch}>
+              Clear search
+            </button>
+          </p>
+        )}
         {featured && (
           <article className="blog-feature-wrap blog-pop-item" key={featured.slug}>
             <Link href={`/blog/${featured.slug}`} className="blog-feature">
