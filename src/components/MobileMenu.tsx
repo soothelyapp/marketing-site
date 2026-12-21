@@ -58,6 +58,14 @@ function MenuIcon({ icon }: { icon: MenuEntry['icon'] }) {
       </svg>
     );
   }
+  if (icon === 'blog') {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 6.5c-2-1.4-5-1.7-8-.8v12c3-.9 6-.6 8 .8 2-1.4 5-1.7 8-.8v-12c-3-.9-6-.6-8 .8Z" />
+        <path d="M12 6.5v12" />
+      </svg>
+    );
+  }
   // envelope
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+import { POSTS } from '@/content/blog';
+import { SITE_URL, pageMeta } from '@/lib/seo';
+import { PageTransition } from '@/components/PageTransition';
+import { Display } from '@/components/Display';
+import { SectionMeta } from '@/components/home/SectionMeta';
+import { BlogIndexList } from '@/components/blog/BlogIndexList';
+
+export const metadata: Metadata = pageMeta(
+  '/blog',
+  'Blog | Soothely',
+  'Gentle, practical reads on anxiety, stress, breathing, rest and everyday calm, from the Soothely team.',
+);
+
+export default function BlogPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Soothely Blog',
+    url: `${SITE_URL}/blog`,
+    description:
+      'Gentle, practical reads on anxiety, stress, breathing, rest and everyday calm, from the Soothely team.',
+    publisher: { '@id': `${SITE_URL}/#org` },
+    blogPost: POSTS.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      url: `${SITE_URL}/blog/${post.slug}`,
+      datePublished: post.published,
+      description: post.description,
+    })),
+  };
+
+  return (
+    <PageTransition>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <section className="sm-sec sm-sec--page-top blog-sec" id="blog" aria-labelledby="blog-h">
+        <div className="wrap">
+          <SectionMeta label="Blog" />
+
+          <div className="sm-page-intro blog-intro">
+            <Display
+              as="h1"
+              id="blog-h"
+              className="display sm-h2 sm-h2--wide"
+              parts={['A little space to understand yourself better.']}
+            />
+            <p className="sm-body">
+              Thoughtful articles about emotions, everyday challenges and emotional well-being.
+            </p>
+          </div>
+
+          <BlogIndexList posts={POSTS} />
+        </div>
+      </section>
+    </PageTransition>
+  );
+}

@@ -8,6 +8,7 @@ const EXPLORE = [
   { href: '/about', label: 'About' },
   { href: '/safety', label: 'Safety' },
   { href: '/faq', label: 'FAQs' },
+  { href: '/blog', label: 'Blog' },
 ] as const;
 
 export function Footer({ site }: { site: SiteContent }) {
