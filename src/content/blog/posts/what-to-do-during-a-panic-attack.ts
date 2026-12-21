@@ -14,7 +14,7 @@ export const post: Post = {
   readingMinutes: 6,
   body: [
     { type: 'note', text: 'If you have chest pain, trouble breathing, or you are not sure whether this is a panic attack or a medical emergency, call 112 or go to the nearest emergency department straight away.' },
-    { type: 'p', text: 'A panic attack is a sudden rush of intense fear or discomfort. It can feel overwhelming and very physical, and many people worry that something is seriously wrong. Panic attacks usually reach their peak within a few minutes and then begin to ease.' },
+    { type: 'p', text: 'A panic attack is a sudden rush of intense fear or discomfort. It can feel overwhelming and very physical, and many people worry that something is seriously wrong. Panic attacks usually reach their peak within about ten minutes and then begin to ease.' },
     { type: 'h2', text: 'What a panic attack can feel like' },
     { type: 'ul', items: ['A racing or pounding heart', 'Feeling short of breath or like you cannot get enough air', 'Sweating, shaking or trembling', 'Tightness in the chest', 'Feeling dizzy, light-headed or unsteady', 'Tingling or numbness in your hands', 'Feeling detached or unreal', 'A strong sense that something terrible is about to happen'] },
     { type: 'p', text: 'Everyone experiences panic differently. Having some of these feelings does not mean you have every one.' },
