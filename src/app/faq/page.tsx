@@ -5,7 +5,7 @@ import { Faq } from '@/components/Faq';
 import { HelpContact } from '@/components/HelpContact';
 import { FAQ } from '@/content/faq';
 
-export const metadata: Metadata = pageMeta('/faq', 'FAQ | Soothely', 'Everything you need to know about Soothely, plus 24/7 crisis helplines and how to reach us.');
+export const metadata: Metadata = pageMeta('/faq', 'Soothely FAQ | How It Works, Safety and Crisis Helplines', 'Answers about Soothely: what it is, Soothe Me audio, panic-support guidance, who it is for, launch status, plus India crisis helplines (Tele-MANAS 14416, 112).');
 
 export default function FaqPage() {
   return (

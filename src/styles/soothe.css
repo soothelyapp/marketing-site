@@ -74,6 +74,7 @@ html[data-theme="light"]{
 .nav-drop{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:var(--ink);opacity:0;pointer-events:none;z-index:0;transform-origin:center center;will-change:transform,width,opacity}
 .nav-drop::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:1px solid var(--nav-bub-ring);pointer-events:none}
 .nav .btn.nav-cta{height:48px;min-height:48px;padding:0 22px;font-size:14.5px;font-weight:600;white-space:nowrap;background:var(--ink);color:var(--bg);border:1px solid var(--ink);box-shadow:var(--nav-bub-shadow)}
+.nav-cta-short{display:none}
 .nav .btn.nav-cta:hover{box-shadow:0 12px 28px -12px var(--shadow)}
 .nav-mobile{display:none}
 .nav-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;min-width:46px;min-height:46px;padding:0;border-radius:50%;border:1px solid var(--nav-bub-border);background:var(--nav-bub-bg);color:var(--ink);box-shadow:var(--nav-bub-shadow);cursor:pointer;transition:background-color .28s ease,border-color .28s ease,color .22s ease,box-shadow .28s ease}
@@ -93,7 +94,9 @@ html.menu-open .nav{transform:none!important;background:transparent;box-shadow:n
   .nav{padding-top:calc(12px + env(safe-area-inset-top,0px))}
   .nav .wrap{min-height:46px}
   .nav-links{display:none}
-  .nav .nav-cta{display:none}
+  .nav .btn.nav-cta{height:42px;min-height:42px;padding:0 16px;font-size:13.5px}
+  .nav-cta-long{display:none}
+  .nav-cta-short{display:inline}
   .nav-mobile{display:contents}
   .nav .brand{min-height:46px;padding:4px 14px 4px 4px;gap:8px;font-size:19px;background:var(--nav-bub-bg);border-color:var(--nav-bub-border);box-shadow:var(--nav-bub-shadow)}
   .nav.is-scrolled .brand{background:var(--nav-bub-bg-scrolled);border-color:var(--nav-bub-border-scrolled)}
@@ -433,3 +436,5 @@ html.js .day-panel:not(.on){visibility:visible}
 @keyframes page-fade-out{from{opacity:1}to{opacity:0}}
 @keyframes page-fade-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none!important}}
+
+@media (max-width:339px){.nav .nav-cta{display:none}}

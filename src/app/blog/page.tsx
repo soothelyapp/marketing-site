@@ -9,8 +9,8 @@ import { BlogIndexList } from '@/components/blog/BlogIndexList';
 
 export const metadata: Metadata = pageMeta(
   '/blog',
-  'Blog | Soothely',
-  'Gentle, practical reads on anxiety, stress, breathing, rest and everyday calm, from the Soothely team.',
+  'Soothely Blog | Calm Reads on Anxiety, Stress and Rest',
+  'Gentle, practical articles on anxiety, stress, breathing and sleep. General well-being information, not medical advice.',
 );
 
 export default function BlogPage() {
@@ -20,7 +20,7 @@ export default function BlogPage() {
     name: 'Soothely Blog',
     url: `${SITE_URL}/blog`,
     description:
-      'Gentle, practical reads on anxiety, stress, breathing, rest and everyday calm, from the Soothely team.',
+      'Gentle, practical articles on anxiety, stress, breathing and sleep. General well-being information, not medical advice.',
     publisher: { '@id': `${SITE_URL}/#org` },
     blogPost: POSTS.map((post) => ({
       '@type': 'BlogPosting',
