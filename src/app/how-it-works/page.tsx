@@ -1,14 +1,12 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { PageTransition } from '@/components/PageTransition';
 import { Display } from '@/components/Display';
 import { SectionMeta } from '@/components/home/SectionMeta';
 import { EverydayPractices } from '@/components/home/EverydayPractices';
 
-export const metadata: Metadata = {
-  title: 'How It Works | Soothely',
-  description: 'Simple support, one moment at a time. Soothely is designed to make getting support straightforward.',
-};
+export const metadata: Metadata = pageMeta('/how-it-works', 'How It Works | Soothely', 'Simple support, one moment at a time. Soothely is designed to make getting support straightforward.');
 
 const STEPS = [
   {

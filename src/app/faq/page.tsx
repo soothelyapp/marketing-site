@@ -1,16 +1,29 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { PageTransition } from '@/components/PageTransition';
 import { Faq } from '@/components/Faq';
 import { HelpContact } from '@/components/HelpContact';
+import { FAQ } from '@/content/faq';
 
-export const metadata: Metadata = {
-  title: 'FAQ | Soothely',
-  description: 'Everything you need to know about Soothely, plus 24/7 crisis helplines and how to reach us.',
-};
+export const metadata: Metadata = pageMeta('/faq', 'FAQ | Soothely', 'Everything you need to know about Soothely, plus 24/7 crisis helplines and how to reach us.');
 
 export default function FaqPage() {
   return (
     <PageTransition>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: FAQ.map(([q, a]) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
+          }),
+        }}
+      />
       <Faq headingAs="h1" pageTop showLabel={false} />
       <HelpContact headingAs="h2" />
     </PageTransition>

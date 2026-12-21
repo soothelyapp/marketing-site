@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { PageTransition } from '@/components/PageTransition';
 import { Display } from '@/components/Display';
 import { HelpContact } from '@/components/HelpContact';
 import { SketchLighthouse } from '@/components/art/SketchLighthouse';
 
-export const metadata: Metadata = {
-  title: 'Safety | Soothely',
-  description: 'Supportive experiences, with clear boundaries. Soothely is designed to support everyday emotional well-being and is not a substitute for professional mental health care.',
-};
+export const metadata: Metadata = pageMeta('/safety', 'Safety | Soothely', 'Supportive experiences, with clear boundaries. Soothely is designed to support everyday emotional well-being and is not a substitute for professional mental health care.');
 
 const NOT_PROVIDED = [
   'Mental health diagnosis',

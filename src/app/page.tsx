@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: site.seo.title,
     description: site.seo.description,
+    alternates: { canonical: '/' },
   };
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { PageTransition } from '@/components/PageTransition';
 import { Display } from '@/components/Display';
@@ -6,10 +7,7 @@ import { SketchHope } from '@/components/art/SketchHope';
 import { SectionMeta } from '@/components/home/SectionMeta';
 import { MeetSootheTile } from '@/components/home/MeetSootheTile';
 
-export const metadata: Metadata = {
-  title: 'About | Soothely',
-  description: 'Soothely was created around a simple idea: everyone experiences difficult emotions, and sometimes a little guidance can help us navigate them.',
-};
+export const metadata: Metadata = pageMeta('/about', 'About | Soothely', 'Soothely was created around a simple idea: everyone experiences difficult emotions, and sometimes a little guidance can help us navigate them.');
 
 export default function AboutPage() {
   return (

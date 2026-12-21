@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Funnel_Display, Funnel_Sans } from 'next/font/google';
 import { getSiteContent } from '@/lib/site';
+import { SITE_URL } from '@/lib/seo';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Motion } from '@/components/Motion';
@@ -27,11 +28,17 @@ const MOTION_SCRIPT = `(function(){try{if(!matchMedia('(prefers-reduced-motion: 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteContent();
   return {
-    metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
+    metadataBase: new URL(SITE_URL),
     title: site.seo.title,
     description: site.seo.description,
+    applicationName: site.settings.siteName,
+    keywords: ['emotional well-being', 'calm', 'anxiety', 'stress', 'guided audio', 'breathing exercises', 'self-care app', 'mental wellness India'],
+    category: 'health',
     icons: { icon: '/brand/sooth.svg' },
-    openGraph: { title: site.seo.title, description: site.seo.description, siteName: site.settings.siteName, type: 'website' },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
+    openGraph: { title: site.seo.title, description: site.seo.description, siteName: site.settings.siteName, type: 'website', locale: 'en_IN', url: '/' },
+    twitter: { card: 'summary_large_image', title: site.seo.title, description: site.seo.description },
+    formatDetection: { telephone: false, email: false, address: false },
   };
 }
 
@@ -52,6 +59,18 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
       </head>
       <body data-layout="classic" data-art="shell">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: site.settings.siteName, url: SITE_URL, logo: `${SITE_URL}/brand/sooth.svg`, email: site.settings.contactEmail || undefined, sameAs: Object.values(site.social).filter(Boolean) },
+                { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: site.settings.siteName, url: SITE_URL, description: site.seo.description, inLanguage: 'en-IN', publisher: { '@id': `${SITE_URL}/#org` } },
+              ],
+            }),
+          }}
+        />
         <Header siteName={site.settings.siteName} />
         <Suspense fallback={null}>
           <Motion />
