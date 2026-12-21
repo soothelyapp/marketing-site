@@ -40,7 +40,7 @@ export function HeroSection() {
         </div>
 
         <div className="sm-hero-right">
-          <p className="sm-hero-strong">Your companion for life&apos;s difficult moments.</p>
+          <p className="sm-hero-strong">An emotional well-being app for life&apos;s difficult moments.</p>
           <p className="lede">
             When life feels overwhelming, I&apos;m here to help you find a little calm. Soothely offers guided experiences to help you navigate difficult emotions, find moments of calm and build healthier everyday habits.
           </p>

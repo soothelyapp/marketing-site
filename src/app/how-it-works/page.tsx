@@ -6,7 +6,7 @@ import { Display } from '@/components/Display';
 import { SectionMeta } from '@/components/home/SectionMeta';
 import { EverydayPractices } from '@/components/home/EverydayPractices';
 
-export const metadata: Metadata = pageMeta('/how-it-works', 'How It Works | Soothely', 'Simple support, one moment at a time. Soothely is designed to make getting support straightforward.');
+export const metadata: Metadata = pageMeta('/how-it-works', 'How Soothely Works | Pick a Feeling, Listen, Follow Along', 'Choose how you feel (anxiety, sadness, anger, stress, loneliness) and follow a guided audio experience of about 10 to 15 minutes. Soothely is in development.');
 
 const STEPS = [
   {

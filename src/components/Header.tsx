@@ -53,7 +53,7 @@ export function Header({ siteName }: { siteName: string }) {
             <NavLinks />
           </Suspense>
           <ThemeToggle />
-          <Link className="btn nav-cta" href="/#join" scroll={false} data-magnet>Join the Waitlist</Link>
+          <Link className="btn nav-cta" href="/#join" scroll={false} data-magnet aria-label="Join the Waitlist"><span className="nav-cta-long">Join the Waitlist</span><span className="nav-cta-short" aria-hidden="true">Join</span></Link>
           <Suspense fallback={<MobileMenuFallback />}>
             <MobileMenu />
           </Suspense>

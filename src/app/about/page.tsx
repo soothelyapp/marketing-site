@@ -7,7 +7,7 @@ import { SketchHope } from '@/components/art/SketchHope';
 import { SectionMeta } from '@/components/home/SectionMeta';
 import { MeetSootheTile } from '@/components/home/MeetSootheTile';
 
-export const metadata: Metadata = pageMeta('/about', 'About | Soothely', 'Soothely was created around a simple idea: everyone experiences difficult emotions, and sometimes a little guidance can help us navigate them.');
+export const metadata: Metadata = pageMeta('/about', 'About Soothely | A Calmer Companion for Hard Moments', 'Why Soothely exists: an emotional well-being app with guided audio and everyday practices, plus Soothe, our turtle companion. Not a replacement for therapy.');
 
 export default function AboutPage() {
   return (
@@ -46,6 +46,51 @@ export default function AboutPage() {
 
             <div className="sm-about-art" aria-hidden="true">
               <SketchHope className="sm-sketch-hope" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sm-sec sm-divider-top" id="what-is-soothely" aria-labelledby="about-what-h">
+        <div className="wrap">
+          <div className="sm-meet-grid">
+            <div className="sm-meet-copy">
+              <Display as="h2" id="about-what-h" className="display sm-h2" parts={['What Soothely is']} />
+            </div>
+            <div className="sm-prose" data-reveal>
+              <p>
+                Soothely is an emotional well-being app. It offers short guided audio experiences, simple breathing and grounding techniques, and gentle everyday practices like a Morning Mantra and an Evening Wind Down. Soothe, a calm turtle companion, guides you through each one.
+              </p>
+              <p>
+                It is built for everyday hard moments: feeling anxious before something important, stressed after a long day, low, angry, lonely or simply overwhelmed. You choose how you feel, and Soothely suggests something that might help right now.
+              </p>
+              <p>
+                Soothely is being built for people in India first, and it is currently in development. You can join the waitlist to hear when it is ready.
+              </p>
+              <p>
+                Soothely is not related to other apps with similar names, such as tinnitus relief apps.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sm-sec sm-divider-top" id="how-we-work" aria-labelledby="about-how-h">
+        <div className="wrap">
+          <div className="sm-meet-grid">
+            <div className="sm-meet-copy">
+              <Display as="h2" id="about-how-h" className="display sm-h2" parts={['How we make Soothely']} />
+            </div>
+            <div className="sm-prose" data-reveal>
+              <p>
+                Everything in Soothely is written in plain, kind language. We focus on small steps you can take in a minute or two, not long programmes or big promises.
+              </p>
+              <p>
+                Our techniques draw on widely used, evidence-informed approaches such as slow breathing, grounding and gentle reflection. Content will be reviewed by qualified mental health professionals before launch.
+              </p>
+              <p>
+                Soothely supports everyday emotional well-being. It is not therapy, diagnosis or crisis care, and it always points you to real help when you need more than a calming moment. You can read more on our <Link href="/safety">safety page</Link>.
+              </p>
             </div>
           </div>
         </div>
