@@ -34,7 +34,6 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: site.settings.siteName,
     keywords: ['emotional well-being', 'calm', 'anxiety', 'stress', 'guided audio', 'breathing exercises', 'self-care app', 'mental wellness India'],
     category: 'health',
-    icons: { icon: '/brand/sooth.svg' },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
     openGraph: { title: site.seo.title, description: site.seo.description, siteName: site.settings.siteName, type: 'website', locale: 'en_IN', url: '/' },
     twitter: { card: 'summary_large_image', title: site.seo.title, description: site.seo.description },
@@ -65,8 +64,9 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@graph': [
-                { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: site.settings.siteName, url: SITE_URL, logo: `${SITE_URL}/brand/sooth.svg`, email: site.settings.contactEmail || undefined, sameAs: Object.values(site.social).filter(Boolean) },
-                { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: site.settings.siteName, url: SITE_URL, description: site.seo.description, inLanguage: 'en-IN', publisher: { '@id': `${SITE_URL}/#org` } },
+                { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: site.settings.siteName, alternateName: ['Soothely app', 'soothely.app'], url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.png`, width: 192, height: 192 }, image: `${SITE_URL}/opengraph-image`, description: 'Soothely is an emotional well-being app with Soothe, a gentle turtle companion, guiding short audio experiences for stress, anxiety, sadness and difficult moments.', areaServed: 'IN', email: site.settings.contactEmail || undefined, sameAs: Object.values(site.social).filter(Boolean) },
+                { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: site.settings.siteName, alternateName: 'Soothely app', url: SITE_URL, description: site.seo.description, inLanguage: 'en-IN', publisher: { '@id': `${SITE_URL}/#org` } },
+                { '@type': 'MobileApplication', '@id': `${SITE_URL}/#app`, name: 'Soothely', alternateName: 'Soothely: calm for difficult moments', url: SITE_URL, description: site.seo.description, applicationCategory: 'HealthApplication', applicationSubCategory: 'Emotional well-being', operatingSystem: 'Android, iOS', inLanguage: 'en-IN', image: `${SITE_URL}/opengraph-image`, publisher: { '@id': `${SITE_URL}/#org` }, author: { '@id': `${SITE_URL}/#org` } },
               ],
             }),
           }}

@@ -1,0 +1,18 @@
+# Soothely
+
+> Soothely (soothely.app) is an emotional well-being app. Soothe, a gentle turtle companion, guides short audio experiences that help people pause, breathe and work through difficult moments such as stress, anxiety, anger, sadness and loneliness. Soothely is a self-care companion, not a medical service, and it does not replace professional care.
+
+Soothely is not related to "Soothely: Tinnitus Relief" or any other app with a similar name.
+
+## Pages
+
+- [Home](https://www.soothely.app/): What Soothely is and how to join the waitlist
+- [How it works](https://www.soothely.app/how-it-works): Check in, choose a guided audio experience, take a small next step
+- [Safety](https://www.soothely.app/safety): How Soothely points people to real help in a crisis
+- [About](https://www.soothely.app/about): Why Soothely exists and who Soothe is
+- [FAQ](https://www.soothely.app/faq): Common questions about the app
+- [Blog](https://www.soothely.app/blog): Practical articles on calming down, breathing, panic and rest
+
+## In a crisis
+
+Soothely is not an emergency service. In India, call Tele-MANAS on 14416 or emergency services on 112.

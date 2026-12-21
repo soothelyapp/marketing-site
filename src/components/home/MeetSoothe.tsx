@@ -10,7 +10,7 @@ export function MeetSoothe() {
 
         <div className="sm-meet-grid">
           <div className="sm-meet-media">
-            <MeetSootheTile />
+            <MeetSootheTile withSoothe />
             <div className="sm-tile-caption">
               <strong>Meet Soothe, your companion.</strong>
               <span>Thoughtful, patient and reassuring.</span>
