@@ -53,7 +53,6 @@ export function Footer({ site }: { site: SiteContent }) {
                 Emergency
                 <strong className="sm-foot-num">{HELPLINE.emergency}</strong>
               </a>
-              {email && <a href={`mailto:${email}`}>{email}</a>}
             </div>
           </div>
 
@@ -61,6 +60,11 @@ export function Footer({ site }: { site: SiteContent }) {
             <p className="sm-foot-brand-name">Soothely</p>
             <p className="sm-foot-brand-line">Pause. Breathe. Restore.</p>
             <p className="sm-foot-brand-desc">Your companion for life&apos;s difficult moments.</p>
+            {email && (
+              <div className="sm-foot-links">
+                <a href={`mailto:${email}`}>{email}</a>
+              </div>
+            )}
           </div>
         </div>
 

@@ -13,7 +13,7 @@ export type SiteContent = {
 };
 
 export const SITE_DEFAULTS: SiteContent = {
-  settings: { siteName: 'Soothely', tagline: "Your companion for life's difficult moments.", contactEmail: 'hello@soothely.app', contactPhone: '' },
+  settings: { siteName: 'Soothely', tagline: "Your companion for life's difficult moments.", contactEmail: 'support@soothely.app', contactPhone: '' },
   social: { instagram: '', linkedin: '', x: '', youtube: '' },
   seo: {
     title: 'Soothely | Emotional Well-being Companion App (Waitlist)',
