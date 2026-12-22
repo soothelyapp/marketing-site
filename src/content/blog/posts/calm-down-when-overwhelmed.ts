@@ -12,6 +12,12 @@ export const post: Post = {
   keywords: ['how to calm down', 'feeling overwhelmed', 'calm down fast', 'soothing techniques', 'stress relief', 'emotional well-being'],
   published: '2026-12-21',
   readingMinutes: 6,
+  cover: {
+    src: '/blog/how-to-calm-down-when-overwhelmed.webp',
+    alt: 'A tangled scribble loosens into one calm line above Soothe the turtle, resting on a quiet sea.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     { type: 'p', text: "Overwhelm often arrives all at once. Your thoughts speed up, your chest tightens, and every task on your list seems to shout at the same time. In that moment it can feel like you need to solve everything right now." },
     { type: 'p', text: "You don't. When you're overwhelmed, the most helpful first step is usually not thinking your way out, but helping your body slow down. Once your body settles a little, your mind tends to follow. Here are seven gentle steps you can try, in any order." },

@@ -12,6 +12,12 @@ export const post: Post = {
   keywords: ['evening routine', 'wind down before bed', 'how to relax before sleep', 'night routine for anxiety', 'calm mind at night'],
   published: '2026-12-21',
   readingMinutes: 5,
+  cover: {
+    src: '/blog/evening-wind-down-routine.webp',
+    alt: 'Soothe the turtle resting on two books by a window at night, with a warm lamp and a hot drink.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     { type: 'p', text: "After a long day, it's common to lie in bed with your mind still racing. A short wind-down routine gives your body and mind a clear signal that the day is ending and it's safe to slow down." },
     { type: 'p', text: "You don't need a perfect routine. The aim is to make the last part of your evening a little softer. Here is a simple 20-minute version you can adjust to suit you." },

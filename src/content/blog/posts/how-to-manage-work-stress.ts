@@ -18,6 +18,12 @@ export const post: Post = {
   ],
   published: '2026-12-21',
   readingMinutes: 5,
+  cover: {
+    src: '/blog/how-to-manage-work-stress.webp',
+    alt: 'A desk at sunset with a laptop, a warm mug and a plant. Soothe the turtle rests on the screen.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     {
       type: 'p',

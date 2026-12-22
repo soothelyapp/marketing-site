@@ -7,6 +7,7 @@ import { SootheMe } from '@/components/home/SootheMe';
 import { EverydayPractices } from '@/components/home/EverydayPractices';
 import { WhySoothely } from '@/components/home/WhySoothely';
 import { LampLight } from '@/components/home/LampLight';
+import { PrivacyNote } from '@/components/home/PrivacyNote';
 import { Join } from '@/components/Join';
 import { Faq } from '@/components/Faq';
 
@@ -28,8 +29,9 @@ export default function Home() {
       <EverydayPractices />
       <WhySoothely />
       <LampLight />
-      <Join headingAs="h2" />
       <Faq headingAs="h2" />
+      <PrivacyNote />
+      <Join headingAs="h2" />
     </PageTransition>
   );
 }

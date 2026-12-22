@@ -23,3 +23,8 @@ export function pageMeta(path: string, title: string, description: string): Meta
     twitter: { card: 'summary_large_image', title, description, images: [SHARE_IMAGE.url] },
   };
 }
+
+// Privacy Policy and Terms are still with the lawyer (branch legal-pages), so /privacy and /terms
+// do not exist on the live site yet. Links to them show in local development only.
+// When those pages are merged, set this to true.
+export const LEGAL_PAGES_LIVE = process.env.NODE_ENV === 'development';

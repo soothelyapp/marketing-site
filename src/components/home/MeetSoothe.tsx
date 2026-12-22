@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Display } from '@/components/Display';
 import { SectionMeta } from './SectionMeta';
 import { MeetSootheTile } from './MeetSootheTile';
 
@@ -8,36 +8,19 @@ export function MeetSoothe() {
       <div className="wrap">
         <SectionMeta label="Meet Soothe" />
 
-        <div className="sm-meet-grid">
+        <div className="sm-meet-grid sm-meet-grid--home">
           <div className="sm-meet-media">
             <MeetSootheTile withSoothe />
-            <div className="sm-tile-caption">
-              <strong>Meet Soothe, your companion.</strong>
-              <span>Thoughtful, patient and reassuring.</span>
-            </div>
           </div>
 
           <div className="sm-meet-copy">
-            <h2 id="meet-h" className="sm-quote" data-reveal>
-              Hello, I&apos;m Soothe. Life doesn&apos;t always go as planned. Some days feel overwhelming. Some moments leave us anxious, angry, sad or disconnected.
-            </h2>
-
-            <div className="sm-meet-sub">
-              <div className="sm-meet-note">
-                <p className="sm-body-sm">
-                  You don&apos;t have to figure everything out at once. I&apos;m here to help you pause, work through difficult moments and find your way back to a little calm.
-                </p>
-                <Link className="sm-link" href="/#join" scroll={false}>
-                  Join the Waitlist
-                </Link>
-              </div>
-
-              <div className="sm-reminder">
-                <p className="sm-small-label">A little reminder</p>
-                <p className="sm-reminder-big">It&apos;s okay to pause for a moment.</p>
-                <p className="sm-reminder-sm">Let&apos;s take this one step at a time.</p>
-              </div>
-            </div>
+            <Display as="h2" id="meet-h" className="display sm-h2" parts={['Hello, I’m Soothe.']} />
+            <p className="sm-body" data-reveal>
+              Maybe you’re still thinking about an argument. Maybe the day feels too full, or you feel alone even with people around you. Sometimes it’s hard to put a name to what you’re feeling.
+            </p>
+            <p className="sm-meet-close" data-reveal>
+              You don’t have to find the right words. We can start with a breath.
+            </p>
           </div>
         </div>
       </div>

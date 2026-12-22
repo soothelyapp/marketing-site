@@ -6,13 +6,13 @@ import { Display } from '@/components/Display';
 import { SectionMeta } from '@/components/home/SectionMeta';
 import { EverydayPractices } from '@/components/home/EverydayPractices';
 
-export const metadata: Metadata = pageMeta('/how-it-works', 'How Soothely Works | Pick a Feeling, Listen, Follow Along', 'Choose how you feel (anxiety, sadness, anger, stress, loneliness) and follow a guided audio experience of about 10 to 15 minutes. Soothely is in development.');
+export const metadata: Metadata = pageMeta('/how-it-works', 'How Soothely Works | Pick a Feeling, Listen, Follow Along', 'Choose how you feel (anxious, sad, angry, overwhelmed, lonely or not sure) and follow a guided audio experience of about 10 to 15 minutes. Soothely is in development.');
 
 const STEPS = [
   {
     num: '01',
     title: "Choose how you're feeling",
-    text: 'Open Soothe Me and select the emotion that best describes how you feel. You can choose anxiety, sadness, anger, stress, loneliness or "I\'m not sure what I\'m feeling."',
+    text: 'Open Soothe Me and pick the option that feels closest: anxious, sad, angry, overwhelmed, lonely or “I’m not sure.”',
   },
   {
     num: '02',
@@ -33,27 +33,27 @@ const STEPS = [
 
 const CATEGORIES = [
   {
-    name: 'Anxiety',
-    desc: 'For moments of worry, fear, racing thoughts or feeling overwhelmed. Includes dedicated guidance for moments of panic.',
+    name: 'Anxious',
+    desc: 'For moments of worry, fear, racing thoughts or feeling on edge. Includes dedicated guidance for moments of panic.',
   },
   {
-    name: 'Sadness',
+    name: 'Sad',
     desc: 'For moments of feeling low, disappointed, emotionally heavy or discouraged.',
   },
   {
-    name: 'Anger',
+    name: 'Angry',
     desc: 'For moments of frustration, irritation or feeling emotionally triggered.',
   },
   {
-    name: 'Stress',
+    name: 'Overwhelmed',
     desc: 'For moments of pressure, overload or feeling like there is too much to manage.',
   },
   {
-    name: 'Loneliness',
+    name: 'Lonely',
     desc: 'For moments of disconnection, isolation or feeling alone.',
   },
   {
-    name: "I'm not sure what I'm feeling",
+    name: 'I’m not sure',
     desc: "Sometimes it's difficult to put an emotion into words. This option provides a starting point even when you aren't sure how to describe what you're experiencing.",
   },
 ] as const;

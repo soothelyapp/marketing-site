@@ -19,6 +19,12 @@ export const post: Post = {
   ],
   published: '2026-12-21',
   readingMinutes: 6,
+  cover: {
+    src: '/blog/how-to-calm-anxiety.webp',
+    alt: 'Soothe the turtle on a windowsill beside a warm cup of tea and a plant, with the sun over the sea.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     {
       type: 'p',

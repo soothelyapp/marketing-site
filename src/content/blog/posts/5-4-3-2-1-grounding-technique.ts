@@ -18,6 +18,12 @@ export const post: Post = {
   ],
   published: '2026-12-21',
   readingMinutes: 4,
+  cover: {
+    src: '/blog/5-4-3-2-1-grounding-technique.webp',
+    alt: 'Five circles for the five senses: an eye, a feather, a bell, a flower and an orange.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     {
       type: 'p',
@@ -28,6 +34,16 @@ export const post: Post = {
       text: 'You do not need to rush through the list or say anything out loud. Simply moving your attention slowly from one sense to the next gives busy, anxious thoughts less space to spin.',
     },
     { type: 'h2', text: 'How to do the 5-4-3-2-1 technique' },
+    {
+      type: 'image',
+      image: {
+        src: '/blog/guide-5-4-3-2-1.webp',
+        alt: 'Five things you can see, four you can feel, three you can hear, two you can smell and one you can taste.',
+        width: 1600,
+        height: 900,
+      },
+      caption: 'Work down from five to one, at your own pace.',
+    },
     {
       type: 'p',
       text: 'If it feels comfortable, start with one slow breath. Then move through the five steps in order, taking your time with each one.',

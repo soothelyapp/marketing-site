@@ -7,7 +7,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Display } from './Display';
 import { SplitWords } from './SplitWords';
 import { SectionMeta } from './home/SectionMeta';
-import { FAQ } from '@/content/faq';
+import { HOME_FAQ, type FaqEntry } from '@/content/faq';
+import { LEGAL_PAGES_LIVE } from '@/lib/seo';
 
 const HOVER_DELAY_MS = 120;
 
@@ -18,6 +19,7 @@ function wordStagger(count: number) {
 function Item({
   q,
   a,
+  privacyLink,
   i,
   open,
   onToggle,
@@ -26,6 +28,7 @@ function Item({
 }: {
   q: string;
   a: string;
+  privacyLink?: boolean;
   i: number;
   open: boolean;
   onToggle: () => void;
@@ -113,6 +116,11 @@ function Item({
       >
         <p>
           <SplitWords text={a} />
+          {privacyLink && LEGAL_PAGES_LIVE && (
+            <>
+              {' '}Read our <Link href="/privacy" tabIndex={open ? undefined : -1}>Privacy Policy</Link> for details.
+            </>
+          )}
         </p>
       </div>
     </div>
@@ -120,10 +128,12 @@ function Item({
 }
 
 export function Faq({
+  items = HOME_FAQ,
   headingAs = 'h2',
   pageTop = false,
   showLabel = true,
 }: {
+  items?: FaqEntry[];
   headingAs?: 'h1' | 'h2';
   pageTop?: boolean;
   showLabel?: boolean;
@@ -191,11 +201,12 @@ export function Faq({
           </div>
 
           <div className="sm-faq-list" onPointerLeave={clearHoverTimer}>
-            {FAQ.map(([q, a], i) => (
+            {items.map(({ q, a, privacyLink }, i) => (
               <Item
                 key={q}
                 q={q}
                 a={a}
+                privacyLink={privacyLink}
                 i={i}
                 open={openIndex === i}
                 onToggle={() => handleToggle(i)}

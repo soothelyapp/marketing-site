@@ -1,7 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
+import { LEGAL_PAGES_LIVE } from '@/lib/seo';
 import { Display } from './Display';
 import { SketchShore } from './art/SketchShore';
 import { SectionMeta } from './home/SectionMeta';
@@ -13,7 +15,7 @@ type State =
   | { step: 'done'; email: string };
 
 const RIPPLE_COUNT = 4;
-const DONE_WORDS = ["You're", 'on', 'the', 'waitlist.'];
+const DONE_WORDS = ['You’re', 'on', 'the', 'list!'];
 
 /*
   Waitlist sign-up built around the hand-drawn shore sketch.
@@ -629,10 +631,10 @@ export function Join({
               as={headingAs}
               id="join-h"
               className="display sm-h2"
-              parts={['Be among the first to experience Soothely.']}
+              parts={['Be among the first to try Soothely.']}
             />
             <p className="sm-body" data-reveal>
-              A little support can go a long way. We&apos;re building Soothely to help you navigate difficult emotions, find moments of calm and make space for emotional well-being. Join our waitlist and be among the first to know when Soothely is ready.
+              Leave your email address and we’ll let you know when Soothely is ready.
             </p>
           </div>
 
@@ -648,7 +650,7 @@ export function Join({
                 <p
                   className="sm-join-done-h display"
                   ref={doneHeadingRef}
-                  aria-label="You're on the waitlist."
+                  aria-label="You’re on the list!"
                 >
                   {DONE_WORDS.map((word, i) => (
                     <span key={i} className="sm-join-done-w" aria-hidden="true">
@@ -671,7 +673,7 @@ export function Join({
                   />
                 </svg>
                 <p className="sm-join-done-p" ref={doneLineRef}>
-                  We&apos;ll write to you the moment Soothely is ready.
+                  We’ll be in touch when Soothely is ready. Until then, remember to take a moment for yourself.
                 </p>
                 <button
                   type="button"
@@ -806,6 +808,7 @@ export function Join({
               className={`sm-join-form-shell${isSending ? ' is-sending' : ''}${isDone ? ' is-done' : ''}`}
               aria-hidden={isSending || isDone || undefined}
             >
+              <label htmlFor="email" className="sm-join-label">Email address</label>
               <div
                 ref={capsuleRef}
                 className={`sm-join-capsule${state.step === 'joining' ? ' is-loading' : ''}`}
@@ -814,7 +817,6 @@ export function Join({
                   onSubmit={submit}
                   className={state.step === 'joining' ? 'su-loading' : undefined}
                 >
-                  <label htmlFor="email" className="sr">Email address</label>
                   <input
                     ref={input}
                     id="email"
@@ -852,6 +854,14 @@ export function Join({
               {state.step === 'form' && state.error && (
                 <p className="su-err" role="alert">{state.error}</p>
               )}
+              <p className="su-note">
+                We’ll only use your email to send you updates about Soothely.
+                {LEGAL_PAGES_LIVE && (
+                  <>
+                    {' '}Read our <Link href="/privacy" tabIndex={isSending || isDone ? -1 : undefined}>Privacy Policy</Link>.
+                  </>
+                )}
+              </p>
             </div>
           </div>
         </div>

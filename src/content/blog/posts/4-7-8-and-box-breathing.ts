@@ -18,6 +18,12 @@ export const post: Post = {
   ],
   published: '2026-12-21',
   readingMinutes: 4,
+  cover: {
+    src: '/blog/4-7-8-and-box-breathing.webp',
+    alt: 'A square path with Soothe the turtle inside it, next to a circle that grows outward like a slow breath.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     {
       type: 'p',
@@ -54,6 +60,16 @@ export const post: Post = {
       text: 'If holding for 7 feels too long or makes you tense, simply count slightly faster while keeping the same gentle ratio, or shorten the pause altogether. Comfort always comes first.',
     },
     { type: 'h2', text: 'How to do box breathing' },
+    {
+      type: 'image',
+      image: {
+        src: '/blog/guide-box-breathing.webp',
+        alt: 'Box breathing shown as a square: breathe in for 4, hold for 4, breathe out for 4, hold for 4.',
+        width: 1600,
+        height: 900,
+      },
+      caption: 'Follow the square: in for 4, hold for 4, out for 4, hold for 4.',
+    },
     {
       type: 'p',
       text: 'Box breathing, sometimes called square breathing, uses four equal sides. Because every count is the same, many people find it easy to remember even when their thoughts feel scattered.',
