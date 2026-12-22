@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import type { Post } from '@/content/blog/types';
 import { formatPostDate, getCategories } from '@/lib/blog';
-import { BlogCover } from './BlogCover';
+import { PostCover } from './PostCover';
 
 type CategoryFilter = 'All' | Post['category'];
 
@@ -135,7 +135,7 @@ export function BlogIndexList({ posts }: { posts: readonly Post[] }) {
           <article className="blog-feature-wrap blog-pop-item" key={featured.slug}>
             <Link href={`/blog/${featured.slug}`} className="blog-feature">
               <div className="blog-feature-media">
-                <BlogCover category={featured.category} size="lg" />
+                <PostCover post={featured} size="lg" eager />
               </div>
               <div className="blog-feature-content">
                 <div className="blog-row-meta">
@@ -179,7 +179,7 @@ export function BlogIndexList({ posts }: { posts: readonly Post[] }) {
                 <article className="blog-row-article">
                   <Link href={`/blog/${post.slug}`} className="blog-row-link">
                     <div className="blog-row-media">
-                      <BlogCover category={post.category} size="md" />
+                      <PostCover post={post} size="md" />
                     </div>
                     <div className="blog-row-content">
                       <div className="blog-row-meta">

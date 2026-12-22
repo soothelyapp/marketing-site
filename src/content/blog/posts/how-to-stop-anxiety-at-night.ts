@@ -18,6 +18,12 @@ export const post: Post = {
   ],
   published: '2026-12-21',
   readingMinutes: 5,
+  cover: {
+    src: '/blog/how-to-stop-anxiety-at-night.webp',
+    alt: 'Soothe the turtle tucked into bed under the moon, with a small tangle of thoughts above.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     {
       type: 'p',

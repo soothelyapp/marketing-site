@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { POSTS, getPost } from '@/content/blog';
@@ -8,7 +9,7 @@ import { extractHeadings, formatPostDate, getRelatedPosts } from '@/lib/blog';
 import { PageTransition } from '@/components/PageTransition';
 import { Display } from '@/components/Display';
 import { SketchShore } from '@/components/art/SketchShore';
-import { BlogCover } from '@/components/blog/BlogCover';
+import { PostCover } from '@/components/blog/PostCover';
 import { LeafMark, LighthouseMark } from '@/components/blog/BlogMarks';
 import { PostFaq } from '@/components/blog/PostFaq';
 import { PostToc } from '@/components/blog/PostToc';
@@ -41,7 +42,9 @@ export async function generateMetadata({
       publishedTime: post.published,
       modifiedTime: post.updated ?? post.published,
       section: post.category,
+      ...(post.cover && { images: [{ url: post.cover.src, width: post.cover.width, height: post.cover.height, alt: post.cover.alt }] }),
     },
+    ...(post.cover && { twitter: { ...base.twitter, images: [post.cover.src] } }),
   };
 }
 
@@ -78,6 +81,19 @@ function renderBlock(block: Block, index: number, idByIndex: Map<number, string>
         <blockquote key={index} className="blog-quote">
           <p>{block.text}</p>
         </blockquote>
+      );
+    case 'image':
+      return (
+        <figure key={index} className="blog-figure">
+          <Image
+            src={block.image.src}
+            alt={block.image.alt}
+            width={block.image.width}
+            height={block.image.height}
+            sizes="(max-width: 760px) 100vw, 680px"
+          />
+          {block.caption && <figcaption>{block.caption}</figcaption>}
+        </figure>
       );
     case 'note': {
       const hasTryThis = /^try this\b/i.test(block.text.trim());
@@ -121,7 +137,7 @@ export default async function BlogPostPage({
     publisher: { '@id': `${SITE_URL}/#org` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
-    image: `${SITE_URL}/opengraph-image`,
+    image: post.cover ? `${SITE_URL}${post.cover.src}` : `${SITE_URL}/opengraph-image`,
     keywords: post.keywords.join(', '),
     articleSection: post.category,
   };
@@ -212,8 +228,8 @@ export default async function BlogPostPage({
               </p>
             </header>
 
-            <div className="blog-post-cover" aria-hidden="true">
-              <BlogCover category={post.category} size="lg" />
+            <div className="blog-post-cover">
+              <PostCover post={post} size="lg" described eager />
             </div>
 
             <div className={`blog-layout${headings.length > 0 ? ' has-toc' : ''}`}>
@@ -280,7 +296,7 @@ export default async function BlogPostPage({
                 <li className="blog-related-card" key={item.slug} data-pop>
                   <Link href={`/blog/${item.slug}`} className="blog-related-link">
                     <div className="blog-related-media">
-                      <BlogCover category={item.category} size="sm" />
+                      <PostCover post={item} size="sm" />
                     </div>
                     <div className="blog-related-content">
                       <div className="blog-row-meta">

@@ -18,6 +18,12 @@ export const post: Post = {
   ],
   published: '2026-12-21',
   readingMinutes: 5,
+  cover: {
+    src: '/blog/exam-stress-tips-for-students.webp',
+    alt: 'Soothe the turtle resting on a stack of textbooks beside an open notebook and a glass of water.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     {
       type: 'p',

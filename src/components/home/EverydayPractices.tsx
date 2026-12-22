@@ -11,10 +11,10 @@ const PRACTICES = [
     id: 'morning',
     time: 'Morning',
     title: 'Morning Mantra',
-    text: 'A short morning practice with thoughtful affirmations and encouraging words to help you begin the day with a positive, grounded mindset.',
+    text: 'Begin your morning with a few encouraging words and choose an intention for the day.',
     tone: 'light',
     orb: 'sun',
-    xPct: 12.5,
+    xPct: 16.67,
     skyYPct: 68,
     orbColor: '#FFD7B8',
     orbGlow: 'rgba(255, 215, 184, 0.72)',
@@ -23,10 +23,10 @@ const PRACTICES = [
     id: 'midday',
     time: 'Midday',
     title: 'Breathe',
-    text: 'Guided breathing exercises to help you slow down, reconnect with the present moment and create space for calm.',
+    text: 'Take a break between tasks and follow a gentle breathing rhythm.',
     tone: 'light',
     orb: 'sun',
-    xPct: 37.5,
+    xPct: 50,
     skyYPct: 30,
     orbColor: '#FFF7E4',
     orbGlow: 'rgba(255, 240, 200, 0.8)',
@@ -35,26 +35,13 @@ const PRACTICES = [
     id: 'evening',
     time: 'Evening',
     title: 'Evening Wind Down',
-    text: "A calming evening experience to help you reflect, let go of the day's tension and prepare for rest.",
-    tone: 'dark',
-    orb: 'sun',
-    xPct: 62.5,
-    skyYPct: 68,
-    orbColor: '#FEA77A',
-    orbGlow: 'rgba(254, 167, 122, 0.65)',
-  },
-  {
-    id: 'anytime',
-    time: 'Anytime',
-    title: 'Soothe Me',
-    text: "When you're not feeling okay, start here.",
+    text: 'Reflect on your day and ease into a quieter evening.',
     tone: 'dark',
     orb: 'moon',
-    xPct: 87.5,
-    skyYPct: 40,
+    xPct: 83.33,
+    skyYPct: 44,
     orbColor: '#F7F1E5',
     orbGlow: 'rgba(247, 241, 229, 0.45)',
-    floating: true,
   },
 ] as const;
 
@@ -171,11 +158,8 @@ export function EverydayPractices() {
             as="h2"
             id="practices-h"
             className="display sm-h2 sm-h2--wide"
-            parts={["Emotional well-being isn't only about difficult moments."]}
+            parts={['A little time for yourself, even on the good days.']}
           />
-          <p className="sm-body" data-reveal>
-            Soothely also includes simple practices that you can make part of your day.
-          </p>
         </div>
 
         <div
@@ -226,7 +210,6 @@ export function EverydayPractices() {
           <ul className="sm-day-stops">
             {PRACTICES.map((item, idx) => {
               const isActive = idx === activeIdx;
-              const isFloating = 'floating' in item && item.floating;
               return (
                 <li className="sm-day-stop-cell" key={item.id}>
                   <button
@@ -234,7 +217,7 @@ export function EverydayPractices() {
                       stopRefs.current[idx] = el;
                     }}
                     type="button"
-                    className={`sm-day-stop sm-day-stop--${item.tone}${isActive ? ' is-active' : ''}${isFloating ? ' is-anytime' : ''}`}
+                    className={`sm-day-stop sm-day-stop--${item.tone}${isActive ? ' is-active' : ''}`}
                     aria-pressed={isActive}
                     onClick={() => handleSelect(idx)}
                   >

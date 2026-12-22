@@ -75,6 +75,7 @@ html[data-theme="light"]{
 .nav-drop::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:1px solid var(--nav-bub-ring);pointer-events:none}
 .nav .btn.nav-cta{height:48px;min-height:48px;padding:0 22px;font-size:14.5px;font-weight:600;white-space:nowrap;background:var(--ink);color:var(--bg);border:1px solid var(--ink);box-shadow:var(--nav-bub-shadow)}
 .nav-cta-short{display:none}
+@media (min-width:860px) and (max-width:1000px){.nav-links a{padding:0 11px}.nav .btn.nav-cta{padding:0 17px}}
 .nav .btn.nav-cta:hover{box-shadow:0 12px 28px -12px var(--shadow)}
 .nav-mobile{display:none}
 .nav-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;min-width:46px;min-height:46px;padding:0;border-radius:50%;border:1px solid var(--nav-bub-border);background:var(--nav-bub-bg);color:var(--ink);box-shadow:var(--nav-bub-shadow);cursor:pointer;transition:background-color .28s ease,border-color .28s ease,color .22s ease,box-shadow .28s ease}

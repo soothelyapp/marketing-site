@@ -18,6 +18,12 @@ export const post: Post = {
   ],
   published: '2026-12-21',
   readingMinutes: 4,
+  cover: {
+    src: '/blog/how-long-do-panic-attacks-last.webp',
+    alt: 'A tall wave rises on the left while Soothe the turtle rests on calm water after it.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     {
       type: 'p',
@@ -28,6 +34,16 @@ export const post: Post = {
       text: 'That lingering tiredness can make it feel as though the panic attack never truly ended, or that it lasted for hours. Knowing the typical timeline can take away some of the fear when a wave hits. A panic attack rises, crests, and comes down. Your body cannot keep firing at that peak intensity indefinitely.',
     },
     { type: 'h2', text: 'Why a panic attack feels much longer than it is' },
+    {
+      type: 'image',
+      image: {
+        src: '/blog/guide-panic-wave.webp',
+        alt: 'A curve that rises quickly, peaks, often within 10 minutes, then eases and passes.',
+        width: 1600,
+        height: 900,
+      },
+      caption: 'Panic tends to rise fast, peak, then ease.',
+    },
     {
       type: 'p',
       text: 'When fear spikes, your mind locks onto every heartbeat and every breath. Time naturally feels stretched when you are watching the clock and waiting for discomfort to stop. A few other things can also make the experience feel drawn out:',

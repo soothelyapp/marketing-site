@@ -18,6 +18,12 @@ export const post: Post = {
   ],
   published: '2026-12-21',
   readingMinutes: 4,
+  cover: {
+    src: '/blog/panic-attack-vs-anxiety-attack.webp',
+    alt: 'Two waves side by side: one sharp, sudden peak and one long, rolling swell.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     {
       type: 'p',
