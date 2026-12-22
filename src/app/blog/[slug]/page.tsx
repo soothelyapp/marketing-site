@@ -20,6 +20,9 @@ export function generateStaticParams() {
   return POSTS.map((post) => ({ slug: post.slug }));
 }
 
+// Link previews use a JPG copy of the cover (public/blog/share), because some apps don't show WebP.
+const shareImage = (slug: string) => `/blog/share/${slug}.jpg`;
+
 export async function generateMetadata({
   params,
 }: {
@@ -42,9 +45,9 @@ export async function generateMetadata({
       publishedTime: post.published,
       modifiedTime: post.updated ?? post.published,
       section: post.category,
-      ...(post.cover && { images: [{ url: post.cover.src, width: post.cover.width, height: post.cover.height, alt: post.cover.alt }] }),
+      ...(post.cover && { images: [{ url: shareImage(post.slug), width: 1200, height: 630, alt: post.cover.alt }] }),
     },
-    ...(post.cover && { twitter: { ...base.twitter, images: [post.cover.src] } }),
+    ...(post.cover && { twitter: { ...base.twitter, images: [shareImage(post.slug)] } }),
   };
 }
 
@@ -137,7 +140,7 @@ export default async function BlogPostPage({
     publisher: { '@id': `${SITE_URL}/#org` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
-    image: post.cover ? `${SITE_URL}${post.cover.src}` : `${SITE_URL}/opengraph-image`,
+    image: post.cover ? `${SITE_URL}${shareImage(post.slug)}` : `${SITE_URL}/opengraph-image`,
     keywords: post.keywords.join(', '),
     articleSection: post.category,
   };

@@ -1,7 +1,7 @@
 // Blog article format. Articles live as plain data in src/content/blog/posts/*.ts and are
 // listed in src/content/blog/index.ts. No CMS yet: add a file, add it to the list, deploy.
 
-// Pictures live in public/blog. Covers are 1600x900.
+// Pictures live in public/blog. Covers are 1600x900, each with a 1200x630 JPG at public/blog/share/<slug>.jpg for link previews.
 export type BlogImage = { src: string; alt: string; width: number; height: number };
 
 export type Block =
