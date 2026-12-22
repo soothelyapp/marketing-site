@@ -852,7 +852,6 @@ export function Join({
               {state.step === 'form' && state.error && (
                 <p className="su-err" role="alert">{state.error}</p>
               )}
-              <p className="su-note">One email when Soothely launches. No spam, and we never share it.</p>
             </div>
           </div>
         </div>
