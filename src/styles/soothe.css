@@ -95,6 +95,9 @@ html.menu-open .nav{transform:none!important;background:transparent;box-shadow:n
   .nav .wrap{min-height:46px}
   .nav-links{display:none}
   .nav .btn.nav-cta{height:42px;min-height:42px;padding:0 16px;font-size:13.5px}
+  .nav .theme-toggle,.nav .nav-menu-btn{border-width:0;box-shadow:none}
+  .nav .theme-toggle,.nav-menu-btn:not([aria-expanded="true"]){background:transparent}
+  .nav .btn.nav-cta{box-shadow:none}
   .nav-cta-long{display:none}
   .nav-cta-short{display:inline}
   .nav-mobile{display:contents}
