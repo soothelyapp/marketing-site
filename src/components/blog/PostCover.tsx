@@ -5,7 +5,7 @@ import { BlogCover, type BlogCoverSize } from './BlogCover';
 const SIZES: Record<BlogCoverSize, string> = {
   lg: '(max-width: 1100px) 100vw, 1100px',
   md: '(max-width: 760px) 100vw, 480px',
-  sm: '180px',
+  sm: '320px', // cropped square: the picture is drawn wider than the card
 };
 
 // An article's own picture, or its category sketch when it has none.
