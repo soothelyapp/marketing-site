@@ -33,6 +33,18 @@ export const FAQ: [string, string][] = [
     'Soothely is being designed initially for adults aged 18 and above.',
   ],
   [
+    'What happens to my data?',
+    'Your data stays yours. We do not sell it, and what you share about your feelings is never used for ads. Anonymous usage stats are off unless you turn them on, and they never include what you write or how you feel. If you join the waitlist, we use your email only to contact you about Soothely.',
+  ],
+  [
+    'Can I download or delete my data?',
+    'Yes. In the app you can delete everything Soothely holds about you at any time, with or without an account. If you have an account, you can also download a copy of your data first.',
+  ],
+  [
+    'What can I control in the app?',
+    'You choose whether to create an account, which reminders you get and when, and whether to share anonymous usage stats, take part in research or receive emails. You can change these choices at any time in the app.',
+  ],
+  [
     'When will Soothely be available?',
     'Soothely is currently in development. Join the waitlist to hear about launch updates.',
   ],

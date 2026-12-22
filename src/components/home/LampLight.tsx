@@ -3,8 +3,8 @@
 import { Fragment, useEffect, useId, useRef } from 'react';
 import gsap from 'gsap';
 
-const LINE_1 = ["You're", 'not', 'alone.'];
-const LINE_2 = ["I'm", 'here', 'whenever', 'you', 'need', 'me.'];
+const LINE_1 = ["“You're", 'not', 'alone.'];
+const LINE_2 = ["I'm", 'here', 'whenever', 'you', 'need', 'me.”'];
 
 export function LampLight() {
   const sectionRef = useRef<HTMLElement>(null);

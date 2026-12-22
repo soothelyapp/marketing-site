@@ -500,7 +500,6 @@ export function InteractivePhone({
       </p>
 
       <div className="ip-hint">
-        <span className="ip-hint-text">Tap the screen to try it.</span>
         {showReset && (
           <button type="button" className="ip-reset" onClick={(e) => handleReset(e.detail === 0)}>
             Reset
