@@ -36,20 +36,19 @@ export function HeroSection() {
         </div>
 
         <div className="sm-hero-phone hero-art">
-          <InteractivePhone initialScreen="home" eager />
+          <InteractivePhone initialScreen="home" eager hint="Tap “Soothe Me” to try the preview." />
         </div>
 
         <div className="sm-hero-right">
-          <p className="sm-hero-strong">An emotional well-being app for life&apos;s difficult moments.</p>
           <p className="lede">
-            When life feels overwhelming, I&apos;m here to help you find a little calm. Soothely offers guided experiences to help you navigate difficult emotions, find moments of calm and build healthier everyday habits.
+            Feeling anxious, sad, angry, overwhelmed or lonely? Choose how you’re feeling and Soothely will guide you through a short audio exercise, one step at a time.
           </p>
           <div className="hero-cta sm-hero-cta">
             <Link className="sm-btn" href="/#join" scroll={false} data-magnet>
               Join the Waitlist
             </Link>
-            <a className="sm-link" href="#helps">
-              Discover Soothely
+            <a className="sm-link" href="#how-it-works">
+              See How It Works
             </a>
           </div>
         </div>

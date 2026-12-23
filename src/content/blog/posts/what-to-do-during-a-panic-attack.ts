@@ -12,6 +12,12 @@ export const post: Post = {
   keywords: ['panic attack what to do', 'how to stop a panic attack', 'panic attack symptoms', 'grounding technique', 'anxiety attack help'],
   published: '2026-12-21',
   readingMinutes: 6,
+  cover: {
+    src: '/blog/what-to-do-during-a-panic-attack.webp',
+    alt: 'Soothe the turtle floating on dark water at night while a lighthouse shines nearby.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     { type: 'note', text: 'If you have chest pain, trouble breathing, or you are not sure whether this is a panic attack or a medical emergency, call 112 or go to the nearest emergency department straight away.' },
     { type: 'p', text: 'A panic attack is a sudden rush of intense fear or discomfort. It can feel overwhelming and very physical, and many people worry that something is seriously wrong. Panic attacks usually reach their peak within about ten minutes and then begin to ease.' },

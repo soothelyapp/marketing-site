@@ -114,6 +114,20 @@ export function Motion() {
     }
     window.scrollTo(0, 0);
     lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    // Arriving from another page through a section link (/#faq): go to that section once it is laid out.
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const raf = requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (lenisRef.current) {
+        lenisRef.current.resize();
+        lenisRef.current.scrollTo(el, { immediate: true, force: true });
+      } else {
+        el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    });
+    return () => cancelAnimationFrame(raf);
   }, [pathname]);
 
   // Smooth-scroll same-page hash links (e.g. /#join when already on /) without intercepting route links
@@ -129,8 +143,14 @@ export function Motion() {
         const el = document.querySelector(url.hash);
         if (!el) return;
         e.preventDefault();
-        if (lenisRef.current) lenisRef.current.scrollTo(el as HTMLElement, { offset: 0, duration: 1.4, force: true });
-        else el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        const go = () => {
+          if (lenisRef.current) lenisRef.current.scrollTo(el as HTMLElement, { offset: 0, duration: 1.4, force: true });
+          else el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        };
+        // The open phone menu locks page scrolling; wait until this tap has closed it.
+        if (document.documentElement.classList.contains('menu-open')) window.setTimeout(go, 60);
+        else go();
+        window.history.replaceState(window.history.state, '', url.hash);
         return;
       }
       if (window.scrollY > 0 && lenisRef.current) {
@@ -342,7 +362,7 @@ export function Motion() {
           gsap.timeline({ delay: 0.08 })
             .to(sec.querySelectorAll('h1 .w > span'), { opacity: 1, y: 0, duration: isMobile ? 0.52 : 0.6, stagger: 0.04, ease: easeOut }, 0.04)
             .to(sec.querySelectorAll('.sm-hero-phone, .hero-art'), { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: easeOut }, 0)
-            .to(sec.querySelectorAll('.sm-hero-strong, .sm-hero-right .lede, .sm-hero-cta, .eyebrow'), { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: easeOut }, 0.18);
+            .to(sec.querySelectorAll('.sm-hero-right .lede, .sm-hero-cta, .eyebrow'), { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: easeOut }, 0.18);
           sec.querySelectorAll<HTMLElement>('.cloud').forEach((c, i) => {
             gsap.to(c, { x: i % 2 ? -40 : 46, duration: 9 + i * 2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
           });
@@ -400,7 +420,7 @@ export function Motion() {
 
         /* Standalone pop-ins */
         sec.querySelectorAll<HTMLElement>(
-          '.sm-reminder, .sm-sea-tile, .sm-why-card, .sm-join-card, .sm-close-cta, [data-pop]'
+          '.sm-sea-tile, .sm-why-card, .sm-join-card, .sm-close-cta, [data-pop]'
         ).forEach((el) => {
           popIn(el, el);
         });
@@ -411,7 +431,7 @@ export function Motion() {
           if (rows.length) fadeUp(rows, g, { stagger: 0.07 });
         });
         sec.querySelectorAll<HTMLElement>(
-          '.sm-meta, .sm-tile-caption, .sm-meet-note, .sm-page-intro > p, [data-reveal]'
+          '.sm-meta, .sm-page-intro > p, [data-reveal]'
         ).forEach((el) => {
           fadeUp(el, el);
         });

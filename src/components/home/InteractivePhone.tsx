@@ -213,9 +213,11 @@ type DemoRipple = {
 export function InteractivePhone({
   initialScreen,
   eager = false,
+  hint,
 }: {
   initialScreen: ScreenId;
   eager?: boolean;
+  hint?: string;
 }) {
   const [history, setHistory] = useState<ScreenId[]>([initialScreen]);
   const [exitingScreen, setExitingScreen] = useState<ScreenId | null>(null);
@@ -500,6 +502,7 @@ export function InteractivePhone({
       </p>
 
       <div className="ip-hint">
+        {hint && !showReset && <span>{hint}</span>}
         {showReset && (
           <button type="button" className="ip-reset" onClick={(e) => handleReset(e.detail === 0)}>
             Reset

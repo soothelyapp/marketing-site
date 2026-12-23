@@ -23,3 +23,7 @@ export function pageMeta(path: string, title: string, description: string): Meta
     twitter: { card: 'summary_large_image', title, description, images: [SHARE_IMAGE.url] },
   };
 }
+
+// Shows the links to /privacy, /terms and /delete-account. True on this branch because the pages
+// are here; it goes live only when legal-pages is merged into main.
+export const LEGAL_PAGES_LIVE: boolean = true;

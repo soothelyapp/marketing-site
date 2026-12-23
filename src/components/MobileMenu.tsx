@@ -30,16 +30,12 @@ function MenuIcon({ icon }: { icon: MenuEntry['icon'] }) {
       </svg>
     );
   }
-  if (icon === 'lighthouse') {
+  if (icon === 'sun') {
     return (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M9.5 20.5l1-9h3l1 9" />
-        <path d="M7.5 20.5h9" />
-        <path d="M9 11.5h6" />
-        <path d="M10 11.5V8.5h4v3" />
-        <path d="M9.2 8.5L12 5.2l2.8 3.3" />
-        <path d="M12 5.2V3.8" />
-        <path d="M5.5 9.5l2 .6M18.5 9.5l-2 .6" />
+        <path d="M7 16a5 5 0 0 1 10 0" />
+        <path d="M3.5 19.5h17" />
+        <path d="M12 7.5V5M5.8 10.3 4.2 8.7M18.2 10.3l1.6-1.6M4.5 16H3M21 16h-1.5" />
       </svg>
     );
   }
@@ -55,14 +51,6 @@ function MenuIcon({ icon }: { icon: MenuEntry['icon'] }) {
         <path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19.5l1.4-4.3A7.5 7.5 0 1 1 20 11.5Z" />
         <path d="M10.2 9.4a2 2 0 1 1 2.9 1.8c-.7.4-1.1.9-1.1 1.7" />
         <circle cx="12" cy="15.5" r="0.6" fill="currentColor" stroke="none" />
-      </svg>
-    );
-  }
-  if (icon === 'blog') {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 6.5c-2-1.4-5-1.7-8-.8v12c3-.9 6-.6 8 .8 2-1.4 5-1.7 8-.8v-12c-3-.9-6-.6-8 .8Z" />
-        <path d="M12 6.5v12" />
       </svg>
     );
   }

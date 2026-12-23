@@ -12,6 +12,12 @@ export const post: Post = {
   keywords: ['breathing exercises for anxiety', 'box breathing', '4-7-8 breathing', 'calming breathing', 'breathing for stress', 'how to relax'],
   published: '2026-12-21',
   readingMinutes: 5,
+  cover: {
+    src: '/blog/breathing-exercises-for-anxiety.webp',
+    alt: 'Soothe the turtle resting on a hill with eyes closed as a soft breeze curls past.',
+    width: 1600,
+    height: 900,
+  },
   body: [
     { type: 'p', text: "When you feel anxious, your breathing often becomes quick and shallow. Slowing it down on purpose is one of the simplest ways to help your body feel a little safer. You can do it anywhere: at your desk, on a bus, or lying in bed." },
     { type: 'p', text: 'Here are four breathing exercises to try. Go gently. If any exercise makes you feel dizzy or uncomfortable, stop and breathe normally.' },
@@ -20,6 +26,16 @@ export const post: Post = {
     { type: 'ol', items: ['Breathe in gently through your nose for a count of 4.', 'Breathe out slowly through your mouth for a count of 6.', 'Repeat for about a minute.'] },
     { type: 'p', text: 'Making the out-breath a little longer than the in-breath tends to have a calming effect. If 4 and 6 feel too long, try 3 and 5.' },
     { type: 'h2', text: '2. Box breathing' },
+    {
+      type: 'image',
+      image: {
+        src: '/blog/guide-box-breathing.webp',
+        alt: 'Box breathing shown as a square: breathe in for 4, hold for 4, breathe out for 4, hold for 4.',
+        width: 1600,
+        height: 900,
+      },
+      caption: 'Follow the square: in for 4, hold for 4, out for 4, hold for 4.',
+    },
     { type: 'p', text: 'Box breathing uses four equal counts, like the four sides of a square. Many people find the steady rhythm easy to focus on.' },
     { type: 'ol', items: ['Breathe in for 4.', 'Hold gently for 4.', 'Breathe out for 4.', 'Hold gently for 4.', 'Repeat four to six times.'] },
     { type: 'note', text: 'Tip: trace a square in the air or on your knee with one finger, one side for each count.' },
