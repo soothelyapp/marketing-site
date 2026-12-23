@@ -1,5 +1,5 @@
 /*
-  Sooth, the corner companion (bottom-right). Tap for a small card (join, help); drag it and
+  Soothe, the corner companion (bottom-right). Tap for a small card (join, help); drag it and
   it springs home; it paddles while you scroll, naps when you're idle, says a line when a section with
   data-roam-say comes into view, and now and then says a gentle punch line.
   mountRoam() builds it and returns a cleanup that removes every listener, timer and observer, so React
@@ -33,7 +33,7 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   };
   const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => c.querySelector<T & Element>(s) as T | null;
   const $$ = (s: string, c: ParentNode = document) => Array.from(c.querySelectorAll<HTMLElement>(s));
-  const phone = () => window.innerWidth < 560;
+  const isMobile = () => window.innerWidth <= 600;
 
   // everything we start, so cleanup can stop it
   const offs: (() => void)[] = [];
@@ -53,32 +53,54 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   el.className = 'roam face-l is-hidden';
   el.innerHTML =
     '<div class="roam-card" id="roam-card" role="dialog" aria-labelledby="roam-hi" hidden>' +
-      '<button class="roam-x" type="button" aria-label="Close Sooth’s card"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
-      '<p class="rc-hi" id="roam-hi">Hi, I’m Sooth.</p>' +
+      '<button class="roam-x" type="button" aria-label="Close Soothe’s card"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+      '<p class="rc-hi" id="roam-hi">Hi, I’m Soothe.</p>' +
       '<p class="rc-sub">Need a calm minute? I’m slow, so there’s no rush.</p>' +
       '<div class="rc-btns">' +
         '<button type="button" class="rc-btn alt" data-go="/#join">Join the early list</button>' +
       '</div>' +
-      '<p class="rc-help">Struggling right now? Call Tele-MANAS <a href="tel:14416">14416</a> or emergency <a href="tel:112">112</a>.</p>' +
+      '<div class="rc-help">' +
+        '<button type="button" class="rc-help-btn" aria-label="Get help now" aria-expanded="false" aria-controls="rc-help-links">' +
+          '<span class="rc-help-dot" aria-hidden="true">!</span>' +
+        '</button>' +
+        '<div class="rc-help-links" id="rc-help-links" hidden>' +
+          '<a href="tel:14416">Tele-MANAS <strong>14416</strong></a>' +
+          '<a href="tel:112">Emergency <strong>112</strong></a>' +
+        '</div>' +
+      '</div>' +
     '</div>' +
     '<div class="roam-bubble" aria-live="polite"></div>' +
-    '<button class="roam-me" type="button" aria-label="Sooth the turtle" aria-expanded="false" aria-controls="roam-card"><div class="roam-flip"><img class="roam-svg roam-side" src="/brand/sooth-swim.svg" alt="" width="1384" height="823"><img class="roam-svg roam-sleep" src="/brand/sooth-sleep.svg" alt="" width="1384" height="823"></div><span class="roam-shadow"></span></button>' +
+    '<button class="roam-me" type="button" aria-label="Soothe the turtle" aria-expanded="false" aria-controls="roam-card"><div class="roam-flip"><img class="roam-svg roam-side" src="/brand/sooth-swim.svg" alt="" width="1384" height="823"><img class="roam-svg roam-sleep" src="/brand/sooth-sleep.svg" alt="" width="1384" height="823"></div><span class="roam-shadow"></span></button>' +
     '<div class="roam-z" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div>';
   document.body.appendChild(el);
   const me = $<HTMLButtonElement>('.roam-me', el)!;
   const bubble = $('.roam-bubble', el)!;
   const card = $('.roam-card', el)!;
+  const helpBtn = $<HTMLButtonElement>('.rc-help-btn', card)!;
+  const helpLinks = $('.rc-help-links', card)!;
   document.documentElement.classList.add('roam-on');
 
   /* ---------- small reactions ---------- */
   let sayT: number | undefined;
-  function say(text: string, ms = 4000) {
+  let bubbleFromUser = false;
+  function say(text: string, ms = 4000, fromUser = false) {
     if (!text || !card.hidden) return;
+    if (isMobile() && !fromUser) return;
+    bubbleFromUser = fromUser;
     bubble.textContent = text;
     el.classList.add('is-saying');
     stop(sayT);
-    sayT = later(() => el.classList.remove('is-saying'), ms);
+    sayT = later(() => {
+      el.classList.remove('is-saying');
+      bubbleFromUser = false;
+    }, isMobile() ? 3000 : ms);
   }
+  on(window, 'resize', () => {
+    if (isMobile() && !bubbleFromUser && el.classList.contains('is-saying')) {
+      stop(sayT);
+      el.classList.remove('is-saying');
+    }
+  }, { passive: true });
   function restart(c: string, ms: number) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); later(() => el.classList.remove(c), ms); }
   const hop = () => { if (!reduce) restart('is-hop', 750); };
   const wave = () => restart('is-wave', 3400);
@@ -96,16 +118,26 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   }
 
   /* ---------- the card ---------- */
+  function setHelpOpen(open: boolean) {
+    helpLinks.hidden = !open;
+    helpBtn.setAttribute('aria-expanded', String(open));
+  }
   function setCard(open: boolean, focus = false) {
     card.hidden = !open;
     me.setAttribute('aria-expanded', String(open));
     el.classList.toggle('is-open', open);
-    if (!open) return;
+    if (!open) {
+      setHelpOpen(false);
+      return;
+    }
     mood('is-happy', 2600);
+    stop(sayT);
     el.classList.remove('is-saying');
+    bubbleFromUser = false;
     wake();
     if (focus) ($('.rc-btn', card) || $('.roam-x', card))?.focus();
   }
+  on(helpBtn, 'click', () => setHelpOpen(helpLinks.hidden));
   on($('.roam-x', card)!, 'click', () => { setCard(false); store.set('sooth-card', 'seen'); me.focus(); });
   $$('[data-go]', card).forEach((b) => on(b, 'click', () => {
     const target = b.getAttribute('data-go');
@@ -156,7 +188,18 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   };
   on(window, 'pointerup', endDrag);
   on(window, 'pointercancel', endDrag);
-  on(me, 'click', () => { if (dragged) { dragged = false; return; } hop(); setCard(card.hidden, true); });
+  on(me, 'click', () => {
+    if (dragged) { dragged = false; return; }
+    hop();
+    if (isMobile()) {
+      if (!card.hidden) { setCard(false); return; }
+      if (el.classList.contains('is-saying')) { setCard(true, true); return; }
+      qi = (qi + 1) % QUIPS.length;
+      say(store.get('sooth-card') ? QUIPS[qi] : 'Hi, I’m Soothe. Tap again for help.', 3000, true);
+      return;
+    }
+    setCard(card.hidden, true);
+  });
 
   /* ---------- paddle while scrolling, nap when idle ---------- */
   let idleT: number | undefined, scrollT: number | undefined, sleeping = false, lastY = window.scrollY;
@@ -216,7 +259,7 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   on(document, 'click', ((e: MouseEvent) => { if ((e.target as Element).closest?.('.chip')) hop(); }) as EventListener);
   on(window, 'soothely:joined', () => { wake(); hop(); hearts(6); wave(); say('Yay! You’re on the list. See you soon.', 4500); });
 
-  /* blink, fidgets and punch lines while Sooth is idle */
+  /* blink, fidgets and punch lines while Soothe is idle */
   const blink = () => later(() => { el.classList.add('is-blink'); later(() => { el.classList.remove('is-blink'); blink(); }, 160); }, 2400 + Math.random() * 3000);
   blink();
   const fidget = () => later(() => {
@@ -240,14 +283,14 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   quipLoop();
   on(me, 'mouseenter', () => { if (Date.now() - lastQuip > 6000) quip(); });
 
-  /* arrive: pop in, wave hello; the card opens only when Sooth is tapped */
+  /* arrive: pop in, wave hello; the card opens only when Soothe is tapped */
   later(() => {
     el.classList.remove('is-hidden');
     hop();
     wave();
     wake();
     later(() => {
-      say('Hi, I’m Sooth. Tap me.', 3800);
+      say('Hi, I’m Soothe. Tap me.', 3800);
     }, 1400);
   }, 900);
 

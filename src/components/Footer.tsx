@@ -1,95 +1,85 @@
-import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { HELPLINE } from '@/content/home';
-import { NAV_ITEMS } from '@/content/nav';
 import type { SiteContent } from '@/lib/site';
 
-const SOCIAL: [keyof SiteContent['social'], string][] = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['x', 'X'], ['youtube', 'YouTube']];
+const EXPLORE = [
+  { href: '/', label: 'Home' },
+  { href: '/how-it-works', label: 'How It Works' },
+  { href: '/about', label: 'About' },
+  { href: '/safety', label: 'Safety' },
+  { href: '/faq', label: 'FAQs' },
+  { href: '/blog', label: 'Blog' },
+] as const;
 
-async function getCurrentYear(): Promise<number> {
-  'use cache';
-  cacheLife('days');
-  return new Date().getFullYear();
-}
-
-// Contact details and social links come from the admin (site settings); empty ones are hidden.
-export async function Footer({ site }: { site: SiteContent }) {
-  const year = await getCurrentYear();
-  const links = SOCIAL.filter(([k]) => site.social[k]);
+export function Footer({ site }: { site: SiteContent }) {
+  const email = site.settings.contactEmail.trim();
 
   return (
-    <footer className="foot" data-roam-say="Bye for now. Rest well.">
-      <div className="wrap foot-wrap">
-        <div className="foot-grid">
-          <div className="foot-brand">
-            <Link className="brand foot-logo" href="/">
-              {/* eslint-disable-next-line @next/next/no-img-element -- brand mark SVG */}
-              <img src="/brand/sooth.svg" alt="" width={1336} height={775} />
-              {site.settings.siteName}
+    <footer className="foot sm-foot" data-roam-say="Bye for now. Rest well.">
+      <div className="wrap">
+        <div className="sm-foot-grid">
+          <div className="sm-foot-lead">
+            <p className="sm-foot-signoff">
+              <span className="sm-foot-signoff-line">Make space for a</span>{' '}
+              <span className="sm-foot-signoff-line">little calm.</span>
+            </p>
+            <p className="sm-foot-sub">
+              Life can be difficult. You don&apos;t have to navigate every moment alone.
+            </p>
+            <Link className="sm-btn sm-btn--light" href="/#join" scroll={false}>
+              Join the Waitlist
             </Link>
-            <p className="foot-tagline">{site.settings.tagline}</p>
-            <p className="foot-disclaimer">{site.settings.siteName} is a wellbeing app, not a medical service.</p>
           </div>
 
-          <div className="foot-nav">
-            <p className="foot-title" id="foot-pages">Pages</p>
-            <nav className="foot-list" aria-labelledby="foot-pages">
-              {NAV_ITEMS.map((item) => (
-                <Link key={item.href} href={item.href}>{item.label}</Link>
+          <div className="sm-foot-col">
+            <p className="sm-foot-h" id="foot-explore">Explore</p>
+            <nav className="sm-foot-links" aria-labelledby="foot-explore">
+              {EXPLORE.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
               ))}
-              <Link href="/#join" scroll={false}>Join the early list</Link>
             </nav>
           </div>
 
-          <div className="foot-legal">
-            <p className="foot-title" id="foot-legal">Legal</p>
-            <nav className="foot-list" aria-labelledby="foot-legal">
+          <div className="sm-foot-col">
+            <p className="sm-foot-h" id="foot-legal">Legal</p>
+            <nav className="sm-foot-links" aria-labelledby="foot-legal">
               <Link href="/privacy">Privacy policy</Link>
               <Link href="/terms">Terms</Link>
               <Link href="/delete-account">Delete account</Link>
             </nav>
           </div>
 
-          <div className="foot-help">
-            <p className="foot-title" id="foot-help">Need help now?</p>
-            <div className="foot-helplines" aria-labelledby="foot-help">
-              <a className="foot-phone" href={`tel:${HELPLINE.number}`}>
-                <span>{HELPLINE.name}</span>{' '}
-                <strong className="foot-num">{HELPLINE.number}</strong>
+          <div className="sm-foot-col">
+            <p className="sm-foot-h" id="foot-help">Need help now?</p>
+            <div className="sm-foot-links" aria-labelledby="foot-help">
+              <a href={`tel:${HELPLINE.number}`}>
+                {HELPLINE.name}
+                <strong className="sm-foot-num">{HELPLINE.number}</strong>
               </a>
-              <a className="foot-phone" href={`tel:${HELPLINE.emergency}`}>
-                <span>Emergency</span>{' '}
-                <strong className="foot-num">{HELPLINE.emergency}</strong>
+              <a href={`tel:${HELPLINE.emergency}`}>
+                Emergency
+                <strong className="sm-foot-num">{HELPLINE.emergency}</strong>
               </a>
             </div>
-            {(site.settings.contactEmail || site.settings.contactPhone || links.length > 0) && (
-              <div className="foot-contact">
-                {site.settings.contactEmail && (
-                  <a className="foot-email" href={`mailto:${site.settings.contactEmail}`}>
-                    {site.settings.contactEmail}
-                  </a>
-                )}
-                {site.settings.contactPhone && (
-                  <a className="foot-email" href={`tel:${site.settings.contactPhone.replace(/\s/g, '')}`}>
-                    {site.settings.contactPhone}
-                  </a>
-                )}
-                {links.length > 0 && (
-                  <div className="foot-social">
-                    {links.map(([k, label]) => (
-                      <a key={k} href={site.social[k]} rel="noopener noreferrer" target="_blank">
-                        {label}
-                      </a>
-                    ))}
-                  </div>
-                )}
+          </div>
+
+          <div className="sm-foot-col sm-foot-brand-note">
+            <p className="sm-foot-brand-name">Soothely</p>
+            <p className="sm-foot-brand-line">Pause. Breathe. Restore.</p>
+            <p className="sm-foot-brand-desc">Your companion for life&apos;s difficult moments.</p>
+            {email && (
+              <div className="sm-foot-links">
+                <a href={`mailto:${email}`}>{email}</a>
               </div>
             )}
           </div>
         </div>
 
-        <div className="foot-bottom">
-          <p className="foot-copy">© {year} {site.settings.siteName}</p>
+        <div className="sm-foot-bottom">
+          <p>© Soothely. All rights reserved.</p>
+          <p>Soothely is an emotional well-being companion, not a medical service.</p>
         </div>
       </div>
     </footer>

@@ -28,7 +28,7 @@ export default async function DeleteAccountPage() {
               parts={['Delete your Soothely ', ['account']]}
             />
             <p className="lede legal-summary">
-              You can delete your account in the app (Settings → Your data → Delete account) or right here without the app.
+              You can delete your account in the app (Me → Your data → Delete account) or right here without the app.
             </p>
           </header>
 
@@ -36,10 +36,10 @@ export default async function DeleteAccountPage() {
             <div className="del-info">
               <h2 className="legal-h2">What gets deleted</h2>
               <p className="legal-p">
-                Deleting your account removes the data linked to it: your email address, password hash or Google account link, sign-in timestamps, onboarding answers and preferences (optional name, gender, age range, goal, tone, voice, colour theme, what helps you, music and reminder settings, and your 18+ confirmation time), check-ins, finished practices, walks, reads, saved favourites, push notification token, and privacy choices record.
+                Deleting your account removes the data linked to it: your email address, password hash or Google account link, sign-in timestamps, onboarding answers and preferences (optional name, gender, age range, goal, tone, voice, colour theme, what helps you, music and reminder settings, and your 18+ confirmation time), check-ins, finished practices, walks (including step counts), reads, saved favourites, push notification token, privacy choices record, app-open dates, and any website waitlist entry with the same verified email.
               </p>
               <p className="legal-p">
-                <strong>What stays:</strong> only an anonymous note that a deletion happened. As noted in our privacy policy, security records and app-open dates expire after 400 days, and one-time email codes are deleted after 1 day.
+                <strong>What stays:</strong> two small records remain. Security records keep a random account ID and a scrambled IP address for up to 400 days, and a deletion record keeps the date and a scrambled email address. Neither contains your name, email address or app activity.
               </p>
               <p className="legal-p">
                 Deletion is immediate and cannot be undone. Read more about your choices in{' '}
@@ -52,7 +52,7 @@ export default async function DeleteAccountPage() {
             <div className="del-guests">
               <h2 className="legal-h2">Using Soothely as a guest?</h2>
               <p className="legal-p">
-                If you do not have an account, delete your guest profile from inside the app (Settings → Your data → Delete your data). You can also uninstall the app and email us
+                If you do not have an account, delete your guest profile from inside the app (Me → Your data → Delete your data). You can also uninstall the app and email us
                 {email ? (
                   <>
                     {' '}at <a className="legal-link" href={`mailto:${email}`}>{email}</a>

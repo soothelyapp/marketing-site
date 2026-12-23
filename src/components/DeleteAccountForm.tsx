@@ -233,7 +233,7 @@ export function DeleteAccountForm({ contactEmail }: { contactEmail: string }) {
                 }
               }}
             />
-            <span>I understand this deletes everything and can’t be undone</span>
+            <span>I understand this deletes my account and can’t be undone</span>
           </label>
 
           <div className="del-error-slot" role="alert" aria-live="assertive">

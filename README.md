@@ -28,5 +28,5 @@ npm run build
 - `src/app` – layout (fonts, theme before first paint, metadata), page, `/api/revalidate`
 - `src/components` – one component per section; client components only where interactive
 - `src/components/Motion.tsx` – smooth scroll and all scroll animations (reverted on unmount)
-- `src/lib` – site content, the app's sea, Sooth in the corner
+- `src/lib` – site content, the app's sea, Soothe in the corner
 - `src/styles` – theme tokens and section styles

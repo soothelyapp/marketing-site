@@ -14,7 +14,7 @@
 export const LEGAL_DRAFT_NOTICE =
   'Draft for legal review. This text is being checked by our lawyer and may change before Soothely launches.';
 
-export const LEGAL_LAST_UPDATED = 'Last updated 18 December 2026 · Version 2026-11-27';
+export const LEGAL_LAST_UPDATED = 'Last updated 22 December 2026 · Version 2026-11-27';
 
 export const LEGAL_PLACEHOLDERS = [
   '[Company legal name]',
@@ -85,7 +85,8 @@ export const PRIVACY_DOC: LegalDocument = {
           items: [
             'Guest use: when you open the app we create a random guest ID on our server (no name, no email, no phone). Your onboarding answers and preferences are linked to that ID: the name you choose to give (optional), gender, age range, goal, tone, voice, colour theme, what helps you, music and reminder settings, and the time you confirmed you are 18+.',
             'Account (optional): your email address, a scrambled (hashed) password if you set one, or your Google account ID if you sign in with Google; plus when you verified your email and last signed in.',
-            'Your activity: check-ins (which feeling you picked and how you felt after), finished practices and their length, walks, reads, and saved favourites.',
+            'Your activity: check-ins (which feeling you picked and how you felt after), finished practices and their length, walks (including their length, step count and goal), reads, and saved favourites.',
+            'Website waitlist: your email address, if you join the list on our website, so we can tell you when Soothely launches.',
             'Days you opened the app (date only), used for streaks and to count active people. Kept for 400 days.',
             'Privacy choices you make, with the date and policy version (a record the law asks us to keep).',
             'Notifications: if you allow them, a push token for your phone.',
@@ -125,7 +126,7 @@ export const PRIVACY_DOC: LegalDocument = {
       blocks: [
         {
           type: 'p',
-          text: 'All optional choices are off until you turn them on. You can change them at any time in Settings → Privacy choices.',
+          text: 'All optional choices are off until you turn them on. You can change them at any time in Me → Privacy choices.',
         },
         {
           type: 'ul',
@@ -149,6 +150,8 @@ export const PRIVACY_DOC: LegalDocument = {
           type: 'ul',
           items: [
             'Render (servers).',
+            'Vercel (website).',
+            'Cloudflare (storing and delivering audio recordings).',
             'Supabase (database).',
             'Resend (email).',
             'Sentry (crash reports, with names, emails, IP addresses and codes removed).',
@@ -183,7 +186,11 @@ export const PRIVACY_DOC: LegalDocument = {
         },
         {
           type: 'p',
-          text: 'The only exceptions are listed above: 400 days for security records and app-open dates, and 1 day for one-time email codes. After deletion, we keep only an anonymous note that a deletion happened.',
+          text: 'After you delete your account, two small records stay. Security records (such as sign-ins and the deletion itself) keep a random account ID and a scrambled form of the IP address for up to 400 days, so we can investigate misuse. A deletion record keeps the date and a scrambled form of your email address, so we can show that the deletion was done. Neither contains your name, your email address or anything you did in the app.',
+        },
+        {
+          type: 'p',
+          text: 'One-time email codes are deleted after 1 day. App-open dates are kept for up to 400 days while you have a profile, and are removed when you delete it. If you joined the website waitlist with the same verified email, that entry is deleted with your account. If you only joined the waitlist, email us and we will remove you.',
         },
       ],
     },
@@ -194,7 +201,7 @@ export const PRIVACY_DOC: LegalDocument = {
         {
           type: 'ul',
           items: [
-            'Access and download your data in the app (Settings → Your data → Download my data).',
+            'Access and download your data in the app (Me → Your data → Download my data).',
             'Correct your data.',
             'Delete your data in the app, or on our website at {{link:/delete-account|/delete-account}} without the app.',
             'Withdraw consent for optional choices at any time.',

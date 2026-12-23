@@ -1,4 +1,4 @@
-/* Sooth, the corner mascot (bottom-right, like a help widget). */
+/* Soothe, the corner mascot (bottom-right, like a help widget). */
 .roam{--rw:96px;--rh:68px;position:fixed;right:44px;bottom:24px;width:var(--rw);height:var(--rh);z-index:55;pointer-events:none;transition:opacity .5s ease,translate .65s cubic-bezier(.2,1.5,.4,1)}
 .roam.is-drag{transition:opacity .5s ease}
 .roam.is-hidden{opacity:0}
@@ -59,10 +59,18 @@ html[data-dark] .roam-svg{filter:drop-shadow(0 0 14px rgba(200,180,255,.35)) dro
 .rc-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--accent,#7A5AD6);color:var(--accent-ink,#fff);font:800 14px/1 var(--f-body,system-ui),sans-serif;cursor:pointer;text-align:center;transition:transform .25s,filter .25s}
 .rc-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
 .rc-btn.alt{background:transparent;color:var(--ink,#221A33);box-shadow:inset 0 0 0 1.5px var(--line,rgba(0,0,0,.14))}
-.rc-btn:focus-visible,.roam-x:focus-visible,.rc-help a:focus-visible{outline:3px solid var(--accent,#7A5AD6);outline-offset:2px}
-.rc-help{margin:12px 0 0;font-size:12.5px;color:var(--muted,#5E5573)}
-.rc-help a{color:#C4314B;font-weight:800;text-decoration:none}
-html[data-dark] .rc-help a{color:#FF8A9B}
+.rc-btn:focus-visible,.roam-x:focus-visible,.rc-help-btn:focus-visible,.rc-help-links a:focus-visible{outline:3px solid var(--accent,#7A5AD6);outline-offset:2px}
+.rc-help{margin:10px 0 0;display:grid;justify-items:start;gap:6px}
+.rc-help-btn{all:unset;box-sizing:border-box;width:44px;height:44px;margin:-4px 0 -4px -6px;display:grid;place-items:center;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rc-help-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#161E33;color:#FFFFFF;font:800 17px/1 var(--f-body,system-ui),sans-serif;transition:transform .2s ease,opacity .2s ease}
+html[data-theme="dark"] .rc-help-dot,html[data-dark] .rc-help-dot{box-shadow:inset 0 0 0 1px rgba(247,241,229,.26)}
+.rc-help-btn:hover .rc-help-dot{transform:scale(1.06)}
+.rc-help-links{width:100%;display:grid;gap:4px}
+.rc-help-links[hidden]{display:none}
+.rc-help-links a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:12px;background:color-mix(in srgb,var(--ink,#161E33) 6%,transparent);color:#A3302A;font-size:13.5px;font-weight:600;text-decoration:none}
+.rc-help-links a strong{font-weight:800;font-variant-numeric:tabular-nums}
+.rc-help-links a:hover{text-decoration:underline;text-underline-offset:3px}
+html[data-theme="dark"] .rc-help-links a,html[data-dark] .rc-help-links a{color:#FF9AA8}
 .roam-x{all:unset;position:absolute;top:10px;right:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:var(--muted,#5E5573)}
 .roam-x:hover{background:var(--line,rgba(0,0,0,.06))}
 
@@ -80,7 +88,7 @@ html[data-dark] .rc-help a{color:#FF8A9B}
 /* phones: smaller, tucked in, and clear of the demo switcher */
 @media (max-width:700px){.roam{--rw:72px;--rh:51px;right:30px;bottom:78px}.roam-bubble{font-size:13px}.roam-card{width:260px}}
 
-/* 3D Sooth (roam3d.js) replaces the flat drawing once it loads */
+/* 3D Soothe (roam3d.js) replaces the flat drawing once it loads */
 .roam.is-3d .roam-svg,.roam.is-3d .roam-shadow{display:none}
 .roam.is-3d .roam-flip{transform:none!important}
 .roam-3d{position:absolute;left:50%;bottom:-16%;width:185%;height:190%;translate:-50% 0;transform-origin:50% 75%;pointer-events:none;display:block}
@@ -99,14 +107,14 @@ html[data-dark] .rc-help a{color:#FF8A9B}
   .roam-heart{display:none}
 }
 
-/* v1.1: no glow around Sooth */
+/* v1.1: no glow around Soothe */
 .roam-glow,html[data-dark] .roam-glow{display:none!important}
 html[data-dark] .roam-svg{filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
 
-/* swimming Sooth image */
+/* swimming Soothe image */
 .roam-svg{object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
 
-/* ===== v1.1 Sooth: front-facing when idle, the app's swimming side view while scrolling ===== */
+/* ===== v1.1 Soothe: front-facing when idle, the app's swimming side view while scrolling ===== */
 .roam{--rw:112px;--rh:86px}
 .roam-flip{position:relative}
 .roam-flip .roam-svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28));transition:opacity .3s ease,transform .35s cubic-bezier(.3,1.4,.5,1)}
@@ -173,7 +181,7 @@ html[data-dark] .rc-btn,body[data-layout="journal"] .rc-btn{background:#FEA77A;c
 .roam-z{color:#FEA77A}
 .switcher .sw-sooth img{width:26px}
 
-/* corner Sooth: side-facing swimmer only (front view retired) */
+/* corner Soothe: side-facing swimmer only (front view retired) */
 .roam-front{display:none!important}
 .roam .roam-side,.roam.is-moving .roam-side{opacity:1;transform:none}
 .roam-side{transform-origin:50% 80%}
@@ -197,6 +205,23 @@ html[data-dark] .rc-btn,body[data-layout="journal"] .rc-btn{background:#FEA77A;c
 .roam.is-sleep .roam-z{display:none}
 .roam.is-sleep .roam-me:hover{transform:none}
 
-/* on the footer screen, place Sooth's bubble to the left so it stays clear of footer links and copy */
+/* on the footer screen, place Soothe's bubble to the left so it stays clear of footer links and copy */
 .roam.is-footer .roam-bubble{right:calc(100% + 14px);bottom:8px;max-width:min(240px,calc(100vw - 190px));border-radius:18px 18px 6px 18px;transform-origin:100% 85%}
 @media (max-width:700px){.roam.is-footer .roam-bubble{right:calc(100% + 12px);bottom:0;max-width:min(230px,calc(100vw - 134px))}}
+
+/* hide the corner turtle while the mobile menu is open */
+html.menu-open .roam{opacity:0;pointer-events:none}
+
+/* touch targets: close button on Soothe's card */
+@media (max-width:1024px),(pointer:coarse){
+  .roam-x{width:44px;height:44px;top:4px;right:4px}
+}
+
+/* phones (<= 600px): smaller 56px turtle tucked into the bottom-right corner with 12px inset */
+@media (max-width:600px){
+  .roam{--rw:56px;--rh:44px;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px))}
+  .roam-bubble{font-size:13px;right:0;bottom:calc(100% + 12px);max-width:min(210px,calc(100vw - 40px))}
+  .roam.is-footer .roam-bubble{right:calc(100% + 10px);bottom:0;max-width:min(210px,calc(100vw - 92px))}
+  .roam-card{width:min(264px,calc(100vw - 24px));right:0;bottom:calc(100% + 14px)}
+  .roam-card::after{right:20px}
+}

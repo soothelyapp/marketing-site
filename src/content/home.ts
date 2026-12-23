@@ -36,13 +36,13 @@ export const MOMENTS = [
 export type PromiseIcon = 'guest' | 'guide' | 'help' | 'data';
 export const PROMISES: { icon: PromiseIcon; title: string; text: string }[] = [
   { icon: 'guest', title: 'No sign-up needed', text: 'The whole app works as a guest. Make an account only if you want your progress on another phone.' },
-  { icon: 'guide', title: 'A guide, not a therapist', text: 'Sooth offers calm and small next steps. It never diagnoses, and it points you to real people when you need them.' },
+  { icon: 'guide', title: 'A guide, not a therapist', text: 'Soothe offers calm and small next steps. It never diagnoses, and it points you to real people when you need them.' },
   { icon: 'help', title: 'Help in two taps', text: 'Get Support is on every screen. Tele-MANAS and emergency numbers are always one tap from there.' },
   { icon: 'data', title: 'Your data stays yours', text: 'We never sell it. Export everything or delete your account any time, from settings.' },
 ];
 
 export const FAQ: [string, string][] = [
-  ['Is Soothely a replacement for therapy?', 'No. Soothely helps with everyday stress, worry and hard moments. Sooth is a guide, not a therapist, and will point you to people who can help when you need more.'],
+  ['Is Soothely a replacement for therapy?', 'No. Soothely helps with everyday stress, worry and hard moments. Soothe is a guide, not a therapist, and will point you to people who can help when you need more.'],
   ['What if I’m in crisis?', 'Tap Get Support from any screen. A helpline in India is never more than two taps away. If you are in danger right now, call 112.'],
   ['Do I need an account?', 'No. The whole app works as a guest, with your data kept on your phone. Sign in with Google or email only if you want it backed up and synced.'],
   ['Can I change how it looks?', 'Yes. Soothely comes in light and dark, or it can follow your phone’s setting.'],

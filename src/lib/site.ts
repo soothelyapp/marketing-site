@@ -13,9 +13,12 @@ export type SiteContent = {
 };
 
 export const SITE_DEFAULTS: SiteContent = {
-  settings: { siteName: 'Soothely', tagline: 'A calmer day, one small reset at a time.', contactEmail: 'hello@soothely.app', contactPhone: '' },
+  settings: { siteName: 'Soothely', tagline: "Your companion for life's difficult moments.", contactEmail: 'support@soothely.app', contactPhone: '' },
   social: { instagram: '', linkedin: '', x: '', youtube: '' },
-  seo: { title: 'Soothely — calm, daily', description: 'Short resets, affirmations and sleep help for a calmer day.' },
+  seo: {
+    title: 'Soothely | Emotional Well-being Companion App (Waitlist)',
+    description: 'Soothely is an emotional well-being app with Soothe, a gentle turtle companion. Guided audio for stress, anxiety and hard moments. Join the waitlist.',
+  },
 };
 
 function merge(data: Partial<SiteContent> | null): SiteContent {

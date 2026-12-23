@@ -2,7 +2,7 @@
 
 /* without motion (reduced motion or no script) the promise words are simply there */
 
-/* footer: 4-column layout (brand, pages, legal, help & contact) + thin bottom row */
+/* footer: 3-column layout (brand, pages, help & contact) + thin bottom row */
 .foot {
   background: var(--card2);
   color: var(--ink);
@@ -12,17 +12,16 @@
 }
 .foot-wrap {
   font-size: 15px;
-  padding-right: max(20px, calc(188px - max(0px, (100vw - 1200px) / 2)), env(safe-area-inset-right, 0px));
+  padding-right: max(var(--page-pad), calc(188px - max(0px, (100vw - 1200px) / 2)), env(safe-area-inset-right, 0px));
 }
 .foot-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.78fr) minmax(0, 0.78fr) minmax(0, 1.1fr);
-  gap: clamp(24px, 3.2vw, 48px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: start;
 }
 .foot-brand,
 .foot-nav,
-.foot-legal,
 .foot-help {
   min-width: 0;
 }
@@ -57,10 +56,10 @@
 }
 .foot-title {
   margin: 0 0 14px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--ink3);
 }
 .foot-list {
@@ -138,18 +137,22 @@
   color: var(--ink3);
   text-align: left;
 }
-@media (max-width: 1020px) {
-  .foot-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 36px 32px;
+@media (max-width: 1024px), (pointer: coarse) {
+  .foot-list a,
+  .foot-phone,
+  .foot-email,
+  .foot-social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 @media (max-width: 860px) {
   .foot {
-    padding-block: 44px 172px;
+    padding-block: 44px 104px;
   }
   .foot-wrap {
-    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    padding-right: max(var(--page-pad), env(safe-area-inset-right, 0px));
   }
   .foot-grid {
     grid-template-columns: 1fr;
@@ -161,11 +164,8 @@
   .foot-nav {
     order: 2;
   }
-  .foot-legal {
-    order: 3;
-  }
   .foot-brand {
-    order: 4;
+    order: 3;
   }
   .foot-bottom {
     margin-top: 36px;
@@ -352,6 +352,12 @@ a.help-pill { text-decoration: none; }
 @media (max-width: 860px) {
   .help-cols {
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .help-col {
+    padding: 20px;
+    border-radius: 20px;
   }
 }
 
