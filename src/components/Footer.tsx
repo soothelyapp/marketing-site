@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { HELPLINE } from '@/content/home';
 import { LEGAL_PAGES_LIVE } from '@/lib/seo';
 import type { SiteContent } from '@/lib/site';
+import { StoreBadges } from './StoreBadges';
 
 const EXPLORE = [
   { href: '/blog', label: 'Blog' },
@@ -26,6 +27,7 @@ export function Footer({ site }: { site: SiteContent }) {
             <p className="sm-foot-sub">
               If difficult feelings persist or interfere with daily life, consider speaking with a qualified mental health professional.
             </p>
+            <StoreBadges />
           </div>
 
           <div className="sm-foot-col">

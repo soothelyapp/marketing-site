@@ -362,7 +362,7 @@ export function Motion() {
           gsap.timeline({ delay: 0.08 })
             .to(sec.querySelectorAll('h1 .w > span'), { opacity: 1, y: 0, duration: isMobile ? 0.52 : 0.6, stagger: 0.04, ease: easeOut }, 0.04)
             .to(sec.querySelectorAll('.sm-hero-phone, .hero-art'), { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: easeOut }, 0)
-            .to(sec.querySelectorAll('.sm-hero-right .lede, .sm-hero-cta, .eyebrow'), { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: easeOut }, 0.18);
+            .to(sec.querySelectorAll('.sm-hero-right .lede, .sm-hero-cta, .sm-hero-right .sm-stores, .eyebrow'), { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: easeOut }, 0.18);
           sec.querySelectorAll<HTMLElement>('.cloud').forEach((c, i) => {
             gsap.to(c, { x: i % 2 ? -40 : 46, duration: 9 + i * 2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
           });
