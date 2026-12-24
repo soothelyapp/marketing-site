@@ -225,3 +225,11 @@ html.menu-open .roam{opacity:0;pointer-events:none}
   .roam-card{width:min(264px,calc(100vw - 24px));right:0;bottom:calc(100% + 14px)}
   .roam-card::after{right:20px}
 }
+
+/* Christmas snow (Snow.tsx): under the nav, never catches taps. Soft blue on the light theme, where white can't be seen. */
+.snow{position:fixed;inset:0;z-index:49;overflow:hidden;pointer-events:none;transition:opacity 2.5s ease}
+.snow[data-ending]{opacity:0}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#FFFFFF;animation:snow-fall 10s linear infinite backwards}
+html[data-theme="light"] .snow i{background:#8FA9C4}
+@keyframes snow-fall{25%{transform:translate3d(var(--sway),27vh,0)}50%{transform:translate3d(0,54vh,0)}75%{transform:translate3d(calc(var(--sway)*-1),81vh,0)}100%{transform:translate3d(0,108vh,0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}

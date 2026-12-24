@@ -6,6 +6,7 @@ import { SITE_URL } from '@/lib/seo';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Motion } from '@/components/Motion';
+import { Snow } from '@/components/Snow';
 import '@/styles/tokens.css';
 import '@/styles/soothe.css';
 import '@/styles/phones.css';
@@ -79,6 +80,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         </Suspense>
         {children}
         <Footer site={site} />
+        <Snow />
       </body>
     </html>
   );
