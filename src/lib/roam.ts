@@ -5,6 +5,8 @@
   mountRoam() builds it and returns a cleanup that removes every listener, timer and observer, so React
   can mount and unmount it safely (StrictMode mounts twice in development).
 */
+import { isChristmas } from './christmas';
+
 type Lenisish = { scrollTo: (t: Element, o?: { offset?: number }) => void } | null;
 export type RoamHandle = { destroy: () => void; refresh: () => void };
 
@@ -51,6 +53,7 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
 
   const el = document.createElement('div');
   el.className = 'roam face-l is-hidden';
+  const hat = isChristmas() ? '-xmas' : '';
   el.innerHTML =
     '<div class="roam-card" id="roam-card" role="dialog" aria-labelledby="roam-hi" hidden>' +
       '<button class="roam-x" type="button" aria-label="Close Soothe’s card"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
@@ -70,7 +73,7 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
       '</div>' +
     '</div>' +
     '<div class="roam-bubble" aria-live="polite"></div>' +
-    '<button class="roam-me" type="button" aria-label="Soothe the turtle" aria-expanded="false" aria-controls="roam-card"><div class="roam-flip"><img class="roam-svg roam-side" src="/brand/sooth-swim.svg" alt="" width="1384" height="823"><img class="roam-svg roam-sleep" src="/brand/sooth-sleep.svg" alt="" width="1384" height="823"></div><span class="roam-shadow"></span></button>' +
+    '<button class="roam-me" type="button" aria-label="Soothe the turtle" aria-expanded="false" aria-controls="roam-card"><div class="roam-flip"><img class="roam-svg roam-side" src="/brand/sooth-swim' + hat + '.svg" alt="" width="1384" height="823"><img class="roam-svg roam-sleep" src="/brand/sooth-sleep' + hat + '.svg" alt="" width="1384" height="823"></div><span class="roam-shadow"></span></button>' +
     '<div class="roam-z" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div>';
   document.body.appendChild(el);
   const me = $<HTMLButtonElement>('.roam-me', el)!;
