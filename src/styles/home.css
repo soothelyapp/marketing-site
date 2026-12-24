@@ -2280,6 +2280,7 @@ html[data-theme="light"] .sm-sun-heart-path {
   }
   html.motion-ok .sm-hero-right .lede,
   html.motion-ok .sm-hero-cta,
+  html.motion-ok .sm-hero-right .sm-stores,
   html.motion-ok .sm-meta,
   html.motion-ok .sm-row,
   html.motion-ok .sm-page-intro > p,
@@ -2308,6 +2309,7 @@ html[data-theme="light"] .sm-sun-heart-path {
     }
     html.motion-ok .sm-hero-right .lede,
     html.motion-ok .sm-hero-cta,
+  html.motion-ok .sm-hero-right .sm-stores,
     html.motion-ok .sm-meta,
     html.motion-ok .sm-row,
     html.motion-ok .sm-page-intro > p,
@@ -3774,4 +3776,62 @@ html[data-theme="light"] {
   .blog-hero--scribble{min-height:0}
   .blog-hero--scribble .blog-hero-art{width:92%;right:-14%;top:-2%;opacity:.55}
   .blog-hero--scribble .blog-hero-copy{padding-top:clamp(150px,40vw,230px)}
+}
+
+/* App store badges (hero and footer) */
+.sm-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.sm-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 16px 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s ease;
+}
+.sm-store:hover,
+.sm-store:focus-visible {
+  border-color: currentColor;
+}
+.sm-store svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.sm-store-text {
+  display: grid;
+  gap: 1px;
+}
+.sm-store-note {
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--ink2);
+}
+.sm-store-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* The footer is dark in both themes */
+.sm-foot .sm-store {
+  background: transparent;
+  border-color: rgba(247, 241, 229, 0.3);
+  color: #F7F1E5;
+}
+.sm-foot .sm-store:hover,
+.sm-foot .sm-store:focus-visible {
+  border-color: #F7F1E5;
+}
+.sm-foot .sm-store-note {
+  color: #B4BECC;
 }

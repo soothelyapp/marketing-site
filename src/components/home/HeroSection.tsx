@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Display } from '@/components/Display';
 import { Sea } from '@/components/Sea';
+import { StoreBadges } from '@/components/StoreBadges';
 import { InteractivePhone } from './InteractivePhone';
 
 const CLOUD = 'M22 50h76a19 19 0 0 0 1-38 27 27 0 0 0-50-6 21 21 0 0 0-27 44z';
@@ -51,6 +52,7 @@ export function HeroSection() {
               See How It Works
             </a>
           </div>
+          <StoreBadges />
         </div>
       </div>
     </section>
