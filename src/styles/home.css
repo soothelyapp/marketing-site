@@ -180,12 +180,15 @@ html[data-theme="light"] {
   opacity: 0.72;
 }
 
-/* Shared phone framing for the two home screenshots */
+/* Shared phone framing for the two home screenshots.
+   Bezel, corners and camera pill are proportions of the phone's own width,
+   so the frame keeps its shape at every size. */
 .phone.sm-phone {
+  container-type: inline-size;
   transform: none;
   margin: 0 auto;
-  border-radius: 40px;
-  padding: 8px;
+  border-radius: 15.3% / 7.4%;
+  padding: 0;
   width: clamp(228px, 21vw, 272px);
   max-width: 100%;
   height: auto;
@@ -193,14 +196,18 @@ html[data-theme="light"] {
   box-shadow: 0 36px 70px -28px var(--shadow);
 }
 .phone.sm-phone .screen {
-  border-radius: 32px;
+  position: absolute;
+  inset: 3.05cqw;
+  width: auto;
+  height: auto;
+  border-radius: 12.25cqw;
   padding: 0;
 }
 .phone.sm-phone .screen::before {
   z-index: 2;
-  width: 66px;
-  height: 18px;
-  top: 9px;
+  width: 25cqw;
+  height: 6.9cqw;
+  top: 3.4cqw;
   pointer-events: none;
 }
 
@@ -621,8 +628,7 @@ html[data-theme="dark"] .ip-toast {
     z-index: 5;
   }
   .hero.sm-hero .sm-hero-phone .phone.sm-phone {
-    height: 40svh;
-    max-height: 360px;
+    height: clamp(280px, 40svh, 360px);
     width: auto;
     aspect-ratio: 262 / 540;
   }
