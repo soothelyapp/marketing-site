@@ -3906,3 +3906,30 @@ html[data-theme="dark"] .pt-evening {
   .fp-back { padding: 14px; }
   .fp-name { font-size: 17px; }
 }
+
+/* Evening tile: the cord goes down, springs back, and the room goes dark */
+.pt-cord {
+  transition: transform 520ms cubic-bezier(0.34, 1.9, 0.5, 1);
+}
+.is-pulling .pt-cord {
+  transform: translateY(20px);
+  transition: transform 400ms cubic-bezier(0.4, 0, 0.6, 1);
+}
+.pt-evening::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0B1020;
+  opacity: 0.58;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+.pt-evening.is-lit::after { opacity: 0; }
+.pt-evening .pt-glow,
+.pt-evening .pt-shade { transition-duration: 200ms; }
+.pt-evening .pt-moon,
+.pt-evening .pt-btn { z-index: 2; }
+.pt-asleep,
+.pt-evening.is-lit .pt-awake { opacity: 1; }
+.pt-awake,
+.pt-evening.is-lit .pt-asleep { opacity: 0; }

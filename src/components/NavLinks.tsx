@@ -228,7 +228,7 @@ export function NavLinks() {
     <nav
       ref={navRef}
       className="nav-links"
-      aria-label="Sections"
+      aria-label="Main"
       onPointerLeave={handleNavLeave}
       onBlur={handleNavBlur}
     >
