@@ -247,13 +247,8 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
     const e = es[0];
     if (e) el.classList.toggle('is-footer', e.isIntersecting);
   }, { threshold: 0.12 });
-  /* step aside while a big Soothe is already on screen */
-  const twinIo = new IntersectionObserver((es) => es.forEach((e) => el.classList.toggle('is-away', e.isIntersecting)), { threshold: 0.3 });
   const observeZones = () => {
     io.disconnect();
-    twinIo.disconnect();
-    el.classList.remove('is-away');
-    $$('[data-roam-twin]').forEach((z) => twinIo.observe(z));
     $$('[data-roam-say]').forEach((z) => io.observe(z));
     footerIo.disconnect();
     const foot = $('footer');
@@ -262,7 +257,6 @@ export function mountRoam(getLenis: () => Lenisish, navigate: (href: string) => 
   observeZones();
   offs.push(() => io.disconnect());
   offs.push(() => footerIo.disconnect());
-  offs.push(() => twinIo.disconnect());
 
   /* page events */
   on(document, 'click', ((e: MouseEvent) => { if ((e.target as Element).closest?.('.chip')) hop(); }) as EventListener);

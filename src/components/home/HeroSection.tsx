@@ -1,33 +1,12 @@
 import Link from 'next/link';
 import { Display } from '@/components/Display';
-import { Sea } from '@/components/Sea';
 import { StoreBadges } from '@/components/StoreBadges';
-import { HeroBoat } from './HeroBoat';
-
-const CLOUD = 'M22 50h76a19 19 0 0 0 1-38 27 27 0 0 0-50-6 21 21 0 0 0-27 44z';
-
-function Cloud({ style, depth }: { style: React.CSSProperties; depth: number }) {
-  return (
-    <svg className="cloud" data-depth={depth} style={style} viewBox="0 0 120 52" aria-hidden="true">
-      <path fill="var(--card)" d={CLOUD} />
-    </svg>
-  );
-}
+import { HeroWave } from './HeroWave';
 
 export function HeroSection() {
   return (
-    <section className="hero sm-hero" data-roam="hide">
+    <section className="hero sm-hero">
       <div className="sm-hero-stars" aria-hidden="true" />
-      <div className="sm-hero-clouds" aria-hidden="true">
-        <Cloud style={{ left: '46%', top: '13%', width: 'clamp(110px, 14vw, 190px)' }} depth={0.35} />
-        <Cloud style={{ right: '6%', top: '22%', width: 'clamp(88px, 10vw, 150px)' }} depth={0.55} />
-      </div>
-      <HeroBoat />
-      <div className="sm-hero-sea" aria-hidden="true">
-        <Sea config={{ base: 140, amp: 18, f: 2, speed: 0.8 }} />
-      </div>
-      <div className="sm-hero-scrim" aria-hidden="true" />
-
       <div className="wrap sm-hero-inner">
         <div className="sm-hero-main">
           <Display as="h1" className="display sm-hero-h1" parts={['Guided audio for life’s difficult moments.']} />
@@ -45,6 +24,7 @@ export function HeroSection() {
           <StoreBadges />
         </div>
       </div>
+      <HeroWave />
     </section>
   );
 }
