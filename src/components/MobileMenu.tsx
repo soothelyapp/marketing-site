@@ -30,12 +30,17 @@ function MenuIcon({ icon }: { icon: MenuEntry['icon'] }) {
       </svg>
     );
   }
-  if (icon === 'sun') {
+  if (icon === 'safety') {
     return (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M7 16a5 5 0 0 1 10 0" />
-        <path d="M3.5 19.5h17" />
-        <path d="M12 7.5V5M5.8 10.3 4.2 8.7M18.2 10.3l1.6-1.6M4.5 16H3M21 16h-1.5" />
+        <path d="M12 3.500 5 6v5.500c0 4.300 2.900 7.400 7 9 4.100-1.600 7-4.700 7-9V6zM9 12l2.200 2.200L15.200 10" />
+      </svg>
+    );
+  }
+  if (icon === 'blog') {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13" />
       </svg>
     );
   }

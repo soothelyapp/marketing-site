@@ -7,7 +7,7 @@ import { ThemeToggle } from './ThemeToggle';
 
 function NavLinksFallback() {
   return (
-    <nav className="nav-links" aria-label="Sections">
+    <nav className="nav-links" aria-label="Main">
       {NAV_ITEMS.map((item) => (
         <Link key={item.href} href={item.href}>
           {item.label}
