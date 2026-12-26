@@ -3537,8 +3537,13 @@ html[data-theme="light"] {
   50% { transform: rotate(2.2deg) translateY(-8px); }
 }
 
+@media (max-width: 760px) {
+  .hero.sm-hero { padding-bottom: 0; }
+  .hero.sm-hero .hb.hero-art { max-width: 340px; margin: 0 0 -64px; }
+}
+
 /* ============================================================
-   Feeling scenes: six pictures, one open at a time
+   Feeling cards: a drawing on the front, what it's for on the back
    ============================================================ */
 .fp-intro {
   margin-top: 20px;
@@ -3547,145 +3552,93 @@ html[data-theme="light"] {
   list-style: none;
   margin: clamp(32px, 4vw, 52px) 0 0;
   padding: 0;
-  display: flex;
-  gap: 12px;
-  height: clamp(420px, 40vw, 520px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 24px);
 }
-.fp-panel {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  border-radius: 24px;
-  overflow: hidden;
-  transition: flex-grow 620ms cubic-bezier(0.22, 1, 0.36, 1), height 620ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.fp-panel.is-open {
-  flex-grow: 4.4;
-}
-.fp-panel button {
-  position: absolute;
-  inset: 0;
+.fp-card {
+  display: block;
   width: 100%;
+  height: clamp(230px, 27vw, 340px);
   padding: 0;
   border: 0;
+  border-radius: 24px;
   background: none;
   color: #F7F1E5;
+  text-align: left;
   cursor: pointer;
-  border-radius: inherit;
+  perspective: 1200px;
 }
-.fp-panel button:focus-visible {
+.fp-card:focus-visible {
   outline: 3px solid var(--accent);
-  outline-offset: -6px;
+  outline-offset: 4px;
+}
+.fp-turn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.is-flipped .fp-turn {
+  transform: rotateY(180deg);
+}
+.fp-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.fp-back {
+  transform: rotateY(180deg);
+  background: var(--back);
+  padding: clamp(16px, 2.2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .fs {
   position: absolute;
-  left: 50%;
-  top: 0;
-  width: max(100%, 620px);
+  inset: 0;
+  width: 100%;
   height: 100%;
-  transform: translateX(-50%);
 }
-.fp-panel img {
+.fp-front img {
   position: absolute;
-  left: 50%;
-  bottom: 24%;
-  width: 104px;
+  right: 9%;
+  bottom: 22%;
+  width: 36%;
+  max-width: 150px;
   height: auto;
-  transform: translateX(-50%);
-  transition: width 620ms cubic-bezier(0.22, 1, 0.36, 1), left 620ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.fp-panel.is-open img {
-  width: 190px;
-  left: 74%;
 }
 .fp-name {
+  font: 400 clamp(20px, 2.3vw, 32px)/1.1 var(--f-display);
+  letter-spacing: -0.03em;
+}
+.fp-front .fp-name {
   position: absolute;
-  left: 50%;
-  bottom: 26px;
-  transform: translateX(-50%);
-  font: 600 16px/1.2 var(--f-body);
-  white-space: nowrap;
-  transition: opacity 200ms ease;
+  left: clamp(16px, 2.2vw, 30px);
+  bottom: clamp(16px, 1.9vw, 26px);
 }
-.fp-panel.is-open .fp-name {
-  left: 28px;
-  bottom: 62px;
-  transform: none;
-  font: 400 clamp(28px, 3vw, 40px)/1.1 var(--f-display);
-  letter-spacing: -0.035em;
+.fp-text {
+  font: 400 clamp(15px, 1.5vw, 19px)/1.45 var(--f-body);
 }
-.fp-panel p {
-  position: absolute;
-  left: 28px;
-  bottom: 26px;
-  width: max-content;
-  max-width: calc(100% - 56px);
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.45;
-  color: #F7F1E5;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+.fp-len {
+  margin-top: auto;
+  font: 600 clamp(14px, 1.2vw, 16px)/1.35 var(--f-body);
+  color: #FFD7B8;
 }
-.fp-panel.is-open p {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 320ms ease 260ms;
-}
-.pt-dot.pt-dot--soothe {
-  width: 74px;
-  height: auto;
-  margin: -24px 0 0 -39px;
-  border: 0;
-  border-radius: 0;
-  background: none;
-}
-
-@media (max-width: 1160px) {
-  .fp-panel:not(.is-open) .fp-name { font-size: 14px; }
-}
-@media (max-width: 1000px) {
-  .fp-row {
-    flex-direction: column;
-    height: auto;
-    gap: 10px;
-  }
-  .fp-panel {
-    flex: none;
-    height: 84px;
-    border-radius: 20px;
-  }
-  .fp-panel.is-open {
-    height: clamp(350px, 70vw, 540px);
-  }
-  .fs {
-    width: 100%;
-    height: clamp(350px, 70vw, 540px);
-    top: auto;
-    bottom: 0;
-  }
-  .fp-panel:not(.is-open) .fs { bottom: -10px; }
-  .fp-panel:not(.is-open) .fp-name {
-    left: 24px;
-    bottom: 50%;
-    transform: translateY(50%);
-    font-size: 19px;
-  }
-  .fp-panel:not(.is-open) img {
-    left: auto;
-    right: 20px;
-    bottom: 18px;
-    width: 72px;
-    transform: none;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .fp-turn { transition: none; }
 }
 @media (max-width: 760px) {
-  .hero.sm-hero { padding-bottom: 0; }
-  .hero.sm-hero .hb.hero-art { max-width: 340px; margin: 0 0 -64px; }
-  .fp-panel.is-open img { width: 150px; left: 70%; bottom: 27%; }
-  .fp-panel.is-open .fp-name { left: 20px; bottom: 80px; }
-  .fp-panel p { left: 20px; max-width: calc(100% - 40px); }
+  .fp-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-card { height: 236px; border-radius: 20px; }
+  .fp-face { border-radius: 20px; }
+  .fp-front img { width: 52%; bottom: 25%; }
 }
 
 /* ============================================================
@@ -3940,4 +3893,16 @@ html[data-theme="dark"] .pt-evening {
 .pt-btn:focus-visible {
   outline: 2px solid #161E33;
   outline-offset: -5px;
+}
+.pt-dot.pt-dot--soothe {
+  width: 74px;
+  height: auto;
+  margin: -24px 0 0 -39px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+@media (max-width: 350px) {
+  .fp-back { padding: 14px; }
+  .fp-name { font-size: 17px; }
 }
