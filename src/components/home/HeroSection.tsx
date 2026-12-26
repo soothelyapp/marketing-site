@@ -2,16 +2,9 @@ import Link from 'next/link';
 import { Display } from '@/components/Display';
 import { Sea } from '@/components/Sea';
 import { StoreBadges } from '@/components/StoreBadges';
+import { HeroBoat } from './HeroBoat';
 
 const CLOUD = 'M22 50h76a19 19 0 0 0 1-38 27 27 0 0 0-50-6 21 21 0 0 0-27 44z';
-
-// What people get, in plain words. Keep in step with the "How it works" and "Everyday practices" sections.
-const OFFER = [
-  { name: 'Soothe Me', text: 'Choose how you feel and follow a 10–15 minute guided audio exercise.' },
-  { name: 'Breathe', text: 'A short breathing exercise for when you only have a moment.' },
-  { name: 'Morning Mantra', text: 'A few encouraging words and an intention for the day.' },
-  { name: 'Evening Wind Down', text: 'Reflect on your day and ease into a quieter evening.' },
-] as const;
 
 function Cloud({ style, depth }: { style: React.CSSProperties; depth: number }) {
   return (
@@ -29,6 +22,7 @@ export function HeroSection() {
         <Cloud style={{ left: '46%', top: '13%', width: 'clamp(110px, 14vw, 190px)' }} depth={0.35} />
         <Cloud style={{ right: '6%', top: '22%', width: 'clamp(88px, 10vw, 150px)' }} depth={0.55} />
       </div>
+      <HeroBoat />
       <div className="sm-hero-sea" aria-hidden="true">
         <Sea config={{ base: 140, amp: 18, f: 2, speed: 0.8 }} />
       </div>
@@ -49,18 +43,6 @@ export function HeroSection() {
             </a>
           </div>
           <StoreBadges />
-        </div>
-
-        <div className="sm-hero-offer">
-          <h2 className="sm-hero-offer-h">What you get</h2>
-          <ul>
-            {OFFER.map((o) => (
-              <li key={o.name}>
-                <h3>{o.name}</h3>
-                <p>{o.text}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

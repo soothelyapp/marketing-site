@@ -1,13 +1,11 @@
 import { Display } from '@/components/Display';
+import { StepArt } from '@/components/art/StepArt';
 import { SectionMeta } from './SectionMeta';
-
-const FEELINGS = ['Anxious', 'Sad', 'Angry', 'Overwhelmed', 'Lonely', 'I’m not sure'] as const;
 
 const STEPS = [
   {
     title: 'Choose a feeling',
     text: 'Open Soothe Me and pick the option that feels closest. If you can’t quite put your finger on it, choose “I’m not sure.”',
-    feelings: true,
   },
   {
     title: 'Press play',
@@ -35,18 +33,10 @@ export function SootheMe() {
         <ol className="sm-how-steps">
           {STEPS.map((step, i) => (
             <li key={step.title} data-reveal>
+              <StepArt step={i} />
               <p className="sm-how-num">Step {i + 1}</p>
               <h3 className="sm-how-title">{step.title}</h3>
-              <div className="sm-how-text">
-                <p className="sm-body">{step.text}</p>
-                {'feelings' in step && (
-                  <ul className="sm-feel-grid" aria-label="Feeling options">
-                    {FEELINGS.map((label) => (
-                      <li key={label}>{label}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+              <p className="sm-body">{step.text}</p>
             </li>
           ))}
         </ol>

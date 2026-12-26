@@ -4,7 +4,8 @@ import { PageTransition } from '@/components/PageTransition';
 import { HeroSection } from '@/components/home/HeroSection';
 import { MeetSoothe } from '@/components/home/MeetSoothe';
 import { SootheMe } from '@/components/home/SootheMe';
-import { EverydayPractices } from '@/components/home/EverydayPractices';
+import { FeelingPicker } from '@/components/home/FeelingPicker';
+import { PracticeTiles } from '@/components/home/PracticeTiles';
 import { WhySoothely } from '@/components/home/WhySoothely';
 import { LampLight } from '@/components/home/LampLight';
 import { PrivacyNote } from '@/components/home/PrivacyNote';
@@ -24,9 +25,10 @@ export default function Home() {
   return (
     <PageTransition>
       <HeroSection />
+      <FeelingPicker />
+      <PracticeTiles />
       <MeetSoothe />
       <SootheMe />
-      <EverydayPractices />
       <WhySoothely />
       <LampLight />
       <Faq headingAs="h2" />
