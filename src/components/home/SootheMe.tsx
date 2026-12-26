@@ -1,6 +1,5 @@
 import { Display } from '@/components/Display';
 import { SectionMeta } from './SectionMeta';
-import { InteractivePhone } from './InteractivePhone';
 
 const FEELINGS = ['Anxious', 'Sad', 'Angry', 'Overwhelmed', 'Lonely', 'I’m not sure'] as const;
 
@@ -33,12 +32,12 @@ export function SootheMe() {
           parts={['You choose how you feel. Soothely guides you through what comes next.']}
         />
 
-        <div className="sm-helps-grid">
-          <ol className="sm-how-steps">
-            {STEPS.map((step, i) => (
-              <li key={step.title} data-reveal>
-                <p className="sm-how-num">Step {i + 1}</p>
-                <h3 className="sm-how-title">{step.title}</h3>
+        <ol className="sm-how-steps">
+          {STEPS.map((step, i) => (
+            <li key={step.title} data-reveal>
+              <p className="sm-how-num">Step {i + 1}</p>
+              <h3 className="sm-how-title">{step.title}</h3>
+              <div className="sm-how-text">
                 <p className="sm-body">{step.text}</p>
                 {'feelings' in step && (
                   <ul className="sm-feel-grid" aria-label="Feeling options">
@@ -47,16 +46,10 @@ export function SootheMe() {
                     ))}
                   </ul>
                 )}
-              </li>
-            ))}
-          </ol>
-
-          <div className="sm-helps-visual">
-            <div className="sm-phone-panel">
-              <InteractivePhone initialScreen="comfort" />
-            </div>
-          </div>
-        </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

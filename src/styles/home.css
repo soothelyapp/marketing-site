@@ -180,272 +180,6 @@ html[data-theme="light"] {
   opacity: 0.72;
 }
 
-/* Shared phone framing for the two home screenshots.
-   Bezel, corners and camera pill are proportions of the phone's own width,
-   so the frame keeps its shape at every size. */
-.phone.sm-phone {
-  container-type: inline-size;
-  transform: none;
-  margin: 0 auto;
-  border-radius: 15.3% / 7.4%;
-  padding: 0;
-  width: clamp(228px, 21vw, 272px);
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 262 / 540;
-  box-shadow: 0 36px 70px -28px var(--shadow);
-}
-.phone.sm-phone .screen {
-  position: absolute;
-  inset: 3.05cqw;
-  width: auto;
-  height: auto;
-  border-radius: 12.25cqw;
-  padding: 0;
-}
-.phone.sm-phone .screen::before {
-  z-index: 2;
-  width: 25cqw;
-  height: 6.9cqw;
-  top: 3.4cqw;
-  pointer-events: none;
-}
-
-/* Interactive phone overlay (InteractivePhone.tsx) */
-.ip-wrap {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-.ip-phone {
-  position: relative;
-}
-.ip-screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  isolation: isolate;
-  overflow: hidden;
-}
-.ip-layers {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.ip-layer {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-}
-.ip-layer .app-shot,
-.ip-layer img {
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.ip-layer--exit {
-  z-index: 0;
-}
-.ip-layer--enter {
-  z-index: 1;
-  animation: ip-fade-in 250ms ease both;
-}
-@keyframes ip-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.ip-hotspots {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  aspect-ratio: 600 / 1300;
-  min-height: 100%;
-  z-index: 4;
-  pointer-events: auto;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.ip-hit {
-  position: absolute;
-  z-index: 1;
-  display: block;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
-  pointer-events: auto;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 180ms ease;
-}
-.ip-hit--rect {
-  border-radius: 14px;
-}
-.ip-hit--round {
-  border-radius: 50%;
-}
-.ip-hit--row {
-  border-radius: 0;
-}
-/* Expand invisible touch target for compact buttons on small phones */
-.ip-hit--rect::before,
-.ip-hit--round::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .ip-hit:hover {
-    background: rgba(247, 241, 229, 0.12);
-  }
-  html[data-theme="light"] .ip-hit:hover {
-    background: rgba(22, 30, 51, 0.08);
-  }
-}
-.ip-hit:active {
-  background: rgba(247, 241, 229, 0.18);
-}
-html[data-theme="light"] .ip-hit:active {
-  background: rgba(22, 30, 51, 0.13);
-}
-.ip-hit:focus-visible {
-  outline: 2.5px solid var(--warm);
-  outline-offset: -3px;
-}
-/* Soft one-time self-demo tap ripple */
-.ip-ripple {
-  position: absolute;
-  z-index: 6;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%) scale(0.3);
-  pointer-events: none;
-  background: rgba(254, 167, 122, 0.4);
-  border: 2px solid rgba(255, 253, 248, 0.92);
-  box-shadow: 0 0 0 2px rgba(22, 30, 51, 0.18);
-  opacity: 0;
-  animation: ip-tap-ripple 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.ip-ripple::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1.5px solid #FEA77A;
-  opacity: 0.9;
-  animation: ip-tap-ring 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes ip-tap-ripple {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  28% {
-    opacity: 0.95;
-    transform: translate(-50%, -50%) scale(0.95);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.65);
-  }
-}
-@keyframes ip-tap-ring {
-  0% {
-    opacity: 0.9;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.75);
-  }
-}
-.ip-toast {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 18px;
-  z-index: 5;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(22, 30, 51, 0.92);
-  color: #F7F1E5;
-  font-family: var(--f-body);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
-  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-  transition: opacity 200ms ease, transform 200ms ease;
-}
-html[data-theme="dark"] .ip-toast {
-  background: rgba(247, 241, 229, 0.96);
-  color: #161E33;
-}
-.ip-toast.is-on {
-  opacity: 1;
-  transform: none;
-}
-.ip-hint {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 26px;
-  margin-top: 10px;
-  font-family: var(--f-body);
-  font-size: 12.5px;
-  line-height: 1;
-  color: var(--ink3);
-  white-space: nowrap;
-}
-.ip-reset {
-  border: 0;
-  background: none;
-  padding: 4px 2px;
-  margin: -4px -2px;
-  font-family: var(--f-body);
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--ink2);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-  cursor: pointer;
-  transition: color 180ms ease;
-}
-.ip-reset:hover,
-.ip-reset:focus-visible {
-  color: var(--ink);
-}
-.ip-reset:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
 /* ============================================================
    1. Hero (Souma composition on Soothely's existing sea & sky)
    ============================================================ */
@@ -485,7 +219,7 @@ html[data-theme="dark"] .ip-toast {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 46%;
+  height: 30%;
   z-index: 2;
   pointer-events: none;
 }
@@ -505,56 +239,61 @@ html[data-theme="dark"] .ip-toast {
   position: relative;
   z-index: 4;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 0.95fr);
-  grid-template-rows: auto auto;
-  align-items: end;
-  gap: clamp(20px, 3vw, 40px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 104px);
+  margin-block: auto;
 }
-.hero.sm-hero .sm-hero-phone.hero-art {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: end;
-  margin-bottom: clamp(12px, 2.5vw, 32px);
-  z-index: 2;
-  container-type: normal;
-  aspect-ratio: auto;
-  width: auto;
-  max-width: none;
-}
-.hero.sm-hero .sm-hero-phone .phone.sm-phone {
-  width: clamp(210px, min(20vw, 31svh), 276px);
-}
-.sm-hero-headline {
-  grid-column: 1;
-  grid-row: 2;
+.sm-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   min-width: 0;
 }
 .hero.sm-hero h1.sm-hero-h1 {
-  font-size: clamp(44px, 5.8vw, 84px);
-  line-height: 0.98;
+  font-size: clamp(44px, 5.6vw, 80px);
+  line-height: 1.02;
   letter-spacing: -0.04em;
   color: var(--ink);
   margin: 0;
+  max-width: 13ch;
 }
-.sm-hero-line {
-  display: block;
+.sm-hero-main .lede {
+  font-size: 18px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 86%, transparent);
+  max-width: 46ch;
 }
-.sm-hero-right {
-  grid-column: 3;
-  grid-row: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-  max-width: 36ch;
-  justify-self: end;
-  margin-bottom: clamp(190px, 24vh, 210px);
-}
-.sm-hero-right .lede {
+.sm-hero-offer-h {
   font-size: 15px;
-  line-height: 1.58;
-  color: color-mix(in srgb, var(--ink) 82%, transparent);
-  max-width: none;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--warm);
+  margin: 0 0 12px;
+}
+.sm-hero-offer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sm-hero-offer li {
+  padding: 16px 0;
+  border-top: 1px solid var(--line-strong);
+}
+.sm-hero-offer h3 {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+.sm-hero-offer p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink2);
+  margin: 0;
 }
 .hero-cta.sm-hero-cta {
   display: flex;
@@ -571,34 +310,15 @@ html[data-theme="dark"] .ip-toast {
 }
 
 @media (max-width: 980px) {
+  .hero.sm-hero {
+    padding-bottom: 150px;
+  }
   .hero.sm-hero .wrap.sm-hero-inner {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    gap: 24px;
-    align-items: start;
-  }
-  .hero.sm-hero .sm-hero-phone.hero-art {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: center;
-    margin-bottom: 0;
-  }
-  .hero.sm-hero .sm-hero-phone .phone.sm-phone {
-    width: clamp(190px, 52vw, 240px);
-  }
-  .sm-hero-headline {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .sm-hero-right {
-    grid-column: 1;
-    grid-row: 3;
-    justify-self: start;
-    max-width: 46ch;
-    margin-bottom: 0;
+    gap: 40px;
   }
   .sm-hero-sea {
-    height: 42%;
+    height: 140px;
   }
   .sm-hero-scrim {
     height: 55%;
@@ -620,25 +340,17 @@ html[data-theme="dark"] .ip-toast {
   }
   .hero.sm-hero .wrap.sm-hero-inner {
     order: 1;
-    gap: 10px;
+    margin-block: 0;
     padding-bottom: 28px;
   }
-  .hero.sm-hero .sm-hero-phone.hero-art {
-    position: relative;
-    z-index: 5;
-  }
-  .hero.sm-hero .sm-hero-phone .phone.sm-phone {
-    height: clamp(280px, 40svh, 360px);
-    width: auto;
-    aspect-ratio: 262 / 540;
-  }
   .hero.sm-hero h1.sm-hero-h1 {
-    font-size: clamp(38px, 11vw, 52px);
-    line-height: 0.98;
+    font-size: clamp(40px, 12vw, 54px);
   }
-  .sm-hero-right {
-    gap: 10px;
-    max-width: 44ch;
+  .sm-hero-main {
+    gap: 16px;
+  }
+  .sm-hero-main .lede {
+    font-size: 17px;
   }
   .sm-hero-sea {
     order: 2;
@@ -726,12 +438,6 @@ html[data-theme="dark"] .ip-toast {
 /* ============================================================
    3. Soothe Me (three steps + feelings list + phone panel)
    ============================================================ */
-.sm-helps-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(36px, 6vw, 88px);
-  align-items: start;
-}
 .sm-how-h2 {
   margin-bottom: clamp(36px, 5vw, 64px);
 }
@@ -739,12 +445,14 @@ html[data-theme="dark"] .ip-toast {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: clamp(28px, 3.4vw, 44px);
 }
 .sm-how-steps > li {
   display: grid;
-  gap: 8px;
+  grid-template-columns: 88px minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 8px clamp(20px, 3vw, 40px);
+  align-items: baseline;
+  padding-block: clamp(24px, 3vw, 40px);
+  border-top: 1px solid var(--line-strong);
 }
 .sm-how-num {
   margin: 0;
@@ -762,15 +470,13 @@ html[data-theme="dark"] .ip-toast {
 }
 .sm-feel-grid {
   list-style: none;
-  margin: 6px 0 4px;
+  margin: 14px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .sm-feel-grid li {
-  padding: 14px 12px 14px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 8px 12px 8px 0;
   font-family: var(--f-display);
   font-weight: 400;
   font-size: clamp(16px, 1.5vw, 19px);
@@ -778,26 +484,13 @@ html[data-theme="dark"] .ip-toast {
   line-height: 1.3;
   color: var(--ink);
 }
-.sm-helps-visual {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.sm-phone-panel {
-  position: relative;
-  z-index: 1;
-  background: var(--sm-panel);
-  border-radius: 24px;
-  padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 36px);
-  display: grid;
-  place-items: center;
-}
 
 @media (max-width: 860px) {
-  .sm-helps-grid {
+  .sm-how-steps > li {
     grid-template-columns: 1fr;
+  }
+  .sm-feel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2123,7 +1816,6 @@ html[data-theme="light"] .sm-sun-heart-path {
   }
 
   /* Unified mobile card spacing: 20px outer (20px radius), 18px inner (16px radius) */
-  .sm-phone-panel,
   .sm-safety-box,
   .sm-close-cta {
     padding: 20px;
@@ -2266,8 +1958,6 @@ html[data-theme="light"] .sm-sun-heart-path {
     opacity: 0;
     transform: translateY(0.35em);
   }
-  html.motion-ok .sm-hero-phone,
-  html.motion-ok .sm-phone-panel,
   html.motion-ok .sm-sea-tile,
   html.motion-ok .sm-morning-tile,
   html.motion-ok .sm-overlay-card,
@@ -2284,9 +1974,11 @@ html[data-theme="light"] .sm-sun-heart-path {
     opacity: 0;
     transform: translateY(16px) scale(0.96);
   }
-  html.motion-ok .sm-hero-right .lede,
+  html.motion-ok .sm-hero-main .lede,
+  html.motion-ok .sm-hero-offer-h,
+  html.motion-ok .sm-hero-offer li,
   html.motion-ok .sm-hero-cta,
-  html.motion-ok .sm-hero-right .sm-stores,
+  html.motion-ok .sm-hero-main .sm-stores,
   html.motion-ok .sm-meta,
   html.motion-ok .sm-row,
   html.motion-ok .sm-page-intro > p,
@@ -2296,8 +1988,6 @@ html[data-theme="light"] .sm-sun-heart-path {
     transform: translateY(14px);
   }
   @media (max-width: 760px) {
-    html.motion-ok .sm-hero-phone,
-    html.motion-ok .sm-phone-panel,
     html.motion-ok .sm-sea-tile,
     html.motion-ok .sm-morning-tile,
     html.motion-ok .sm-overlay-card,
@@ -2313,9 +2003,11 @@ html[data-theme="light"] .sm-sun-heart-path {
     html.motion-ok [data-pop] {
       transform: translateY(10px) scale(0.97);
     }
-    html.motion-ok .sm-hero-right .lede,
+    html.motion-ok .sm-hero-main .lede,
+    html.motion-ok .sm-hero-offer-h,
+    html.motion-ok .sm-hero-offer li,
     html.motion-ok .sm-hero-cta,
-  html.motion-ok .sm-hero-right .sm-stores,
+  html.motion-ok .sm-hero-main .sm-stores,
     html.motion-ok .sm-meta,
     html.motion-ok .sm-row,
     html.motion-ok .sm-page-intro > p,
@@ -2331,22 +2023,16 @@ html[data-theme="light"] .sm-sun-heart-path {
   .sm-link,
   .sm-qa-icon::before,
   .sm-qa-icon::after,
-  .ip-hit,
-  .ip-toast,
-  .ip-reset,
   .sm-join-form-shell,
   .sm-join-capsule,
   .nf-links a,
   .nf-help a {
     transition: none !important;
   }
-  .ip-layer--enter,
   .sm-join-capsule.is-loading,
   .cta.sm-join .su-calm {
     animation: none !important;
   }
-  .ip-ripple,
-  .ip-ripple::after,
   .sm-join-fx {
     display: none !important;
     animation: none !important;
@@ -2384,9 +2070,6 @@ html[data-theme="light"] .sm-sun-heart-path {
 
 
 /* Restore original gap values on non-WhySoothely rules */
-@media (max-width: 760px) {
-  .hero.sm-hero .wrap.sm-hero-inner { gap: 18px; }
-}
 .sm-page-intro { gap: 18px; }
 .sm-safety-box { gap: 18px; }
 

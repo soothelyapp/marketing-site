@@ -15,7 +15,7 @@ let navArrived = false;
 
 /*
   The page's motion, in one place. Sections are server-rendered; this layer adds:
-  smooth scroll (Lenis), the hero entrance, scroll reveals, the feature phone crossfade,
+  smooth scroll (Lenis), the hero entrance, scroll reveals,
   the seas and Soothe in the corner.
   One shared feel: short rises, calm power/expo eases, reveals play once.
   Everything is created inside useGSAP, so it is reverted on unmount/route change; reduced
@@ -213,70 +213,6 @@ export function Motion() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [pathname]);
 
-  // features phone: swap screenshot to match the row nearest the middle of the viewport
-  useEffect(() => {
-    const sec = document.querySelector<HTMLElement>('.feats');
-    if (!sec) return;
-    const shots = Array.from(sec.querySelectorAll<HTMLElement>('.app-shot'));
-    const items = Array.from(sec.querySelectorAll<HTMLElement>('.feat'));
-    const glow = sec.querySelector<HTMLElement>('.feats-glow');
-    if (!shots.length || !items.length) return;
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const GLOW = ['#E39B74', '#FEA77A', '#8E7FB0', '#6F86A6'];
-    let cur = 0;
-
-    items.forEach((x, j) => x.classList.toggle('on', j === 0));
-    shots.forEach((s, j) => s.classList.toggle('on', j === 0));
-    if (!reduce) {
-      gsap.set(shots, { autoAlpha: 0 });
-      gsap.set(shots[0], { autoAlpha: 1 });
-    }
-
-    const go = (i: number) => {
-      if (i === cur || i < 0 || i >= shots.length) return;
-      const from = shots[cur];
-      const to = shots[i];
-      cur = i;
-      items.forEach((x, j) => x.classList.toggle('on', j === i));
-      shots.forEach((s, j) => s.classList.toggle('on', j === i));
-      if (reduce) {
-        if (glow) glow.style.backgroundColor = GLOW[i % GLOW.length];
-        return;
-      }
-      gsap.killTweensOf([from, to]);
-      gsap.to(from, { autoAlpha: 0, duration: 0.45, ease: 'power2.inOut' });
-      gsap.fromTo(to, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: 'power2.out' });
-      if (glow) gsap.to(glow, { backgroundColor: GLOW[i % GLOW.length], duration: 1, ease: 'power2.inOut' });
-    };
-
-    const pickNearest = () => {
-      const mid = window.innerHeight / 2;
-      let best = cur;
-      let bestDist = Infinity;
-      items.forEach((it, idx) => {
-        const r = it.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
-        const dist = Math.abs((r.top + r.bottom) / 2 - mid);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = idx;
-        }
-      });
-      go(best);
-    };
-
-    const io = new IntersectionObserver(pickNearest, {
-      rootMargin: '-25% 0px -25% 0px',
-      threshold: Array.from({ length: 11 }, (_, k) => k / 10),
-    });
-    items.forEach((it) => io.observe(it));
-    return () => {
-      io.disconnect();
-      gsap.killTweensOf(shots);
-    };
-  }, [pathname]);
-
   useGSAP(() => {
     const root = document.documentElement;
     const mm = gsap.matchMedia();
@@ -361,23 +297,15 @@ export function Motion() {
         if (sec.classList.contains('hero')) {
           gsap.timeline({ delay: 0.08 })
             .to(sec.querySelectorAll('h1 .w > span'), { opacity: 1, y: 0, duration: isMobile ? 0.52 : 0.6, stagger: 0.04, ease: easeOut }, 0.04)
-            .to(sec.querySelectorAll('.sm-hero-phone, .hero-art'), { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: easeOut }, 0)
-            .to(sec.querySelectorAll('.sm-hero-right .lede, .sm-hero-cta, .sm-hero-right .sm-stores, .eyebrow'), { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: easeOut }, 0.18);
+            .to(sec.querySelectorAll('.hero-art'), { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: easeOut }, 0)
+            .to(sec.querySelectorAll('.sm-hero-main .lede, .sm-hero-cta, .sm-hero-main .sm-stores, .sm-hero-offer-h, .sm-hero-offer li, .eyebrow'), { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: easeOut }, 0.18);
           sec.querySelectorAll<HTMLElement>('.cloud').forEach((c, i) => {
             gsap.to(c, { x: i % 2 ? -40 : 46, duration: 9 + i * 2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
           });
         }
 
-        if (sec.classList.contains('feats')) {
-          const phone = sec.querySelector<HTMLElement>('.feats-phone');
-          const grid = sec.querySelector<HTMLElement>('.feats-grid');
-          if (phone && grid) {
-            gsap.from(phone, { y: isMobile ? 36 : 80, opacity: 0, duration: 1.1, ease: easeOut, scrollTrigger: { trigger: grid, start: 'top 85%', once: true } });
-          }
-        }
-
         /* Display headings (h1 and h2, excluding hero which animates on load): word-by-word once */
-        sec.querySelectorAll<HTMLElement>('.display:not(.sm-hero-h1):not(.sm-hero-line)').forEach((h) => {
+        sec.querySelectorAll<HTMLElement>('.display:not(.sm-hero-h1)').forEach((h) => {
           const words = h.querySelectorAll<HTMLElement>('.w > span');
           if (!words.length) return;
           gsap.to(words, {
@@ -391,10 +319,6 @@ export function Motion() {
         });
 
         /* Grouped pop-ins (fade + scale 0.96 -> 1 + translateY 16 -> 0, ~70ms stagger, once) */
-        sec.querySelectorAll<HTMLElement>('.sm-helps-visual').forEach((g) => {
-          const items = g.querySelectorAll<HTMLElement>('.sm-phone-panel');
-          if (items.length) popIn(items, g, { stagger: 0.07 });
-        });
         sec.querySelectorAll<HTMLElement>('.sm-faq-list').forEach((g) => {
           const items = g.querySelectorAll<HTMLElement>('.sm-qa');
           if (items.length) popIn(items, g, { stagger: 0.07 });

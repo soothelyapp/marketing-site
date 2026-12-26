@@ -15,16 +15,6 @@ export const FEELINGS: Record<FeelingKey, Feeling> = {
 
 export const MARQUEE = ['Anxious', 'Overwhelmed', 'Sad', 'Lonely', 'Angry', 'On edge', 'Burnt out', 'You’re welcome here'];
 
-// Real app screens (exported from brand/app-v1.1 at 600px wide).
-export const FEATURES = [
-  { tag: 'For the hard moment', title: 'Comfort Me', text: 'Pick how you feel. A 10-minute voice journey walks you through five gentle steps, in a female or male voice.', shot: '/app/comfort' },
-  { tag: 'Mornings', title: 'Morning Glow', text: 'Five short affirmations to start the day softly, one at a time, before your phone gets loud.', shot: '/app/glow' },
-  { tag: 'Nights', title: 'Evening Unwind', text: 'Five gentle prompts to close the day. Your answers are saved, just for you.', shot: '/app/unwind' },
-  { tag: '1 to 3 minutes', title: 'Tiny Resets', text: 'Six quick activities for the in-between moments: shake it out, cold water, a body scan and more.', shot: '/app/resets' },
-  { tag: 'Get moving', title: 'Mindful Walk', text: 'Pick a 5 to 20 minute goal. Soothely counts your steps and distance, and cheers you on every 250 steps.', shot: '/app/walk' },
-  { tag: 'Always free', title: 'Get Support', text: 'Call Tele-MANAS 14416 or 112 in one tap, text someone you trust, or ground yourself with 5-4-3-2-1.', shot: '/app/support' },
-];
-
 export const MOMENTS = [
   { time: '07:00', label: 'Morning', title: 'Morning Glow', text: 'Five kind affirmations before your phone gets loud. Done in about three minutes.' },
   { time: '13:10', label: 'Midday', title: 'A Tiny Reset', text: 'One minute of breathing between meetings. Nobody has to know.' },

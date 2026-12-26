@@ -9,7 +9,6 @@ import { Motion } from '@/components/Motion';
 import { Snow } from '@/components/Snow';
 import '@/styles/tokens.css';
 import '@/styles/soothe.css';
-import '@/styles/phones.css';
 import '@/styles/signup.css';
 import '@/styles/roam.css';
 import '@/styles/brand.css';
